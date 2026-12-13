@@ -73,15 +73,57 @@ window.Universe=function({main,items,prog,esc,link,panel}){
    const role=paths[week%paths.length];
    const missions=lessons(role).filter((x,i)=>i%3===week%3).slice(0,3);
    const levels=[[0,'Felfedező','person'],[1,'Térképész','globe'],[5,'Alkotó','gear'],[15,'Feltaláló','robot'],[40,'Építész','building'],[100,'Városmester','chip']];
+   const nextLevel=levels.find(([n])=>n>unlocked);
    const [,title,symbol]=levels.filter(([n])=>unlocked>=n).at(-1);
    main.innerHTML='<div class="eyebrow">SKOLIX / GYŰJTEMÉNY</div><h1>'+unlocked+' / 100 jelvény</h1>'+
-    panel(title,'<div class="guide">'+PX.island(symbol,'t','target')+'<p>'+esc(levels.find(([n])=>n>unlocked)?.[0]+' kurzusnál új karaktert kapsz.').replace('undefined kurzusnál új karaktert kapsz.','Minden karaktert megszereztél.')+'</p></div>')+
+    panel(title,'<div class="guide">'+PX.island(symbol,'t','target')+'<p>'+esc(nextLevel?nextLevel[0]+' kurzusnál új karaktert kapsz.':'Minden karaktert megszereztél.')+'</p></div>')+
     panel('A hét útvonala · '+role.cim,missions.map(x=>link(x,(complete(x)?'✓ ':'')+x.l.cim)).join('')+'<a class="jump" href="#/boss/'+esc(role.id)+'">Záróküldetés →</a>')+
     '<p>Egy kurzus minden leckéjét bejárva színes lesz a jelvényed.</p><div class="medals">'+groups.map((g,i)=>{
       const x=g.find(t=>!complete(t))||g[0];
       return '<a href="#/l/'+esc(x.id)+'" class="'+(g.every(complete)?'earned':'')+'">'+PX.island(PX.courseIcon(x.k),PX.kindOfCourse(x.k),'plain')+'<small>#'+(i+1)+' · '+g.filter(complete).length+'/'+g.length+'</small>'+esc(x.k.cim)+'</a>';
     }).join('')+'</div>';
  }
- const pages={world,medals,forge:p=>window.Forge({main,esc,panel,tab:p[1]})};
+ const briefs=[
+   ['agent','Forráshű ügyfélszolgálat','A tegnapi díj 1900 pont, a mai 2100. Tervezd meg, hogyan válaszolsz a tegnapra vonatkozó kérdésre.','Melyik dátum dönti el a használt árat?','Hogyan lehet visszakeresni a kiválasztott forrást?','Mi történik, ha nincs érvényes találat?'],
+   ['sheet','Költséghíd','A tervezett 100 órát 8 pontra áraztad, a tényleges 110 órát 9 pontra. Mutasd be az eltérést.','Az alapérték 800, a tény 990?','Szétválik a 80 pontos volumen- és 110 pontos árhatás?','A két hatás összege egyezik az eltéréssel?'],
+   ['sql','Területi jelentés','A forgalmi mintából készíts külön összesítést Pestre és Budára.','Van külön feltétel a két területre?','Egyezik a 200 és 220 pontos részösszeg?','A kontrollösszeg 420?'],
+   ['sap','Eltérő szállítás','Ötven megrendelt és számlázott darabból 45 érkezett be. Egységár 8 pont. Írj egyeztetési tervet.','Azonos a mértékegység?','Szerepel a 40 pontnyi eltérés?','Kiderül, mit kell ellenőrizni a továbblépéshez?'],
+   ['flow','Dupla feldolgozás','Hálózati hiba után ismét megérkezik az A12 tétel. Írj rövid helyreállítási tervet.','A tétel kulcsa alapján döntesz?','A kontrollösszeg 200?','Mi történik újabb újrapróbáláskor?'],
+   ['python','Értékhatár','A mintában különítsd el a legalább 80 pontos tételeket. Add meg a kifejezést és az ellenőrző számítást.','A pontosan 80 pontos tétel is bekerül?','A felhasznált három érték összege 340?','Hogyan kezeled az üres bemenetet?'],
+   ['dashboard','Havi vezetői nézet','Azonosítsd a mintában a negatív terveltérést, majd mutasd be a negyedév egészét.','A februári eltérés −30?','A három hónap összege +10?','A tény és a feltételezett ok külön szerepel?'],
+   ['flow','Megszakítható betöltés','Öt rekordból kettőt már mentettél. Tervezd meg az újraindítást.','A mérföldkő csak sikeres mentés után lép?','Három rekord vár feldolgozásra?','Egy ismételt tétel sem növeli az összeget?'],
+   ['sql','Hívásrekordok','Két azonos hosszúságú hívás közül az egyik újra megérkezik. Adj szabályt a havi kivonat ellenőrzésére.','Azonosító alapján szűrsz?','Mindkét eredeti hívás megmarad?','Megkülönbözteted a másodpercet és a percet?'],
+   ['flow','Offline tanulás','Írj teszttervet arra, hogy egy tanuló megszakadó kapcsolattal folytatja a leckét.','Kipróbálod az offline újratöltést?','Ellenőrzöd a mentett haladást?','Kitérsz a kapcsolat visszatérésére?'],
+   ['dashboard','Termékkísérlet','Az A csoportban 50-ből 10, a B csoportban 80-ból 20 befejezés volt. Fogalmazz döntési javaslatot.','A két arány 20% és 25%?','Öt százalékpont a különbség?','Jelzed az eredmény bizonytalanságát?'],
+   ['neuron','Modellvizsgálat','Tanítsd be az ÉS, majd a VAGY kapcsolatot. Rögzítsd, hány tanítási kör után sikerült mind a négy minta.','Mindkét feladatot újrakezdted?','Rögzítetted a súlyokat és az eltolást?','Megkülönbözteted a tanítási mintát a független teszttől?']
+ ];
+ function project(p){
+   const r=paths.find(t=>t.id===p[1])||paths[0],idx=paths.indexOf(r);
+   const [tool,title,brief,...checks]=briefs[idx];
+   const state=read('capstone',{}),old=state[r.id]||{};
+   main.innerHTML='<div class="eyebrow">'+esc(r.cim)+' / ZÁRÓPROJEKT</div><h1>'+esc(title)+'</h1>'+
+    panel('Feladat','<p>'+esc(brief)+'</p><a class="jump" href="#/forge/'+esc(tool)+'">Kapcsolódó műhely →</a>')+
+    '<section class="pane forge"><label>Saját megoldás<textarea rows="7" id="solution" maxlength="4000" placeholder="Mutasd be a döntésedet, a számítást és az ellenőrzést."></textarea></label><p>Csak fiktív adatot írj be. A szöveget ezen az eszközön mentjük.</p><details><summary>Önértékelés</summary>'+checks.map((q,i)=>'<label class="judge"><input type="checkbox" '+(old.mark?.[i]?'checked':'')+'>'+esc(q)+'</label>').join('')+'</details><output id="saved3"></output><button id="export3">Projekt letöltése</button></section><a class="jump" href="#/studio/shelf">Portfólió →</a>';
+   const field=$('#solution'),boxes=[...main.querySelectorAll('.judge input')];
+   field.value=old.text||'';
+   function save(){
+     const mark=boxes.map(b=>b.checked);
+     const draft={text:field.value,mark};
+     try{
+       const all=read('capstone',{});
+       all[r.id]=draft;
+       localStorage.setItem('skolix-capstone',JSON.stringify(all));
+       $('#saved3').textContent='Mentve · '+mark.filter(Boolean).length+' / 3 saját ellenőrzés';
+     }catch{$('#saved3').textContent='A helyi mentés sikertelen. Töltsd le a megoldást.'}
+   }
+   field.oninput=save;boxes.forEach(b=>b.onchange=save);
+   $('#export3').onclick=()=>{
+     if(!field.value.trim()){$('#saved3').textContent='Először írd le a megoldást.';return}
+     const body=[title,brief,field.value,'Önértékelés',...checks.map((q,i)=>(boxes[i].checked?'[x] ':'[ ] ')+q)].join('\n\n');
+     const a=document.createElement('a');a.download='skolix-'+r.id+'.txt';
+     a.href=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+   };
+ }
+ const pages={project,world,medals,forge:p=>window.Forge({main,esc,panel,tab:p[1]})};
  return {door,has:k=>Object.hasOwn(pages,k),open:p=>{pages[p[0]](p);document.title=$('h1').textContent+' — SKOLIX'}};
 };

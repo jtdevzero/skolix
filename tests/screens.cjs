@@ -20,7 +20,7 @@ const {chromium}=require('playwright');
        return r.fulfill({path:file});
      });
      const pages=[['','h1'],['atlas','.citymap'],['profile','#target'],['l/ai-teszt/minta','#player']];
-     if(version==='3.0')pages.push(['world','.city3'],['forge/dashboard','#bars'],['forge/neuron','#train3'],['medals','.medals'],['studio/plan','#assess'],['studio/work','[data-lab]'],['studio/shelf','.guide']);
+     if(version==='3.0')pages.push(['world','.city3'],['project/kontroller','#solution'],['forge/dashboard','#bars'],['forge/neuron','#train3'],['medals','.medals'],['studio/plan','#assess'],['studio/work','[data-lab]'],['studio/shelf','.guide']);
      for(const [hash,sel] of pages){
        await p.goto(u+'#/'+hash);
        await p.waitForSelector(sel);
@@ -32,6 +32,7 @@ const {chromium}=require('playwright');
          await p.locator('#player').evaluate(el=>el.scrollIntoView({block:'center'}));
        }
        if(hash==='atlas')await p.locator('.citymap').evaluate(el=>el.scrollIntoView({block:'center'}));
+       if(hash==='forge/dashboard')await p.locator('#bars').evaluate(el=>el.scrollIntoView({block:'center'}));
        await p.screenshot({path:path.join(folder,(hash.split('/').pop()||'home')+'-'+width+'-'+version+'.png')});
      }
      await p.close();

@@ -26,6 +26,18 @@ const {chromium}=require('playwright');
      assert.equal(await p.locator('#ward .route3').count(),3);
      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    }
+   const roles=await p.evaluate(()=>AK.karrier.map(r=>r.id));
+   for(const role of roles){
+     await go('project/'+role,'#solution');
+     await p.waitForFunction(role=>document.querySelector('.eyebrow').textContent.startsWith(AK.karrier.find(r=>r.id===role).cim),role);
+     await p.fill('#solution','<img src=x> '+role);
+     await p.click('.forge summary');
+     await p.locator('.judge input').first().check();
+   }
+   await p.reload();await p.waitForSelector('#solution');
+   assert.equal(await p.inputValue('#solution'),'<img src=x> quality');
+   assert.equal(await p.locator('.forge img').count(),0);
+   assert(await p.locator('.judge input').first().isChecked());
    await go('medals','.medals');assert.equal(await p.locator('.medals a').count(),100);
    await go('forge/sql','#code3');
    assert.match(await p.innerText('#result3'),/200/);
@@ -60,7 +72,7 @@ const {chromium}=require('playwright');
    assert.equal(await p.locator('.recall details').count(),5);
    await p.locator('#lensBody button').first().click();
    assert.deepEqual(errors,[]);
-   console.log(width,'OK · 4 districts, 100 badges, 8 tools, 10 diagram views, recall');
+   console.log(width,'OK · 4 districts, 12 projects, 100 badges, 8 tools, 10 diagram views, recall');
    await p.close();
  }
  }finally{await browser.close()}

@@ -46,7 +46,7 @@ window.SkolixCampus=function({main,items,prog,esc,link,toast,dueList}){
    const list=routeItems(r),pending=next(r),count=list.filter(x=>prog.done[x.id]).length;
    return '<div class="rolecard"><div class="eyebrow">'+esc(r.cim)+' · '+count+' / '+list.length+'</div><p>'+esc(r.leiras)+'</p><progress aria-label="Elvégzett leckék" value="'+count+'" max="'+list.length+'"></progress>'+
      (pending?link(pending,'Következő · '+pending.l.cim):'<b>Végigjártad az útvonalat!</b>')+
-     '<a class="jump" href="#/boss/'+esc(r.id)+'">'+(read('boss-'+r.id,false)?'★ Teljesítve · újra':'Záróküldetés')+' →</a></div>';
+     '<a class="jump" href="#/project/'+esc(r.id)+'">Önálló záróprojekt →</a><a class="jump" href="#/boss/'+esc(r.id)+'">'+(read('boss-'+r.id,false)?'★ Teljesítve · újra':'Záróküldetés')+' →</a></div>';
  }
  function career(id){
    const r=roles.find(x=>x.id===id)||selected();
