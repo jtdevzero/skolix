@@ -302,12 +302,14 @@ function mountPlayer(host,k,l){
   document.fonts.ready.then(()=>{if(P?.st===st)drawScene(board,k,l,st)});
   observer.observe(board);
   P={st:st,key:keyH,observer:observer,paint:paint};
-  if(hasSpeech&&speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){};
+
   paint();
 }
 
 /* ---------- oldalak ---------- */
-function find(kid,lid){for(var i=0;i<KS.length;i++){if(KS[i].id===kid){for(var j=0;j<KS[i].leckek.length;j++)if(KS[i].leckek[j].id===lid)return {k:KS[i],l:KS[i].leckek[j],i:j}}}return null}
+const lessonIndex=new Map();
+KS.forEach(k=>k.leckek.forEach((l,i)=>lessonIndex.set(key(k,l),{k,l,i})));
+function find(kid,lid){return lessonIndex.get(kid+'/'+lid)||null}
 function kdone(k){var n=0;k.leckek.forEach(function(l){if(prog.done[key(k,l)])n++});return n}
 function sideLinks(k,ls,cur){
   var h='';
@@ -320,7 +322,7 @@ function renderSide(){
   var h='<a class="home-link'+(!cur[1]?' on':'')+'" href="#/">⌂ Kezdőlap</a><a class="home-link'+(cur[1]==='ismetles'?' on':'')+'" href="#/ismetles">↻ Ismétlés</a><input class="search" id="q" type="search" placeholder="Lecke keresése…" aria-label="Lecke keresése" value="'+esc(side.dataset.q||'')+'">';
   KS.forEach(function(k,ki){
     var open=!!q||cur[2]===k.id;
-    var ls=k.leckek.filter(function(l){return !q||l.cim.toLowerCase().indexOf(q)>=0});
+    var ls=!q?k.leckek:k.leckek.filter(function(l){return l.cim.toLowerCase().indexOf(q)>=0});
     if(q&&!ls.length)return;
     h+='<div class="kur acc-'+esc(k.szin)+(open?' open':'')+'" data-k="'+esc(k.id)+'"><button type="button" aria-expanded="'+open+'"><span class="num">'+(ki+1)+'</span><span class="mt">'+esc(k.cim)+'<br><span class="mp">'+kdone(k)+' / '+k.leckek.length+' lecke</span></span><span class="chev">▶</span></button><div class="lv">';
     if(open)h+=sideLinks(k,ls,cur);
@@ -390,15 +392,16 @@ function home(){
   /* könyvjelzők */
   var bm=[];KS.forEach(function(k){k.leckek.forEach(function(l){if(prog.bm[key(k,l)])bm.push({k:k,l:l})})});
   if(bm.length){h+='<h2 class="sec">Könyvjelzők</h2><div class="bms">'+bm.map(function(x){return '<a class="bm acc-'+esc(x.k.szin)+'" href="#/l/'+esc(x.k.id)+'/'+esc(x.l.id)+'">★ '+esc(x.l.cim)+'<span>'+esc(x.k.cim)+'</span></a>'}).join('')+'</div>'}
-  h+='<h2 class="sec">Minden kurzus</h2><div class="cards">';
-  KS.forEach(function(k,i){h+=card(k,i)});
+  h+='<h2 class="sec">Kiemelt kurzusok</h2><div class="cards">';
+  KS.slice(0,6).forEach(function(k,i){h+=card(k,i)});
+  h+='<a class="jump" href="#/learn">Összes kurzus és keresés →</a>';
   h+='</div><div class="tools"><b>Haladás mentése</b><span>A haladás csak ebben a böngészőben él. Mentsd el fájlba, hogy másik eszközön vagy törlés után is megvan.</span><div><button type="button" id="exp">Mentés fájlba</button><button type="button" id="imp">Betöltés fájlból</button><input type="file" id="impf" accept="application/json,.json" hidden></div></div>';
   h+='<div class="note">Saját magyar tananyag: a szövegeket, a jeleneteket és a diagramokat külön írtuk. Oktatási célú összefoglalók, a szolgáltatások működése idővel változhat.</div>';
   main.innerHTML=h;main.querySelectorAll('[data-ward]').forEach(b=>b.onclick=()=>location.hash='/world/'+b.dataset.ward);document.title='SKOLIX — narrált, interaktív leckék magyarul';renderSide();window.scrollTo(0,0);
   $('#exp').onclick=function(){try{var b=new Blob([JSON.stringify(prog)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ai-kurzus-haladas-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('Mentve')}catch(e){toast('A mentés nem sikerült')}};
   $('#imp').onclick=function(){$('#impf').click()};
-  $('#impf').onchange=function(){var f=this.files[0];if(!f)return;if(f.size>2e6){toast('A fájl túl nagy');return}
-    var r=new FileReader();r.onload=function(){try{var data=JSON.parse(r.result);
+  $('#impf').onchange=function(){var thisInput=this,f=this.files[0];if(!f)return;if(f.size>2e6){toast('A fájl túl nagy');return}
+    var r=new FileReader();r.onload=function(){if(!document.contains(thisInput))return;try{var data=JSON.parse(r.result);
       if(!data||typeof data.done!=='object'||!data.done||Array.isArray(data.done))throw Error();
       var v=norm(data);
       /* csak ismert leckékre vonatkozó kulcsokat veszünk át, az adat nem utasítás */

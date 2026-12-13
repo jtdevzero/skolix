@@ -22,11 +22,33 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
  }
  function search(list,render,label){
    main.insertAdjacentHTML('beforeend','<label class="filter">'+esc(label)+'<input type="search" id="filter" placeholder="Például memória, SQL vagy SAP"></label><p role="status" id="matches"></p><div id="results"></div>');
+   const index=list.map(x=>normalize(x.text));
    function update(){
      const q=normalize($('#filter').value.trim());
-     const hits=list.filter(x=>normalize(x.text).includes(q));
+     const hits=list.filter((_,i)=>index[i].includes(q));
      $('#matches').textContent=hits.length+' találat';
-     $('#results').innerHTML=hits.map(render).join('');
+     const output=$('#results');
+     output.replaceChildren();
+     let start=0;
+     function append(){
+       const page=hits.slice(start,start+18);
+       output.insertAdjacentHTML('beforeend',page.map(render).join(''));
+       start+=page.length;
+       if(start<hits.length){
+         const more=document.createElement('button');
+         more.className='answer';more.id='moreResults';
+         more.textContent='További találatok · '+(hits.length-start);
+         more.onclick=()=>{
+           const previous=more.previousElementSibling;
+           more.remove();append();
+           const first=previous.nextElementSibling;
+           first.tabIndex=-1;first.focus();
+         };
+         output.append(more);
+       }
+     }
+     append();
+     if(!hits.length)output.textContent='Próbálj rövidebb keresőkifejezést.';
    }
    $('#filter').oninput=update;update();
  }
