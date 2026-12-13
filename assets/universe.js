@@ -29,6 +29,11 @@ window.Universe=function({main,items,prog,esc,link,panel}){
    function block(x,y,w,z,c){
      return '<g transform="translate('+x+' '+y+')" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round"><path fill="'+c+'" d="M-'+w+' 0l'+w+' '+w/2+' '+w+' -'+w/2+'v-'+z+'l-'+w+' -'+w/2+' -'+w+' '+w/2+'Z"/><path fill="#f8fafc" opacity=".3" d="M0 '+w/2+'l'+w+' -'+w/2+'v-'+z+'l-'+w+' '+w/2+'Z"/><path fill="#f8fafc" d="M-'+w+' -'+z+'l'+w+' -'+w/2+' '+w+' '+w/2+' -'+w+' '+w/2+'Z"/></g>';
    }
+   // Központi átszállóhely, a kiválasztott negyed felé induló csomaggal.
+   const [tx,ty]=points[selected];
+   h+='<path d="M202 138L'+tx+' '+ty+'" stroke="#1546b8" stroke-dasharray="4 4" stroke-width="3"/>';
+   h+=block(202,141,16,6,'#1546b8')+block(202,135,9,8,'#c68a12');
+   h+='<g class="courier4" style="--dx:'+(tx-202)*.54+'px;--dy:'+(ty-138)*.54+'px"><path fill="#f3bc32" stroke="#334155" stroke-width="1.5" d="M196 117h12v10h-12zM196 117l6 5 6-5"/></g>';
    points.forEach(([x,y],i)=>{
      const [,sym,c,rs]=districts[i];
      const pct=percent([...new Set(rs.flatMap(n=>lessons(paths[n])))]);

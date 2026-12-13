@@ -77,3 +77,11 @@ A `#/project/kontroller` mintájára minden szakmai pályához tartozik egy ön�
 A kezdőlap négy épülete a Tudásváros megfelelő negyedét nyitja meg. A kurzusok korábbi térképe a Világ nézetből érhető el. A 40 számolóműhely egy-egy új alkalmazási feladatot kapott négy feladattípusból. A korábbi leckeazonosítók megmaradtak.
 
 A Csomagnyomozó a jelenetben szereplő küldő és csomag alapján kérdez rá a címzettre. A Jelenet mutatása gomb visszavisz a megfelelő ábrához. A lecke megtekintéséhez egy megnyitáson belül minden jelenetet érinteni kell, az utolsó jelenetnél zárul a lecke. A korábban megszerzett teljesítések megmaradnak.
+
+## 4.0 · Akadémiák és DunaTel
+
+- A `#/orbit` a hibás és esedékes leckéket rangsorolja. Az 5, 15 és 30 perc becslés, leckénként öt perccel. Az öt szint a megtekintés és a kvízsorozat állapotát jelzi.
+- A `#/models` tizenöt állítható demonstrációt kínál saját kis ábrával. A lejátszó továbbra is az öt eredeti jelenetsémát olvassa. A kapcsolódó leckék alól közvetlenül elérhetők a modellek.
+- A `#/company` három fiktív havi zárás. Mindegyiknél a bizonylatszámot, a tisztított költséget, az eltérést és a minősítést kell megadni.
+- A `#/evidence` az utolsó sikeres modellbeállítást és a lezárt hónapokat tárolja. A meglévő mentés változatlan. A teljes profilmentésben az opcionális `skolix-evidence-v1` kulcs is szerepelhet.
+- Az új felületeket a `node tests/orbit.cjs` teszteli a két szokásos képernyőméreten. A teszt az akadémiai tesztsor része.

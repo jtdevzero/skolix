@@ -23,3 +23,10 @@
 .rows4>div{display:grid;grid-template-columns:26% 1fr auto;gap:6px;padding:12px 4px;border-bottom:1px solid #cbd5e1;font-size:15px}
 .rows4>div:nth-child(odd){background:#f1f5f9}
 #work4 output:not(:empty){padding:12px;background:#f1f5f9;border-left:4px solid #c68a12}
+.case4{display:flex;align-items:center;gap:12px;padding:14px 12px;border:1px solid #94a3b8;border-left:5px solid #921c43;border-radius:16px;background:#f1f5f9;color:#334155;text-decoration:none;box-shadow:0 4px #e2e8f0;line-height:1.45;font-size:15px}
+.case4 span{flex:1;min-width:0;overflow-wrap:anywhere}
+.case4 small{font-weight:800;letter-spacing:1px;color:#921c43}
+.case4 strong{display:block;color:#0f172a;font:700 clamp(20px,3vw,27px)/1.2 var(--pix);margin:4px 0}
+.case4>b{font-size:24px;color:#921c43}
+.more4 summary{min-height:48px;display:list-item;padding:12px;color:#1546b8;cursor:pointer;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.courier4{animation:deliver4 3s ease-in-out 2}@keyframes deliver4{75%,100%{transform:translate(var(--dx),var(--dy))}95%,100%{opacity:0}}}

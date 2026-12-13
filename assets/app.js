@@ -373,7 +373,8 @@ function home(){
   h+='<div class="launch"><a href="#/l/'+esc(first.k.id)+'/'+esc(first.l.id)+'">▶ '+(start||chosen?(D===T?'Újranézem':'Folytatás'):'Első lecke')+'</a><a href="#/orbit">Mai terv →</a></div>';
   h+='<div class="stats"><div><b>'+KS.length+'</b><span>kurzus</span></div><div><b>'+T+'</b><span>lecke</span></div><div><b>'+D+'</b><span>kész</span></div><div><b>'+sn+'</b><span>napos sorozat</span></div></div></div>';
   h+='<nav class="daily" aria-label="Napi gyakorlás"><a href="#/ismetles">'+(du.length?du.length+' ismétlés':'Ismétlés')+'</a><a href="#/world">Tudásváros</a><a href="#/forge">Műhely</a></nav>';
-  h+=academy.orbit.menu()+academy.campus.menu()+academy.studio.nav();
+  h+='<a class="case4" href="#/company">'+PX.island('chart','s','target')+'<span><small>DUNATEL · 3 HÓNAP</small><strong>Zárd le a negyedévet!</strong>Szűrd ki a dupla számlát, és készíts vezetői riportot.</span><b>→</b></a>';
+  h+=academy.orbit.menu()+'<details class="more4"><summary>További eszközök és karrierutak</summary>'+academy.campus.menu()+academy.studio.nav()+'</details>';
   h+='<a class="feature" href="#/riport">'+PX.island('chart','t','target')+'<span><small>RIPORTMŰHELY</small><b>Mentsd meg a havi riportot!</b><span>3 hónap · 3 döntés havonta</span></span><strong aria-hidden="true">→</strong></a>';
   h+=academy.shortcuts();
   var act='';

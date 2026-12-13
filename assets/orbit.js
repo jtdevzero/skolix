@@ -76,9 +76,10 @@ window.Orbit=({main,items,prog,esc,link})=>{
  }
  function models(id){
    const i=labs[Number(id)]&&Number.isInteger(Number(id))?Number(id):0;
-   const [title,keys,label,max,q,calc,unit,why]=labs[i];
+   const [,,label,max,q,calc,unit,why]=labs[i];
    $('#work4').innerHTML='<section><label>Kísérlet<select id="sim4">'+labs.map(([n],j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label><div id="plot4"></div><label>'+esc(label)+' · <b id="val4"></b><input id="range4" type="range" min="1" max="'+max+'" value="'+Math.ceil(max/2)+'"></label><p>'+esc(q)+'</p><form id="guess4"><label>Válasz '+esc(unit)+'<input type="number" required id="ans4"></label><button>Ellenőrzés</button></form><output id="result4"></output></section><section><h2>Mit figyelj?</h2><p>'+esc(why)+'</p><button id="compare4">Két beállítás összevetése</button><output id="diff4"></output>'+href('orbit','Vissza az akadémiákhoz')+href('evidence','Eredményeim')+'</section>';
    $('#sim4').onchange=e=>location.hash='/models/'+e.target.value;
+   $('#plot4').dataset.model=String(i);
    const value=()=>Number($('#range4').value);
    const draw=()=>{
      $('#val4').textContent=value();
@@ -125,7 +126,7 @@ window.Orbit=({main,items,prog,esc,link})=>{
    $('#schools4').innerHTML=concepts.map(([name,term,def],i)=>{
      const group=items.filter(x=>courses(i).includes(x.k.id));
      const next=group.slice().sort((a,b)=>rank(a)-rank(b))[0];
-     return '<article><small>'+esc(name)+' · '+group.filter(x=>level(x)>1).length+' / '+group.length+' sikeres kvíz megtekintés után</small><h3>'+esc(term)+'</h3><p>'+esc(def)+'</p>'+link(next)+href('models/'+i,'Kísérlet · '+labs[i][0])+href('exams/'+next.k.id,'Vizsga · '+next.k.cim)+'</article>';
+     return '<article><small>'+esc(name)+' · '+group.filter(x=>level(x)>1).length+' / '+group.length+' megtekintett lecke helyes kvízválasszal</small><h3>'+esc(term)+'</h3><p>'+esc(def)+'</p>'+link(next)+href('models/'+i,'Kísérlet · '+labs[i][0])+href('exams/'+next.k.id,'Vizsga · '+next.k.cim)+'</article>';
    }).join('');
  }
  const periods=[
