@@ -194,7 +194,7 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
  ['Embedding','Szöveg vagy más objektum számszerű vektora, amelyben hasonlóságot mérhetünk.','llm']
  ];
  function library(){
-   const rows=terms.map(([name,def,k])=>({name,def,text:name+' '+def,x:items.find(x=>x.k.id===k)}));
+   const rows=orbit.glossary().concat(terms).map(([name,def,k])=>({name,def,text:name+' '+def,x:items.find(x=>x.k.id===k)}));
    search(rows.concat(items.map(x=>({name:x.l.cim,def:x.l.o,text:x.l.cim+' '+x.l.o,x}))),v=>panel(v.name,'<p>'+esc(v.def)+'</p>'+(v.x?link(v.x,'Kapcsolódó lecke'):'')),'Fogalmak és lecke-összefoglalók');
  }
  function challenge(exam,courseId){
@@ -243,6 +243,7 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    host.insertAdjacentHTML('afterend','<details class="pane helper"><summary>'+icon('robot')+' Perzival · Magyarázat és jegyzet</summary><div class="districts">'+['Röviden','Működés','Kapcsolatok','Gyakorlat'].map((t,i)=>'<button data-view="'+i+'">'+t+'</button>').join('')+'</div><div id="explain"></div><label>Saját jegyzet<textarea maxlength="3000" id="memo" rows="3"></textarea></label><small id="saveNote" role="status">Csak ezen a böngészőn belül, a haladásfájltól külön.</small></details>');
    studio.context(k,l);
    window.Lens(k,l,esc,host);
+   host.insertAdjacentHTML('afterend',orbit.related(k));
    function explain(i){
      const exp=$('#explain');
      const names=new Map(l.n.map(n=>[n[0],n[1]]));

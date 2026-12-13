@@ -98,11 +98,41 @@ window.Orbit=({main,items,prog,esc,link})=>{
      $('#result4').textContent=ok?'Helyes! '+calc(x)+' '+unit+save('lab'+i,x):'Próbáld újra! '+why;
    };
  }
+ const concepts=[
+ ['Adatminőség','Hibaarány','Az elutasított rekordok száma osztva az összes vizsgált rekord számával. A szűrés után maradt sorokat nevezőnek használni torzít.'],
+ ['Gépi tanulás','ReLU','Olyan aktivációs függvény, amely a negatív bemenetet nullára cseréli, a pozitív bemenetet változatlanul hagyja.'],
+ ['Nyelvi modellek','Oksági maszk','Megakadályozza, hogy egy szövegpozíció későbbi tokenekre figyeljen. A saját pozíciója megengedett.'],
+ ['Termékdöntések','Küszöbérték','A döntési szabály határa. Mindig vizsgáld meg a pontos határértéket és a két szomszédját is.'],
+ ['Ügynöktervezés','Lépéskeret','Az engedélyezett végrehajtási lépések felső határa. Egy lépés több külön eszközhívást is indíthat.'],
+ ['Adatmigráció','Kötegméret','Az egy műveletben feldolgozható rekordok száma. A túl nagy köteg növelheti az újrapróbálás költségét.'],
+ ['SQL és elemzés','Kardinalitás','Táblák kapcsolatánál azt fejezi ki, hány sor kapcsolódhat a másik oldal egy sorához. Hibás feltételezése dupla elszámoláshoz vezethet.'],
+ ['Programozás','LIFO','Az utoljára betett elem kerül ki először. Így működhet egy szerkesztő visszavonási előzménye.'],
+ ['Szemantikus keresés','Euklideszi távolság','Az egyes koordináták különbségének négyzetösszegéből vont négyzetgyök. A skálázás megváltoztathatja a legközelebbi találatot.'],
+ ['Vállalati AI','Kontextuskeret','Az egyszerre kezelhető tokenek kerete. Dokumentumkereséskor a kérdés és a válasz számára is hagyj helyet.'],
+ ['Hálózat és web','Késleltetés','A kérés indítása és a válasz megérkezése közti idő. A másodpercenkénti kérésszám ettől külön mérőszám.'],
+ ['Pénzügy és SAP','Cash flow','Egy időszak tényleges pénzmozgásainak egyenlege. A könyvelt eredmény és a pénzeszközök változása eltérhet.'],
+ ['Felhőarchitektúra','Szűk keresztmetszet','Az a komponens, amely az adott terhelés mellett korlátozza az egész rendszer áteresztőképességét.'],
+ ['Üzemeltetés','Kritikus út','Az egymástól függő tevékenységek leghosszabb időigényű lánca. Rövidítésekor másik út válhat kritikussá.'],
+ ['Telekommunikáció','Hátralék','A már beérkezett, még le nem zárt ügyek száma. A növekvő hátralékot átmeneti kapacitásnöveléssel lehet ledolgozni.']
+ ];
+ const courses=i=>labs[i][1].split(' ');
+ const glossary=()=>concepts.map(([,term,def],i)=>[term,def,courses(i)[0]]);
+ function related(k){
+   const i=labs.findIndex((_,j)=>courses(j).includes(k.id));
+   return i<0?'':'<div class="sx">'+href('models/'+i,'Kísérlet · '+labs[i][0])+'</div>';
+ }
+ function schools(){
+   $('#schools4').innerHTML=concepts.map(([name,term,def],i)=>{
+     const group=items.filter(x=>courses(i).includes(x.k.id));
+     const next=group.slice().sort((a,b)=>rank(a)-rank(b))[0];
+     return '<article><small>'+esc(name)+' · '+group.filter(x=>level(x)>1).length+' / '+group.length+' sikeres kvíz megtekintés után</small><h3>'+esc(term)+'</h3><p>'+esc(def)+'</p>'+link(next)+href('models/'+i,'Kísérlet · '+labs[i][0])+href('exams/'+next.k.id,'Vizsga · '+next.k.cim)+'</article>';
+   }).join('');
+ }
  function open(p){
    const name={orbit:'Tudásprofil',models:'Kísérletek',company:'DunaTel zárás',evidence:'Munkanapló'}[p[0]];
    document.title=name+' — SKOLIX';
    main.innerHTML='<div class="eyebrow">SKOLIX / 4.0</div><h1>'+esc(name)+'</h1>'+menu()+'<div id="work4"></div>';
    ({orbit:plan,models,company,evidence})[p[0]](p[1]);
  }
- return {menu,open,has:id=>['orbit','models','company','evidence'].includes(id)};
+ return {menu,glossary,related,open,has:id=>['orbit','models','company','evidence'].includes(id)};
 };
