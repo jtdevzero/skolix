@@ -1,0 +1,37 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname,'..');
+const html = fs.readFileSync(path.join(root,'index.html'),'utf8');
+global.window = global;
+global.AK = {kurzusok:[],add(k){
+  const found=this.kurzusok.find(c=>c.id===k.id);
+  if(found) found.leckek.push(...k.leckek); else this.kurzusok.push(k);
+}};
+for(const [,file] of html.matchAll(/<script src="(kurzusok\/[^"]+)"/g)) require(path.join(root,file));
+const ids = new Set(), courses=new Set();
+let scenes=0, moves=0;
+for (const k of AK.kurzusok) {
+  assert(/^[a-z0-9-]+$/.test(k.id)&&!courses.has(k.id)&&k.leckek.length);
+  courses.add(k.id);
+  for(const l of k.leckek){
+    const id=k.id+'/'+l.id;
+    assert(/^[a-z0-9-]+$/.test(l.id)&&!ids.has(id),id);
+    ids.add(id);
+    assert(l.cim&&l.o&&l.s.length&&l.r.length&&l.q.m&&l.q.v[l.q.h]&&l.q.k,id);
+    assert.equal(new Set(l.q.v).size,l.q.v.length,id);
+    assert(['hub','flow','split','cycle','layers'].includes(l.mod),id);
+    const nodes=new Set(l.n.map(n=>n[0]));
+    assert.equal(nodes.size,l.n.length,id);
+    for(const [a,b] of l.e||[])assert(nodes.has(a)&&nodes.has(b),id);
+    for(const s of l.s){
+      scenes++;
+      assert(s.t&&s.c,id);
+      for(const x of s.on||[])assert(nodes.has(x),id);
+      for(const [a,b,v] of s.go||[]){assert(nodes.has(a)&&nodes.has(b)&&v,id);moves++}
+    }
+  }
+}
+for(const u of AK.utak) for(const id of u.k) assert(courses.has(id),id);
+assert(ids.size>=346&&courses.size>=43);
+console.log({courses:courses.size,lessons:ids.size,scenes,moves});

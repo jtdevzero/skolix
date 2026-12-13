@@ -1,0 +1,10 @@
+{
+  "name": "skolix",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/content.cjs && node tests/diagram.cjs",
+    "test:academy": "node tests/academy.cjs"
+  },
+  "devDependencies": {"playwright":"1.63.0"}
+}
