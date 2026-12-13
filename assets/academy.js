@@ -56,7 +56,7 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    search(KS.map(k=>({k,text:[k.cim,k.leiras,...k.leckek.map(l=>l.cim)].join(' ')})),({k})=>{
      const q=normalize($('#filter').value.trim());
      const found=k.leckek.filter(l=>normalize(l.cim).includes(q));
-     return '<details class="pane" '+(q?'open':'')+'><summary>'+icon(PX.courseIcon(k))+' '+esc(k.cim)+' <small>'+kdone(k)+' / '+k.leckek.length+'</small></summary><p>'+esc(k.leiras)+'</p>'+(found.length?found:k.leckek).map(l=>link({id:key(k,l),l},(prog.done[key(k,l)]?'✓ ':'')+l.cim)).join('')+'<a class="jump" href="#/exams/'+esc(k.id)+'">Kurzusvizsga →</a></details>';
+     return '<details class="pane course45" '+(q?'open':'')+'><summary>'+Finish.cover(k)+'<span>'+esc(k.cim)+'<small>'+kdone(k)+' / '+k.leckek.length+' lecke</small></span></summary><p>'+esc(k.leiras)+'</p>'+(found.length?found:k.leckek).map(l=>link({id:key(k,l),l},(prog.done[key(k,l)]?'✓ ':'')+l.cim)).join('')+'<a class="jump" href="#/exams/'+esc(k.id)+'">Kurzusvizsga →</a></details>';
    },'Keresés a kurzusok és leckék között');
  }
  const campus=window.SkolixCampus({main,items,prog,esc,link,toast,dueList});
@@ -238,10 +238,11 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    const host=$('#exam');
    function paint(){
      if(i===run.length){
-       host.innerHTML=panel('Eredmény','<p>'+ (i-wrong.length)+' / '+i+' helyes válasz</p>'+wrong.map(x=>link(x)).join('')+(wrong.length?'<button class="answer" id="retry">Csak a hibás kérdések újra ('+wrong.length+')</button>':'')+(exam&&!repairs&&!retry&&!wrong.length?'<p>SKOLIX · '+esc(course?.cim||'Vegyes')+' · Sikeres gyakorlóvizsga · '+ymd(new Date())+'</p><button id="print">Emléklap nyomtatása</button>':'')+'<a class="jump" href="#/learn">Tovább a leckékhez</a>');
+       host.innerHTML=panel('Eredmény','<p>'+ (i-wrong.length)+' / '+i+' helyes válasz</p>'+wrong.map(x=>link(x)).join('')+(wrong.length?'<button class="answer" id="retry">Csak a hibás kérdések újra ('+wrong.length+')</button>':'')+(exam&&!repairs&&!retry&&!wrong.length?Finish.certificate(course,i,ymd(new Date()),esc):'')+'<a class="jump" href="#/learn">Tovább a leckékhez</a>');
        if($('#retry'))$('#retry').onclick=()=>{run=wrong;wrong=[];i=0;retry=true;paint()};
        if(repairs)host.insertAdjacentHTML('beforeend','<button class="answer" id="again45">Frissített javítólista</button>');
        if($('#again45'))$('#again45').onclick=()=>open(['javitas']);
+       if($('#save45'))$('#save45').onclick=Finish.download;
        if($('#print'))$('#print').onclick=()=>window.print();return;
      }
      const x=run[i],q=repairs?Mastery.questions(x.k,x.l)[x.j]:x.l.q;
@@ -267,6 +268,8 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
      for(let el=host;el!==document.body;el=el.parentElement){
        for(const sibling of el.parentElement.children)if(sibling!==el)sibling.inert=on;
      }
+     if(on&&document.fullscreenEnabled&&host.requestFullscreen)host.requestFullscreen().catch(()=>{});
+     if(!on&&document.fullscreenElement===host)document.exitFullscreen().catch(()=>{});
      $('#focusmode').focus({preventScroll:true})};
    host.insertAdjacentHTML('afterend','<details class="pane helper"><summary>'+icon('robot')+' Perzival · Magyarázat és jegyzet</summary><div class="districts">'+['Röviden','Működés','Kapcsolatok','Gyakorlat'].map((t,i)=>'<button data-view="'+i+'">'+t+'</button>').join('')+'</div><div id="explain"></div><label>Saját jegyzet<textarea maxlength="3000" id="memo" rows="3"></textarea></label><small id="saveNote" role="status">Csak ezen a böngészőn belül, a haladásfájltól külön.</small></details>');
    studio.context(k,l);
@@ -286,6 +289,7 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    const memo=$('#memo');memo.value=readNotes()[id]||'';
    memo.oninput=()=>{try{const notes=readNotes();if(memo.value.trim())notes[id]=memo.value;else delete notes[id];localStorage.setItem(noteKey,JSON.stringify(notes));$('#saveNote').textContent='Helyben mentve, a haladásfájltól külön.'}catch{$('#saveNote').textContent='A jegyzet mentése sikertelen.'}};
  }
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('cinema'))$('#focusmode')?.click()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cinema'))$('#focusmode').click()});
  const orbit=window.Orbit({main,items,prog,esc,link});
  const universe=window.Universe({main,items,prog,esc,link,panel});

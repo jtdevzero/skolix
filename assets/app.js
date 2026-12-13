@@ -352,7 +352,7 @@ $('#scrim').onclick=closeMenu;
 function ring(d,t,c){var r=15,L=2*Math.PI*r,f=t?d/t:0;
   return '<svg class="ring" viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><circle cx="20" cy="20" r="'+r+'" fill="none" stroke="#e2e8f0" stroke-width="4"/><circle cx="20" cy="20" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(f*L).toFixed(1)+' '+L.toFixed(1)+'" transform="rotate(-90 20 20)"/></svg>'}
 function card(k,i){var d=kdone(k),n=k.leckek.length,first=k.leckek.filter(function(l){return !prog.done[key(k,l)]})[0]||k.leckek[0],kd=PX.kindOfCourse(k);
-  return '<a class="card acc-' +esc(k.szin)+'" href="#/l/'+esc(k.id)+'/'+esc(first.id)+'"><div class="ch"><span class="cic">'+PX.svg(PX.courseIcon(k),kd,4,'pxi')+'</span><h3>'+esc(k.cim)+'</h3></div><p>'+esc(k.leiras)+'</p>'+PX.bar(d,n,(PX.KC[kd]||PX.KC.x).a)+'<div class="meta">'+n+' lecke · '+d+' kész'+(d===n?' ★':'')+'</div></a>'}
+  return '<a class="card acc-' +esc(k.szin)+'" href="#/l/'+esc(k.id)+'/'+esc(first.id)+'"><div class="ch"><span class="cic">'+Finish.cover(k)+'</span><h3>'+esc(k.cim)+'</h3></div><p>'+esc(k.leiras)+'</p>'+PX.bar(d,n,(PX.KC[kd]||PX.KC.x).a)+'<div class="meta">'+n+' lecke · '+d+' kész'+(d===n?' ★':'')+'</div></a>'}
 
 function byId(id){for(var i=0;i<KS.length;i++)if(KS[i].id===id)return KS[i];return null}
 function nextUndone(k){return k.leckek.filter(function(l){return !prog.done[key(k,l)]})[0]}
@@ -374,7 +374,7 @@ function home(){
     var candidateLesson=academy.campus.routeItems(path).find(x=>!prog.done[x.id]);
     if(candidateLesson)first=candidateLesson;
   }
-  var h='<div class="hero campus today"><div class="eyebrow">SKOLIX 4.0 / '+(chosen?esc(path.cim):'MAI KÜLDETÉS')+'</div>'+
+  var h='<div class="hero campus today"><div class="eyebrow">SKOLIX 4.5 / '+(chosen?esc(path.cim):'MAI KÜLDETÉS')+'</div>'+
     '<h1>'+(start||chosen?'Innen <em>folytasd</em>':'Indulj <em>felfedezni!</em>')+'</h1>'+
     '<div class="art">'+academy.universe.preview()+'</div>'+
     '<p><strong>'+esc(first.l.cim)+'</strong><br>'+esc(first.k.cim)+' · '+first.l.s.length+' jelenet</p>';
@@ -390,11 +390,11 @@ function home(){
   act+='<a class="act acc-gold" href="#/ismetles"><span class="al">Ismétlés</span><b>'+(du.length?du.length+' kérdés esedékes':'Nincs esedékes kérdés')+'</b><span>Amit megválaszoltál, a megfelelő időközönként újra elétted lesz.</span></a>';
   h+='<div class="acts">'+act+'</div>';
   /* útvonalak */
-  h+='<h2 class="sec" id="paths" tabindex="-1">Tanulási útvonalak</h2><div class="paths">';
+  h+='<details class="more4 tracks45"><summary id="paths" tabindex="0">Tanulási útvonalak · '+AK.utak.length+'</summary><div class="paths">';
   (window.AK.utak||[]).forEach(function(u){var ks=u.k.map(byId).filter(Boolean),t=0,d=0;ks.forEach(function(k){t+=k.leckek.length;d+=kdone(k)});
     var nx=null;for(var i=0;i<ks.length&&!nx;i++){var l=nextUndone(ks[i]);if(l)nx={k:ks[i],l:l}}
     h+='<div class="path"><div class="pt">'+(ks.length?PX.svg(PX.courseIcon(ks[0]),PX.kindOfCourse(ks[0]),3):'')+'<b>'+esc(u.cim)+'</b><span>'+d+' / '+t+'</span></div><p>'+esc(u.leiras)+'</p><div class="pb"><i style="width:'+(t?d/t*100:0)+'%"></i></div><div class="pk2">'+ks.map(function(k){return '<a class="pill acc-' +esc(k.szin)+(kdone(k)===k.leckek.length?' dn':'')+'" href="#/l/'+esc(k.id)+'/'+esc(k.leckek[0].id)+'">'+esc(k.cim)+'</a>'}).join('')+'</div>'+(nx?'<a class="go2" href="#/l/'+esc(nx.k.id)+'/'+esc(nx.l.id)+'">Tovább: '+esc(nx.l.cim)+' →</a>':'<span class="go2 fin">Útvonal teljesítve ✓</span>')+'</div>'});
-  h+='</div>';
+  h+='</div></details>';
   /* könyvjelzők */
   var bm=[];KS.forEach(function(k){k.leckek.forEach(function(l){if(prog.bm[key(k,l)])bm.push({k:k,l:l})})});
   if(bm.length){h+='<h2 class="sec">Könyvjelzők</h2><div class="bms">'+bm.map(function(x){return '<a class="bm acc-'+esc(x.k.szin)+'" href="#/l/'+esc(x.k.id)+'/'+esc(x.l.id)+'">★ '+esc(x.l.cim)+'<span>'+esc(x.k.cim)+'</span></a>'}).join('')+'</div>'}
@@ -488,7 +488,7 @@ function route(){
   if(academy.has(p[0])){
     stopPlayer();renderSide();academy.open(p);window.scrollTo(0,0);return;
   }
-  if(p[0]==='paths'){if(!$('#paths'))home();$('#paths').focus();$('#paths').scrollIntoView();return}
+  if(p[0]==='paths'){if(!$('#paths'))home();$('#paths').parentElement.open=true;$('#paths').focus();$('#paths').scrollIntoView();return}
   if(p[0]==='l'&&p[1]&&p[2])lesson(p[1],p[2]);else if(p[0]==='ismetles')review();else home();
 }
 window.addEventListener('hashchange',route);

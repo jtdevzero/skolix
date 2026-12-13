@@ -207,7 +207,7 @@ window.Orbit=({main,items,prog,esc,link})=>{
  function open(p){
    const name={orbit:'Tudásprofil',models:'Kísérletek',company:'DunaTel zárás',evidence:'Munkanapló'}[p[0]];
    document.title=name+' — SKOLIX';
-   main.innerHTML='<div class="eyebrow">SKOLIX / 4.0</div><h1>'+esc(name)+'</h1>'+menu()+'<div id="work4"></div>';
+   main.innerHTML='<div class="eyebrow">SKOLIX / 4.5</div><h1>'+esc(name)+'</h1>'+menu()+'<div id="work4"></div>';
    ({orbit:plan,models,company,evidence})[p[0]](p[1]);
  }
  return {menu,glossary,related,open,has:id=>['orbit','models','company','evidence'].includes(id)};

@@ -1,0 +1,35 @@
+:root{scroll-padding-top:80px;scroll-padding-bottom:98px}
+#quiz,.award45,.course45,.weak45,.study45{overflow-wrap:anywhere;min-width:0}
+.brand img{margin-right:7px;vertical-align:middle}
+.cover45{display:block;width:74px;height:auto;flex:none}
+.card .cic{width:66px;height:58px;background:transparent;border:none}
+.cic .cover45{width:66px}
+.course45.pane{padding:10px 14px}
+.course45 summary{display:flex;align-items:center;gap:12px;min-height:78px;text-align:left;cursor:pointer}
+.course45 summary>span{min-width:0;flex:1}
+.course45 small{display:block;font:600 14px/1.5 Inter,sans-serif;color:#334155}
+.course45 summary:after{content:'+';font-size:23px;color:#1546b8}
+.course45[open] summary:after{content:'−'}
+.course45[open]{border-color:#1546b8}
+.study45{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.study45 button,.next45,.repairs45,.weak45 summary,.source45 summary,.more4 summary{background:#f1f5f9;border:1px solid #94a3b8;border-radius:12px;min-height:46px;min-width:46px;max-width:100%;padding:11px 14px;font:700 15px/1.5 Inter,sans-serif;color:#1546b8;cursor:pointer}
+.study45 button,.next45{box-shadow:0 3px #1546b8}
+#jump45{color:#006b50;box-shadow:0 3px #006b50}
+.repairs45{display:flex;align-items:center;margin:14px 0;color:#921c43;text-decoration:none;border-left:5px solid #921c43}
+.more4,.weak45,.source45{margin:12px 0}
+#quiz .q{margin:14px 0;font-size:18px;line-height:1.55}
+#quiz .why{line-height:1.55}
+.next45{margin:12px 0}
+#quiz .opt{white-space:normal;overflow-wrap:anywhere;min-height:46px}
+.award45{margin:20px auto;background:radial-gradient(#cbd5e1 1px,transparent 1px) 0 0/19px 19px,#f8fafc;padding:22px;border-radius:20px;border:5px double #c68a12;text-align:center}
+.award45 h2{color:#006b50;font:700 clamp(24px,4vw,36px)/1.15 var(--pix)}
+.award45 h3{margin:18px auto;color:#1546b8}
+main :is(button,input,summary,select,a,textarea,[tabindex]):focus-visible{outline:3px solid #1546b8;outline-offset:3px}
+.cinema #player{background:#f8fafc;max-width:none;max-height:none;overscroll-behavior:contain}
+.cinema #player .scenehead{background:#f1f5f9}
+.cinema #player .cap{font-size:18px;line-height:1.55}
+.cinema #player .tx{max-width:56ch}
+@media(min-width:1050px){#results:has(.course45){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}#results .course45{margin:0}}
+@media(prefers-reduced-motion:no-preference){.award45 img{animation:win45 .56s ease-out}.main>h1,.course45[open] .jump,.main>.hero{animation:in45 .22s ease-out}@keyframes in45{from{opacity:.55;transform:translateY(4px)}}@keyframes win45{from{transform:translateY(8px) rotate(-8deg) scale(.8)}60%{transform:translateY(-4px) scale(1.05)}}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{body:has(.award45) :is(.top,#dock,#side,.scrim),body:has(.award45) main>:not(#exam),#exam:has(.award45) .pane>:not(.award45){display:none!important}body:has(.award45) main{padding:0;margin:0;width:100%}}
