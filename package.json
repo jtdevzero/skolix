@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "test": "node tests/content.cjs && node tests/diagram.cjs",
-    "test:academy": "node tests/academy.cjs"
+    "test:academy": "node tests/academy.cjs && node tests/offline.cjs"
   },
   "devDependencies": {"playwright":"1.63.0"}
 }

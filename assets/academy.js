@@ -56,6 +56,38 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    panel('Gyakorold újra',weak.map(x=>link(x)).join('')||'Nincs hibásan megválaszolt lecke.')+
    panel('Könyvjelzők',items.filter(x=>prog.bm[x.id]).map(x=>link(x)).join('')||'A csillaggal menthetsz leckéket.')+
    panel('Saját jegyzetek',items.filter(x=>typeof notes[x.id]==='string').map(x=>link(x)+'<p class="memo">'+esc(notes[x.id])+'</p>').join('')||'A leckék alatt írhatsz jegyzeteket.'));
+   if('serviceWorker' in navigator && window.isSecureContext){
+     main.insertAdjacentHTML('beforeend',panel('Offline tanulás','<p>A teljes tananyagot ezen az eszközön tárolhatod. A jegyzetek külön, csak ebben a böngészőben maradnak.</p><button class="answer" id="offline">Tananyag letöltése</button><p role="status" id="network"></p>'));
+     const button=$('#offline'),status=$('#network');
+     const scope=new URL('./',location.href).href;
+     function show(active){
+       button.textContent=active?'Offline másolat törlése':'Tananyag letöltése';
+       status.textContent=active?'A tananyag offline is elérhető.':'';
+       button.disabled=false;
+     }
+     button.disabled=true;
+     navigator.serviceWorker.getRegistration(scope).then(reg=>show(reg?.scope===scope&&!!reg.active)).catch(()=>show(false));
+     button.onclick=async()=>{
+       button.disabled=true;
+       try{
+         const reg=await navigator.serviceWorker.getRegistration(scope);
+         if(reg?.scope===scope&&reg.active){
+           await reg.unregister();
+           for(const name of await caches.keys())if(name.startsWith('skolix:'+scope+':'))await caches.delete(name);
+           show(false);status.textContent='Másolat törölve. A haladásod megmaradt.';
+         }else{
+           status.textContent='Letöltés folyamatban…';
+           const fresh=await navigator.serviceWorker.register('./sw.js',{scope});
+           const worker=fresh.installing||fresh.waiting||fresh.active;
+           await new Promise((resolve,reject)=>{
+             function check(){if(worker.state==='activated')resolve();if(worker.state==='redundant')reject()}
+             worker.addEventListener('statechange',check);check();
+           });
+           show(true);
+         }
+       }catch{button.disabled=false;status.textContent='A művelet sikertelen. Ellenőrizd a tárhelyet és a kapcsolatot.'}
+     };
+   }
  }
  const terms=[
  ['Agent','Szoftver, amely egy célhoz lépéseket választ, eszközt hívhat, és az eredmény szerint folytatja.','agent'],
