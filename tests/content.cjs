@@ -10,6 +10,7 @@ global.AK = {kurzusok:[],add(k){
 }};
 for(const [,file] of html.matchAll(/<script src="(kurzusok\/[^"]+)"/g)) require(path.join(root,file));
 const ids = new Set(), courses=new Set();
+const questions=new Set();
 let scenes=0, moves=0;
 for (const k of AK.kurzusok) {
   assert(/^[a-z0-9-]+$/.test(k.id)&&!courses.has(k.id)&&k.leckek.length);
@@ -20,6 +21,7 @@ for (const k of AK.kurzusok) {
     ids.add(id);
     assert(l.cim&&l.o&&l.s.length&&l.r.length&&l.q.m&&l.q.v[l.q.h]&&l.q.k,id);
     assert.equal(new Set(l.q.v).size,l.q.v.length,id);
+    assert(!questions.has(l.q.k),l.q.k);questions.add(l.q.k);
     assert(['hub','flow','split','cycle','layers'].includes(l.mod),id);
     const nodes=new Set(l.n.map(n=>n[0]));
     assert.equal(nodes.size,l.n.length,id);

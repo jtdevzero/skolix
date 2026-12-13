@@ -13,7 +13,7 @@ leckek:[
  {c:'Stabilitás',on:['s'],t:'Az elemek ne ugorjanak el, miközben a felhasználó éppen kattintana. A web CLS-mutatója ezt méri.'},
  {c:'Mérés',on:['m'],t:'A fejlesztő gépe gyors. Közepes telefonon és lassú hálózaton mérjünk, mert a felhasználók nagy része ilyet használ.'}],
  r:['Betöltés, válaszkészség, stabilitás.','LCP, INP és CLS a webes mutatók.','Közepes telefonon mérjünk.'],
- q:{k:'Mit mér a CLS?',v:['A betöltés hosszát','Az elrendezés ugrálását','A memóriát','A csomagméretet'],h:1,m:'A CLS azt méri, mennyire mozdulnak el váratlanul az elemek.'}},
+ q:{k:'Egy későn megjelenő kép lejjebb tolja a gombot. Mivel előzhető meg ez az elmozdulás?',v:['Nagyobb képfájllal','A kép helyének előzetes lefoglalásával','Több betűkészlettel','A gomb átnevezésével'],h:1,m:'Ha a böngésző előre ismeri a kép méretarányát, már betöltés előtt helyet tud hagyni neki. Így a gomb a helyén marad.'}},
 {id:'tp-inditas',cim:'Indulási idő',
  o:'Az első benyomás: mennyi idő után használható az app?',
  mod:'flow',
