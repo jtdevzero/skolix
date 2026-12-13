@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<title>SKOLIX — narrált, interaktív leckék magyarul</title>
+<meta name="description" content="Ingyenes, magyar nyelvű AI-kurzus: minden lecke egy narrált, jelenetekre bontott interaktív diagram. LLM-ek, agentek, MCP, memória, RAG, rendszertervezés. Minden adat csak a saját böngésződben marad.">
+<meta name="theme-color" content="#f8fafc">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.AK={kurzusok:[],add:function(k){for(var i=0;i<this.kurzusok.length;i++){if(this.kurzusok[i].id===k.id){this.kurzusok[i].leckek=this.kurzusok[i].leckek.concat(k.leckek);return}}this.kurzusok.push(k)}};</script>
+<script src="kurzusok/k01-memoria.js"></script>
+<script src="kurzusok/k01b-agent.js"></script>
+<script src="kurzusok/k02-llm.js"></script>
+<script src="kurzusok/k03-rag.js"></script>
+<script src="kurzusok/k04-mcp.js"></script>
+<script src="kurzusok/k05-biztonsag.js"></script>
+<script src="kurzusok/k06-rendszer.js"></script>
+<script src="kurzusok/k07-halozat.js"></script>
+<script src="kurzusok/k08-devops.js"></script>
+<script src="kurzusok/k09-felho.js"></script>
+<script src="kurzusok/k10-algo.js"></script>
+<script src="kurzusok/k11-mlops.js"></script>
+<script src="kurzusok/k12-eletciklus.js"></script>
+<script src="kurzusok/k13-adatbazis.js"></script>
+<script src="kurzusok/k14-web.js"></script>
+<script src="kurzusok/k15-kripto.js"></script>
+<script src="kurzusok/k16-git.js"></script>
+<script src="kurzusok/k17-elosztott.js"></script>
+<script src="kurzusok/k18-oprendszer.js"></script>
+<script src="kurzusok/k19-nyelvek.js"></script>
+<script src="kurzusok/k20-adatmernok.js"></script>
+<script src="kurzusok/k21-gepi-tanulas.js"></script>
+<script src="kurzusok/k22-megbizhatosag.js"></script>
+<script src="kurzusok/k23-tervezes.js"></script>
+<script src="kurzusok/k24-api.js"></script>
+<script src="kurzusok/k25-kiberbiztonsag.js"></script>
+<script src="kurzusok/k26-ai-gyakorlat.js"></script>
+<script src="kurzusok/k27-erp.js"></script>
+  <script src="kurzusok/k28-sap-alapok.js"></script>
+  <script src="kurzusok/k29-sap-fico.js"></script>
+  <script src="kurzusok/k30-sap-mm-sd.js"></script>
+  <script src="kurzusok/k31-sap-pp.js"></script>
+  <script src="kurzusok/k32-sap-basis-abap.js"></script>
+  <script src="kurzusok/k33-sap-bevezetes.js"></script>
+  <script src="kurzusok/k34-sql-gyakorlat.js"></script>
+  <script src="kurzusok/k35-statisztika.js"></script>
+  <script src="kurzusok/k36-ab-teszt.js"></script>
+  <script src="kurzusok/k37-vizualizacio.js"></script>
+  <script src="kurzusok/k38-idosorok.js"></script>
+  <script src="kurzusok/k39-mobil-alapok.js"></script>
+  <script src="kurzusok/k40-offline-first.js"></script>
+  <script src="kurzusok/k41-push.js"></script>
+  <script src="kurzusok/k42-app-teljesitmeny.js"></script>
+  <script src="kurzusok/k43-hozzaferhetoseg.js"></script>
+<script src="kurzusok/k44-dunatel.js"></script>
+<script src="kurzusok/utak.js"></script>
+<script src="assets/pixel.js"></script>
+<link rel="stylesheet" href="assets/academy.css">
+<script src="assets/labs.js" defer></script>
+<script src="assets/academy.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menu-btn" type="button" aria-controls="side" aria-expanded="false">☰ Leckék</button>
+  <a class="brand" href="#/"><svg width="35" height="38" viewBox="0 0 36 38" aria-hidden="true"><path fill="#1746a2" d="M1 9 18 0 35 9 27 14 18 9 10 13 27 22 18 27 1 18Z"/><path fill="#006b4f" d="M35 12V28L18 37 1 28 9 23 18 28 27 23 19 19Z"/><path fill="#d4a017" d="M12 14 18 11 24 14 18 17Z"/></svg>SKOL<em>IX</em></a>
+  <a class="chip" id="streak" href="#/ismetles" hidden></a>
+  <div class="prog" aria-live="polite"><div class="bar"><i id="prog-bar" style="width:0"></i></div><span id="prog-txt">0 / 0 lecke</span></div>
+</header>
+<nav id="dock" aria-label="Főmenü"></nav>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Kurzusok és leckék"></nav>
+  <div class="scrim" id="scrim"></div>
+  <main class="main" id="main"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<noscript><p style="padding:24px">A kurzus működéséhez JavaScript szükséges.</p></noscript>
+</body>
+</html>

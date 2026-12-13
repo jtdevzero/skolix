@@ -1,1 +1,33 @@
-# skolix
+# SKOLIX
+
+44 kurzus · 358 lecke · 9 útvonal · 15 helyi szimuláció. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
+
+Narrált, jelenetekre bontott interaktív leckék magyarul: LLM-ek, agentek, memória, MCP, RAG, rendszertervezés. Minden lecke egy animált diagram, amelyen a kérések és adatok vándorolnak az elemek között, közben magyar narráció és felirat vezeti végig a folyamatot.
+
+Saját tananyag: a szövegeket, a jeleneteket és a diagramokat mi írtuk. Más szolgáltatás kurzusának szövege vagy leckelistája nincs benne.
+
+- Statikus oldal, build nélkül: `index.html`, `assets/` (motor és stílus), `kurzusok/kNN-*.js` (a leckék tartalma), `fonts/` (helyi Pixelify Sans, Cardo és Inter, SIL OFL).
+- A haladás csak a böngésző localStorage-ában tárolódik (`ai-kurzus-v1`).
+- A narráció a böngésző beépített hangját használja (`speechSynthesis`). Ha nincs magyar hang, a felirat olvasási tempóban lép tovább.
+- A Perzival magyarázatai a lecke saját jeleneteiből és adatátadásaiból épülnek fel. Nincs távoli AI-hívás.
+- A profilban a heti cél és a jegyzetek külön helyi adatként élnek. Az eredeti JSON-mentés kizárólag a régi haladási mezőket tartalmazza.
+- Az offline másolatot a Profilban lehet letölteni és törölni HTTPS-en vagy localhoston. A gyorsítótár verzióját kiadáskor frissíteni kell a sw.js-ben. A frissítéshez online kapcsolat és a régi lapok bezárása szükséges.
+
+## Fejlesztés és ellenőrzés
+
+A gyökérből statikus fájlkiszolgálóval futtatható. Például `python3 -m http.server 8000 --bind 127.0.0.1`. A weboldalhoz nincs csomagtelepítés vagy fordítás. A böngészőteszthez a korábbi repóból átvett Playwright szükséges.
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+npm run test:academy
+```
+
+A TERV.md a korábbi alkalmazás történeti terve. A további kiadásokhoz a [fejlesztési terv](docs/ROADMAP.md) az irányadó.
+
+## Új lecke írása
+
+Egy lecke kompakt adat, a motor rajzolja ki. Séma a `kurzusok/k01-memoria.js` fejlécében. Elrendezések: `flow` (sorokban, kígyózva), `hub` (középen egy elem), `cycle` (körforgás), `layers` (egymás alatt), `split` (szétosztás és összegyűjtés). A pozíciókat a motor számolja, telefonon automatikusan álló elrendezésre vált.
+
+Új kurzusfájl után fel kell venni egy `<script>` sort az `index.html`-ben.
