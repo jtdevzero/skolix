@@ -161,6 +161,22 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    }
  }
  const terms=[
+ ['Precizitás','Az összes pozitív jelzésből a helyesek aránya. Tíz jelzésből nyolc helyes esetén 80%.','muhely-1'],
+ ['Visszahívás','A tényleges pozitív esetek mekkora részét sikerült megtalálni. A kihagyott esetek a nevezőben szerepelnek.','muhely-6'],
+ ['Költésbontás','Az összeg változását egységdíj- és mennyiségváltozásra bontjuk. A két rész összege egyezzen a teljes eltéréssel.','muhely-22'],
+ ['Egységfedezet','Az egységár és az egy egységre jutó változó költség különbsége.','koltseg'],
+ ['Köteg','Egyszerre feldolgozott elemek csoportja. A maradék is külön futást igényelhet.','muhely-3'],
+ ['Ellenőrzőpont','A már biztosan feldolgozott adatok határa. Innen folytatható a megszakított munka.','muhely-16'],
+ ['Idempotencia','Ugyanazt a műveletet megismételve a kívánt végállapot ugyanaz marad.','muhely-36'],
+ ['LEFT JOIN','A bal oldal minden sorát megtartó illesztés. Több jobb oldali pár esetén egy bal sor többször is megjelenhet.','muhely-14'],
+ ['NULL','Adatbázisban hiányzó vagy ismeretlen érték jelölése. A nulla ismert számérték.','muhely-15'],
+ ['Generátor','Pythonban sorban adja a következő elemeket. Kimerülés után egy újabb bejáráshoz új példány kell.','muhely-11'],
+ ['Egyedi kulcs','Olyan mező vagy mezőcsoport, amely megkülönbözteti a rekordokat.','muhely-10'],
+ ['Perceptron','A bemenetek súlyozott összegéhez eltolást ad, majd küszöbbel dönt. A műhelyben egyetlen kétbemenetű egység tanítható.','llm'],
+ ['Törzsadat','Több folyamatban közösen használt alapadat, például egy termék azonosítója és mértékegysége.','sap-alapok'],
+ ['Kontrollösszeg','Az eredményt egy függetlenül ismert összeggel vetjük össze. Két egymást kiegyenlítő hiba így rejtve maradhat.','riport-adat'],
+ ['Százalékpont','Két százalékos arány különbségének egysége. Húszról huszonöt százalékra öt százalékpont a növekedés.','ab-teszt'],
+ ['Mintaeltolódás','Az éles adatok összetétele eltér a vizsgált mintáétól. Egy korábbi teszt eredménye ilyenkor kevésbé lehet jellemző.','ai-teszt'],
  ['Agent','Szoftver, amely egy célhoz lépéseket választ, eszközt hívhat, és az eredmény szerint folytatja.','agent'],
  ['LLM','Nagy nyelvi modell. A kapott szöveg és a tanult minták alapján becsüli a következő token eloszlását.','llm'],
  ['Token','A szöveg egy feldolgozási egysége. Lehet szórész vagy akár egyetlen írásjel.','llm'],
