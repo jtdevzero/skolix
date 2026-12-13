@@ -1,5 +1,6 @@
 /* Tanulási útvonalak: kurzusok ajánlott sorrendben */
 window.AK.utak=[
+{id:'riport',cim:'Riportműhely',leiras:'A hibás kivonattól az ellenőrzött vezetői összefoglalóig.',k:['riport-adat','riport-terv','riport-ai']},
 {id:'telco',cim:'DunaTel',leiras:'A hívásrekordtól a vezetői döntésig.',k:['dunatel','adatbazis','api','adatmernok','sap-fico']},
 {id:'ai',cim:'AI-építő',leiras:'Az alapoktól a működő, biztonságos AI-rendszerig.',k:['llm','agent','rag','mcp','ai-gyakorlat','biztonsag','mlops','gt-alapok']},
 {id:'backend',cim:'Háttérrendszer és felhő',leiras:'Hogyan épül, fut és marad életben egy nagy rendszer.',k:['rendszer','halozat','adatbazis','api','devops','felho','elosztott','megbizhatosag']},

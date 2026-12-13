@@ -8,7 +8,7 @@ global.AK = {kurzusok:[],add(k){
   const found=this.kurzusok.find(c=>c.id===k.id);
   if(found) found.leckek.push(...k.leckek); else this.kurzusok.push(k);
 }};
-for(const [,file] of html.matchAll(/<script src="(kurzusok\/[^"]+)"/g)) require(path.join(root,file));
+for(const [,file] of html.matchAll(/<script src="(kurzusok\/[^"]+)"/g)) require(path.join(root,file.split('?')[0]));
 const ids = new Set(), courses=new Set();
 const questions=new Set();
 let scenes=0, moves=0;

@@ -25,6 +25,27 @@ const fs=require('node:fs');
  }
  await go('','[id=exp]');
  assert.equal(await p.locator('#dock a').count(),5);
+ await go('riport','.report');
+ for(const [month,bad,good,result] of [[0,0,1,'+8'],[1,1,3,'−5'],[2,3,0,'0']]){
+   await p.click('[data-month="'+month+'"]');
+   await p.click('[data-row="'+bad+'"]');
+   assert.match(await p.innerText('.sheet [role=status]'),/egyszer/);
+   await p.click('[data-row="'+good+'"]');
+   await p.fill('#percent','123');await p.click('.entry button');assert(await p.isVisible('#percent'));
+   await p.fill('#percent',result+',0%');await p.click('.entry button');
+   await p.click('[data-choice="0"]');assert.match(await p.innerText('.sheet [role=status]'),/igazolják/);
+   await p.reload();await p.click('[data-choice="1"]');
+   const file=p.waitForEvent('download');await p.click('#downloadReport');
+   const output=fs.readFileSync(await (await file).path(),'utf8');
+   assert(output.includes('('+result.replace('−','-')+'%)'));
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ }
+ assert.equal(await p.locator('.report a[href="#/exams/riport-ai"]').count(),1);
+ await p.click('#again');assert.equal(await p.locator('[data-row]').count(),4);
+ await go('l/riport-adat/kulcs','#player');
+ await p.locator('.steps button').last().click();
+ await go('','#exp');
+ assert.equal(await p.getAttribute('.launch a:first-child','href'),'#/l/riport-adat/dupla');
  await go('learn','#filter');await p.fill('#filter','memoria');
  assert(await p.locator('#results .jump').count());
  await go('atlas','#city');
@@ -62,7 +83,7 @@ const fs=require('node:fs');
    }
    assert.match(await p.innerText('#exam'),/helyes válasz/);
  }
- assert.equal(await p.locator('#subject option').count(),45);
+ assert.equal(await p.locator('#subject option').count(),48);
  await p.selectOption('#subject','dunatel');
  await p.waitForFunction(()=>document.querySelector('#exam h2').textContent.includes('/ 12'));
  for(let i=0;i<12;i++){
@@ -101,7 +122,7 @@ const fs=require('node:fs');
  const restored=await read();assert.equal(restored.last,id);assert(!Object.hasOwn(restored.done,'constructor'));assert(!restored.days.includes('2026-99-99'));
  await go('ismetles','#quiz');await p.click('#quiz [data-j="'+correct+'"]');
  assert.equal((await read()).quiz[id].ok,2);
- assert.deepEqual(errors,[]);console.log(width,'OK · navigation, atlas, 15 labs, 20 decisions, challenge, course exam and retry, focus, notes, save, review');
+ assert.deepEqual(errors,[]);console.log(width,'OK · 3 reports, resume, navigation, atlas, 15 labs, 20 decisions, challenge, course exam and retry, focus, notes, save, review');
  await p.close();
  }
  }finally{await b.close()}

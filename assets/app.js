@@ -308,14 +308,19 @@ function home(){
   stopPlayer();
   var T=total(),D=doneCount(),sn=streak(),du=dueList(),start=prog.last&&find.apply(null,prog.last.split('/'));
   var first=start||{k:KS[0],l:KS[0].leckek[0]};
-  var h='<div class="hero"><div class="eyebrow">SKOLIX  /  TANULJ MAGYARUL</div><h1>Hogyan működik <em>az AI?</em></h1>'+heroArt()+'<p>Kövesd egy kérdés útját a válaszig. Építs saját agentet a laborban, vagy járd be a tudásvárost.</p>';
-  h+='<div class="launch"><a href="#/l/'+esc(first.k.id)+'/'+esc(first.l.id)+'">▶ '+(start?'Utolsó lecke':'Első lecke')+'</a><a href="#paths">Útvonalak ↓</a></div>';
+  if(start&&prog.done[prog.last]){
+    var order=KS.slice(KS.indexOf(start.k)).concat(KS.slice(0,KS.indexOf(start.k)));
+    for(var ix=0;ix<order.length;ix++){
+      var candidate=order[ix],pending=nextUndone(candidate);
+      if(pending){first={k:candidate,l:pending};break}
+    }
+  }
+  var h='<div class="hero"><div class="eyebrow">SKOLIX / '+(start?'TANULÁSI NAPLÓ':'INTERAKTÍV LECKÉK')+'</div><h1>'+(start?'Innen <em>folytasd</em>':'Hogyan működik <em>az AI?</em>')+'</h1>'+heroArt()+'<p>'+(start?esc(first.l.cim):'Kövesd az üzenetet az első kérdéstől a válaszig. Aztán próbáld ki egy saját feladaton.')+'</p>';
+  h+='<div class="launch"><a href="#/l/'+esc(first.k.id)+'/'+esc(first.l.id)+'">▶ '+(start?(D===T?'Újranézem':'Folytatás'):'Első lecke')+'</a><a href="#paths">Útvonalak ↓</a></div>';
   h+='<div class="stats"><div><b>'+KS.length+'</b><span>kurzus</span></div><div><b>'+T+'</b><span>lecke</span></div><div><b>'+D+'</b><span>kész</span></div><div><b>'+sn+'</b><span>napos sorozat</span></div></div></div>';
+  h+='<a class="feature" href="#/riport">'+PX.island('chart','t','target')+'<span><small>ÚJ · RIPORTMŰHELY</small><b>Mentsd meg a havi riportot!</b><span>3 hónap · 3 döntés havonta</span></span><strong aria-hidden="true">→</strong></a>';
   h+=academy.shortcuts();
-  /* folytatás és ismétlés */
-  var lp=prog.last&&find.apply(null,prog.last.split('/')),act='';
-  if(lp&&!prog.done[prog.last])act+='<a class="act acc-'+esc(lp.k.szin)+'" href="#/l/'+esc(lp.k.id)+'/'+esc(lp.l.id)+'"><span class="al">Folytasd</span><b>'+esc(lp.l.cim)+'</b><span>'+esc(lp.k.cim)+'</span></a>';
-  else if(lp){var nl=lp.k.leckek[lp.i+1]||nextUndone(lp.k);if(nl)act+='<a class="act acc-'+esc(lp.k.szin)+'" href="#/l/'+esc(lp.k.id)+'/'+esc(nl.id)+'"><span class="al">Következő</span><b>'+esc(nl.cim)+'</b><span>'+esc(lp.k.cim)+'</span></a>'}
+  var act='';
   act+='<a class="act acc-gold" href="#/ismetles"><span class="al">Ismétlés</span><b>'+(du.length?du.length+' kérdés esedékes':'Nincs esedékes kérdés')+'</b><span>Amit megválaszoltál, a megfelelő időközönként újra elétted lesz.</span></a>';
   h+='<div class="acts">'+act+'</div>';
   /* útvonalak */

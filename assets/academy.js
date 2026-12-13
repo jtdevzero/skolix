@@ -221,7 +221,7 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
      const names=new Map(l.n.map(n=>[n[0],n[1]]));
      const transfers=l.s.flatMap((step,j)=>(step.go||[]).map(([a,b,label])=>'<p><b>'+(j+1)+'. '+esc(names.get(a))+' → '+esc(names.get(b))+'</b> · '+esc(label)+'</p>')).join('');
      const lab=(k.id==='dunatel'?AK.dunaCases[k.leckek.indexOf(l)]?.[5]:null)||({'agent':'agent','llm':'token','mcp':'mcp','rag':'rag','api':'api','adatbazis':'sql','sql-gyakorlat':'sql','sap-mm-sd':'sap','felho':'cloud','rendszer':'system','adatmernok':'automation'})[k.id];
-     const practice='<p>'+esc(l.q.k)+'</p><details><summary>Megoldás</summary><p><b>'+esc(l.q.v[l.q.h])+'</b></p>'+esc(l.q.m)+'</details><a class="jump" href="#/labs'+(lab?'/'+esc(lab):'')+'">'+(lab?'Kapcsolódó labor':'Laborok')+' →</a>';
+     const practice='<p>'+esc(l.q.k)+'</p><details><summary>Megoldás</summary><p><b>'+esc(l.q.v[l.q.h])+'</b></p>'+esc(l.q.m)+'</details><a class="jump" href="#/'+(k.id.startsWith('riport-')?'riport':'labs')+(lab?'/'+esc(lab):'')+'">'+(k.id.startsWith('riport-')?'Riportműhely':lab?'Kapcsolódó labor':'Laborok')+' →</a>';
      exp.innerHTML=[l.r.map(t=>'<p>'+esc(t)+'</p>').join(''),l.s.map((s,j)=>'<p><b>'+(j+1)+'. '+esc(s.c)+'</b> '+esc(s.t)+'</p>').join(''),transfers||l.n.map(n=>'<p><b>'+esc(n[1])+'</b> '+esc(n[2])+'</p>').join(''),practice][i];
      main.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.view===i)));
    }
@@ -231,11 +231,11 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    memo.oninput=()=>{try{const notes=readNotes();if(memo.value.trim())notes[id]=memo.value;else delete notes[id];localStorage.setItem(noteKey,JSON.stringify(notes));$('#saveNote').textContent='Helyben mentve, a haladásfájltól külön.'}catch{$('#saveNote').textContent='A jegyzet mentése sikertelen.'}};
  }
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cinema'))$('#focusmode').click()});
- const routes={learn,atlas,profile,library,quest:()=>challenge(false),exams:p=>challenge(true,p[1]),labs:p=>window.SkolixLabs(main,esc,p[1]),stories:()=>window.SkolixStories(main,esc,items,link)};
+ const routes={riport:()=>window.SkolixReport(main,esc),learn,atlas,profile,library,quest:()=>challenge(false),exams:p=>challenge(true,p[1]),labs:p=>window.SkolixLabs(main,esc,p[1]),stories:()=>window.SkolixStories(main,esc,items,link)};
  function open(p){
-   const title=pages.concat(more).find(x=>x[0]===p[0])[1];
+   const title=p[0]==='riport'?'Riportműhely':pages.concat(more).find(x=>x[0]===p[0])[1];
    document.title=title+' — SKOLIX';
-   main.innerHTML='<div class="eyebrow">SKOLIX / AKADÉMIA</div><h1>'+esc(title)+'</h1>'+shortcuts();
+   main.innerHTML='<div class="eyebrow">SKOLIX / AKADÉMIA</div><h1>'+esc(title)+'</h1>'+(p[0]==='riport'?'':shortcuts());
    routes[p[0]](p);
  }
  return {nav,tools,shortcuts,open,has:id=>Object.hasOwn(routes,id)};
