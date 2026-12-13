@@ -30,6 +30,74 @@ window.Orbit=({main,items,prog,esc,link})=>{
    schools();
  }
  function read(key){try{return localStorage.getItem(key)}catch{return null}}
+ // név, kurzusok, változó, maximum, feladat, számítás, egység, magyarázat
+ const labs=[
+ ['Adatfolyam','adatmernok adat-minoseg','Hibás sorok',20,'100 sorból hány jut át a szűrőn?',x=>100-x,'sor','Minden hibás sort egyszer utasítunk el. Az elfogadott és a hibás sorok együtt adják a bemenetet.'],
+ ['Neuron','gt-alapok mlops','Bemenet',10,'A súly 3, az eltolás −12. Mennyi a ReLU kimenete?',x=>Math.max(0,3*x-12),'','A súlyozott összeg negatív részét a ReLU nullára vágja. Nézd meg, mi változik 4 fölött.'],
+ ['Figyelmi mátrix','llm ai-teszt','Tokenek',10,'Oksági maszknál hány megengedett kapcsolat van egy fejben az önkapcsolatokkal együtt?',x=>x*(x+1)/2,'kapcsolat','Az első token egy, a második kettő, az utolsó az összes addigi pozíciót látja. Add össze a sorok hosszát.'],
+ ['Döntési fa','algo termek','Pontszám',10,'7 ponttól automatikus az elfogadás. Alatta két ellenőr kell. Hány ellenőr dolgozik ezen az ügyön?',x=>x>=7?0:2,'fő','A határérték az automatikus ághoz tartozik. A 6 és a 7 összehasonlítása jó határteszt.'],
+ ['Ügynökciklus','agent agent-terv mcp','Körök',8,'Egy tervezés után körönként két eszközhívás fut. Hány eszközhívás történt?',x=>2*x,'hívás','A tervezés itt nem hív eszközt. Az ismétlések számának korlátozása a költséget is korlátozza.'],
+ ['Kötegelt betöltés','adatbazis sap-bevezetes','Sorok',40,'Legfeljebb 8 sor fér egy kötegbe. Hány írás szükséges?',x=>Math.ceil(x/8),'írás','A töredéknek is kell írás. Hasonlítsd össze a 16 és a 17 soros esetet.'],
+ ['Táblakapcsolat','sql-gyakorlat sql-elemzes','Kettős találatok',10,'Tíz bal kulcs mindegyike legalább egyszer illeszkedik. Néhány pontosan kétszer. Hány sor lesz a JOIN után?',x=>10+x,'sor','Minden kettős találat egy többletsort hoz létre. Összegzés előtt ellenőrizd a kulcsok egyediségét.'],
+ ['Verem','oprendszer nyelvek','Kivételek',8,'Nyolc elemből indulunk. Hány marad a kivételek után?',x=>8-x,'elem','A veremből a legutóbb betett elem távozik először. Üres veremből további kivétel nem megengedett.'],
+ ['Vektortér','tudasbazis','Vízszintes koordináta',10,'A keresés pontja (2, 3), a dokumentumé (x, 3). Mekkora az euklideszi távolság?',x=>Math.abs(x-2),'egység','A második koordináta azonos. A vízszintes különbség abszolút értéke marad.'],
+ ['RAG és kontextus','rag ai-iroda','Találatok',10,'A kérdés 100 token, minden részlet 150 token. Mekkora a bemenet?',x=>100+150*x,'token','A több találat több helyet foglal. A minőséget a relevancia is befolyásolja.'],
+ ['API-szekvencia','api web halozat','Egymás utáni kérések',8,'Egy kérés 80 ms, a kapcsolódás egyszeri 40 ms. Mennyi a teljes idő?',x=>40+80*x,'ms','A kérések egymásra várnak. Párhuzamosításkor más lenne a kritikus út.'],
+ ['Pénzáramlás','riport-terv sap-fico koltseg','Kiadás millió Ft-ban',20,'A nyitó egyenleg 12, a befolyt összeg 9 millió Ft. Mennyi marad?',x=>21-x,'millió Ft','A pénzmozgás időpontja számít. A kiállított, ki nem fizetett számla itt nem bevétel.'],
+ ['Szolgáltatási háló','rendszer arch-dontes felho','Replikák',6,'Egy replika 30 kérést kezel másodpercenként. Az átjáró korlátja 120. Mennyi a kapacitás?',x=>Math.min(120,30*x),'kérés/s','A szűk keresztmetszet négy replika után az átjáró.'],
+ ['Kritikus út','devops uzem','Második ág ideje',12,'Két párhuzamos ág közül az első 6 perc. Utánuk 2 perc ellenőrzés jön. Mikor végzünk?',x=>Math.max(6,x)+2,'perc','A később befejeződő ágra kell várni. Az ellenőrzés csak utána indul.'],
+ ['Várakozási sor','dunatel elosztott','Érkező ügyek percenként',16,'Üres sorból indulva percenként 8 ügyet zárunk le. Hány marad 5 perc után állandó terhelésnél?',x=>5*Math.max(0,x-8),'ügy','Percenként a beérkezés és a kapacitás pozitív különbségével nő a sor.']
+ ];
+ function diagram(i,x){
+   let svg='';
+   const blue='#1546b8',green='#006b50',red='#921c43',gold='#c68a12';
+   const line=(a,b,c,d,color=blue)=>svg+='<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+color+'" stroke-width="3"/>';
+   const block=(a,b,w,h,color=green)=>svg+='<rect x="'+a+'" y="'+(b+3)+'" width="'+w+'" height="'+h+'" fill="#94a3b8"/><rect x="'+a+'" y="'+b+'" width="'+w+'" height="'+h+'" fill="'+color+'" rx="2"/>';
+   const dot=(a,b,c=blue)=>svg+='<circle cx="'+a+'" cy="'+b+'" r="7" stroke="#f8fafc" stroke-width="2" fill="'+c+'"/>';
+   const many=(n,fn)=>{for(let j=0;j<n;j++)fn(j)};
+   switch(i){
+     case 0: many(100,j=>block(12+j%20*13,12+Math.floor(j/20)*20,10,12,j<x?red:green));break;
+     case 1: [22,60,98].forEach(y=>{line(36,y,136,60);dot(36,y)});line(136,60,235,60);dot(136,60,gold);block(230,85-labs[i][5](x)*3,24,5+labs[i][5](x)*3);break;
+     case 2: many(x,r=>many(x,c=>block(85+c*11,5+r*11,9,7,c<=r?blue:'#cbd5e1')));break;
+     case 3: [68,212].forEach((a,j)=>{const c=(x>=7)===!!j?green:'#94a3b8';line(140,22,a,88,c);dot(a,88,c)});dot(140,22);block(48,98,15,9,red);block(71,98,15,9,red);break;
+     case 4: many(x,j=>{let a=18+j*34;line(a,29,a,88);if(j<x-1)line(a,88,a+34,29,gold);dot(a,29);dot(a,88,green)});break;
+     case 5: many(x,j=>block(14+Math.floor(j/8)*53,9+j%8*13,42,8,Math.floor(j/8)%2?green:blue));break;
+     case 6: many(10,j=>{const a=16+27*j;line(a,20,a-5,90);dot(a,20);dot(a-5,90,green);if(j<x){line(a,20,a+7,68,red);dot(a+7,68,red)}});break;
+     case 7: many(8,j=>block(77,98-j*12,126,8,j<8-x?blue:'#cbd5e1'));break;
+     case 8: many(11,j=>line(15+j*25,12,15+j*25,108,'#e2e8f0'));line(15,60,265,60);dot(65,60,gold);dot(15+25*x,60,red);break;
+     case 9: block(10,32,16,50,gold);many(x,j=>block(30+j*24,32,21,50));break;
+     case 10: line(60,4,60,116);line(220,4,220,116);many(x,j=>{line(60,9+j*13,220,14+j*13,green);dot(220,14+j*13,green)});break;
+     case 11: block(14,22,144,28,blue);block(158,22,108,28);block(14,66,12*(21-x),28);block(266-12*x,66,12*x,28,red);break;
+     case 12: many(x,j=>{let y=60+(j-(x-1)/2)*18;line(67,60,219,y,j<4?blue:gold);dot(219,y,green)});block(49,42,35,34);break;
+     case 13: block(14,18,108,22);block(14,50,18*x,22,blue);block(14+18*Math.max(x,6),82,36,19,gold);break;
+     case 14: many(5,j=>{let h=2+Math.max(0,x-8)*2*(j+1);block(19+j*51,106-h,38,h,red)});break;
+   }
+   return '<svg class="plot4" viewBox="0 0 280 120" aria-hidden="true">'+svg+'</svg>';
+ }
+ function models(id){
+   const i=labs[Number(id)]&&Number.isInteger(Number(id))?Number(id):0;
+   const [title,keys,label,max,q,calc,unit,why]=labs[i];
+   $('#work4').innerHTML='<section><label>Kísérlet<select id="sim4">'+labs.map(([n],j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label><div id="plot4"></div><label>'+esc(label)+' · <b id="val4"></b><input id="range4" type="range" min="1" max="'+max+'" value="'+Math.ceil(max/2)+'"></label><p>'+esc(q)+'</p><form id="guess4"><label>Válasz '+esc(unit)+'<input type="number" required id="ans4"></label><button>Ellenőrzés</button></form><output id="result4"></output></section><section><h2>Mit figyelj?</h2><p>'+esc(why)+'</p><button id="compare4">Két beállítás összevetése</button><output id="diff4"></output>'+href('orbit','Vissza az akadémiákhoz')+href('evidence','Eredményeim')+'</section>';
+   $('#sim4').onchange=e=>location.hash='/models/'+e.target.value;
+   const value=()=>Number($('#range4').value);
+   const draw=()=>{
+     $('#val4').textContent=value();
+     $('#plot4').innerHTML=diagram(i,value());
+     $('#result4').textContent=$('#diff4').textContent=$('#ans4').value='';
+   };
+   $('#range4').oninput=draw;draw();
+   let anchor;
+   $('#compare4').onclick=()=>{
+     const x=value();
+     $('#diff4').textContent=anchor==null?'Kiindulás rögzítve. Mozgasd a csúszkát, majd nyomd meg újra.':anchor+' → '+x+' · Eredmény '+calc(anchor)+' → '+calc(x)+' '+unit+' · Változás '+(calc(x)-calc(anchor));
+     anchor=x;
+   };
+   $('#guess4').onsubmit=e=>{
+     e.preventDefault();
+     const x=value(),ok=Number($('#ans4').value)===calc(x);
+     $('#result4').textContent=ok?'Helyes! '+calc(x)+' '+unit+save('lab'+i,x):'Próbáld újra! '+why;
+   };
+ }
  function open(p){
    const name={orbit:'Tudásprofil',models:'Kísérletek',company:'DunaTel zárás',evidence:'Munkanapló'}[p[0]];
    document.title=name+' — SKOLIX';

@@ -16,3 +16,7 @@
 #work4 .tabs4 button{padding:6px;font-size:15px}
 #work4 a{margin:8px 0}
 @media(min-width:1050px){#work4{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#work4 section:last-child:nth-child(odd){grid-column:1/-1}#schools4{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
+.plot4{width:100%;display:block;background:radial-gradient(#cbd5e1 1px,transparent 1px) 0 0/14px 14px,#f1f5f9;border-radius:12px}
+#work4 input[type=range]{padding:0;cursor:pointer}
+#work4 select{display:block;font-size:16px}
+@media(prefers-reduced-motion:no-preference){.plot4>*{animation:appear4 .24s ease-out}@keyframes appear4{from{transform:translateY(-3px);opacity:.4}}}
