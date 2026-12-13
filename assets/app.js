@@ -90,6 +90,7 @@ function drawScene(board,k,l,st){
   board.dataset.mode=l.mod||'flow';
   board.classList.toggle('still',reduce||st.paused);
   board.classList.toggle('dense',order.length>2);
+  const focusIndex=board.contains(document.activeElement)?document.activeElement.dataset.node:null;
   board.innerHTML=l.n.map(function(n,i){
     var id=n[0],pos=slots[i],row=order.indexOf(pos[0])+1;
     if(rows.filter(r=>r===pos[0]).length===1)pos[1]=0;
@@ -98,6 +99,7 @@ function drawScene(board,k,l,st){
     return '<div role="button" tabindex="0" data-node="'+i+'" class="unit '+state+'" style="grid-row:'+(row||1)+';grid-column:'+(pos[1]||'1/-1')+'">'+
       PX.island(symbol,n[3],state)+'<div class="placard"><b>'+esc(n[1])+'</b>'+(n[2]?'<small>'+esc(n[2])+'</small>':'')+'</div></div>';
   }).join('');
+  if(focusIndex!=null)board.querySelectorAll('.unit')[Number(focusIndex)]?.focus({preventScroll:true});
   // A jel alatti szöveg mindig vízszintes. A pályák az épületek oldalsó
   // csatlakozóit kötik össze, a hosszabb élek a címkéken kívül futnak.
   var origin=board.getBoundingClientRect();
@@ -244,7 +246,15 @@ function mountPlayer(host,k,l){
     else if(e.key===' '&&!e.target.closest('button,a,summary,[contenteditable]')){e.preventDefault();toggle()}
   };
   window.addEventListener('keydown',keyH);
-  var observer=new ResizeObserver(function(){if(P&&P.st===st)drawScene(board,k,l,st)});
+  // A jelenet magasságváltásakor a paint már felrajzolta az éleket.
+  // Ugyanazon szélességnél a második rajzolás elvenné a billentyűfókuszt.
+  let measured=board.clientWidth;
+  var observer=new ResizeObserver(function(){
+    if(!P||P.st!==st||measured===board.clientWidth)return;
+    measured=board.clientWidth;
+    drawScene(board,k,l,st);
+  });
+  document.fonts.ready.then(()=>{if(P?.st===st)drawScene(board,k,l,st)});
   observer.observe(board);
   P={st:st,key:keyH,observer:observer,paint:paint};
   if(hasSpeech&&speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){};
