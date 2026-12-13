@@ -59,7 +59,7 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
    if(kind==='K'){
      const a=40+i,b=5+i%6,c=7+i%4,d=60+i;
      brief='A mintában a helyes pozitív jelzés '+a+', a téves jelzés '+b+', a kihagyott pozitív '+c+', a helyes negatív '+d+'.';
-     challenge=['Küszöbváltás','Egy új küszöbbel hárommal több a téves jelzés, kettővel kevesebb a kihagyás. Egy téves jelzés 2, egy kihagyás 8 pont veszteség. Hány pontot takarítasz meg?',2*8-3*2,'A két elkerült kihagyás értékéből vond le a három új téves jelzés költségét.','A döntést a két hibatípus eltérő súlya befolyásolja.'];
+     challenge=['Küszöbváltás költsége','Egy új küszöbbel hárommal több a téves jelzés, kettővel kevesebb a kihagyás. Egy téves jelzés 2, egy kihagyás 8 pont veszteség. Hány pontot takarítasz meg?',2*8-3*2,'A két elkerült kihagyás értékéből vond le a három új téves jelzés költségét.','A döntést a két hibatípus eltérő súlya befolyásolja.'];
      names=['Minta','Jelzés','Referencia','Mérés'];
      add('Mintanagyság','Hány elem volt a tesztben?',a+b+c+d,'Mind a négy cellát add össze.','A négy egymást kizáró kimenet lefedi a mintát.');
      add('Jelzési terhelés','Hány elemre jelzett a rendszer?',a+b,'Helyes és téves jelzések összege.','Az ellenőr munkáját a téves jelzések is növelik.');

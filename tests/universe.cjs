@@ -56,7 +56,7 @@ const {chromium}=require('playwright');
    assert.equal(await p.inputValue('#solution'),'<img src=x> quality');
    assert.equal(await p.locator('.forge img').count(),0);
    assert(await p.locator('.judge input').first().isChecked());
-   await go('medals','.medals');assert.equal(await p.locator('.medals a').count(),100);
+   await go('medals','.medals');assert.equal(await p.locator('.medals a').count(),120);
    await go('forge/sql','#code3');
    assert.match(await p.innerText('#result3'),/200/);
    await p.fill('#code3','SELECT COUNT(*) FROM forgalom WHERE osszeg >= 100');await p.click('#run3');
@@ -90,7 +90,7 @@ const {chromium}=require('playwright');
    assert.equal(await p.locator('.recall details').count(),5);
    await p.locator('#lensBody button').first().click();
    assert.deepEqual(errors,[]);
-   console.log(width,'OK · 4 districts, 12 projects, 100 badges, 8 tools, 10 diagram views, recall');
+   console.log(width,'OK · 4 districts, 12 projects, 120 badges, 8 tools, 10 diagram views, recall');
    await p.close();
  }
  }finally{await browser.close()}

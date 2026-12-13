@@ -22,7 +22,7 @@ for (const k of AK.kurzusok) {
     assert(l.cim&&l.o&&l.s.length&&l.r.length&&l.q.m&&l.q.v[l.q.h]&&l.q.k,id);
     assert.equal(new Set(l.q.v).size,l.q.v.length,id);
     assert(!questions.has(l.q.k),l.q.k);questions.add(l.q.k);
-    assert(['hub','flow','split','cycle','layers'].includes(l.mod),id);
+    assert(['hub','flow','split','cycle','layers'].includes(l.mod)||Object.hasOwn(AK.dontesModok,l.mod),id);
     const nodes=new Set(l.n.map(n=>n[0]));
     assert.equal(nodes.size,l.n.length,id);
     for(const node of nodes)assert(l.s.some(s=>s.on?.includes(node)||s.go?.some(([a,b])=>a===node||b===node)),id+" / "+node);
@@ -36,5 +36,5 @@ for (const k of AK.kurzusok) {
   }
 }
 for(const u of AK.utak) for(const id of u.k) assert(courses.has(id),id);
-assert(ids.size>=1030&&courses.size>=100);
+assert(ids.size>=1200&&courses.size>=120);
 console.log({courses:courses.size,lessons:ids.size,scenes,moves});
