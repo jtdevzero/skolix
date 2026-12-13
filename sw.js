@@ -1,7 +1,7 @@
 'use strict';
 // Minden kiadáskor új verzió. Csak a saját alkönyvtár készletét kezeljük.
 const prefix='skolix:'+self.registration.scope+':';
-const name=prefix+'1.0.0';
+const name=prefix+'1.0.1';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const root=self.registration.scope;
  const page=await fetch(root,{cache:'reload'});

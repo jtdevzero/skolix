@@ -49,7 +49,7 @@ const fs=require('node:fs');
  }
  const id='agent/memoria-pipeline';
  await go('l/'+id,'#zoom');await p.click('#zoom');assert.match(await p.innerText('#zoom'),/1.5/);
- await p.click('#focusmode');await p.keyboard.press('Escape');
+ await p.click('#focusmode');assert(await p.locator('#dock').evaluate(e=>e.inert));await p.keyboard.press('Escape');
  assert.equal(await p.getAttribute('#focusmode','aria-pressed'),'false');
  await p.click('#bm');await p.click('.helper summary');
  for(const button of await p.locator('[data-view]').all()){await button.click();assert(await p.innerText('#explain'))}
@@ -58,7 +58,7 @@ const fs=require('node:fs');
  await p.click('#quiz [data-j="'+correct+'"]');
  const read=()=>p.evaluate(()=>JSON.parse(localStorage['ai-kurzus-v1']));
  assert.equal((await read()).quiz[id].ok,1);
- await go('profile','.memo');assert.match(await p.innerText('.memo'),/<img/);
+ await go('profile','.memo');await p.selectOption('#target','4');assert.equal(await p.evaluate(()=>localStorage['skolix-week-v1']),'4');assert.match(await p.innerText('.memo'),/<img/);
  await go('','#exp');
  const dl=p.waitForEvent('download');await p.click('#exp');
  const save=JSON.parse(fs.readFileSync(await (await dl).path(),'utf8'));

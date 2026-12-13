@@ -81,3 +81,4 @@
  .ctl button{padding-inline:3px}
 }
 @media print{.top,#dock,.side,.quick,button,.eyebrow,.jump{display:none!important}.layout{display:block}}
+#target{min-height:48px;min-width:60px;font:inherit;color:#0f172a;background:#f8fafc;border:1px solid #334155;border-radius:8px}

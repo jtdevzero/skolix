@@ -8,7 +8,10 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
  const panel=(name,body)=>'<section class="pane"><h2>'+esc(name)+'</h2>'+body+'</section>';
  const icon=(name,size=2)=>PX.svg(name,'u',size);
  const normalize=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- const daily=()=>items[Math.floor(Date.parse(ymd(new Date()))/86400000)%items.length];
+ function daily(){
+   const index=Math.floor(Date.parse(ymd(new Date()))/86400000)%items.length;
+   return items[index];
+ }
  const noteKey='skolix-notes-v1';
  function readNotes(){try{return JSON.parse(localStorage.getItem(noteKey))||{}}catch{return {}}}
  function nav(page){
@@ -56,6 +59,19 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    panel('Gyakorold újra',weak.map(x=>link(x)).join('')||'Nincs hibásan megválaszolt lecke.')+
    panel('Könyvjelzők',items.filter(x=>prog.bm[x.id]).map(x=>link(x)).join('')||'A csillaggal menthetsz leckéket.')+
    panel('Saját jegyzetek',items.filter(x=>typeof notes[x.id]==='string').map(x=>link(x)+'<p class="memo">'+esc(notes[x.id])+'</p>').join('')||'A leckék alatt írhatsz jegyzeteket.'));
+   const monday=new Date();
+   monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+   const active=new Set(prog.days.filter(day=>day>=ymd(monday)&&day<=ymd(new Date()))).size;
+   main.insertAdjacentHTML('beforeend',panel('Heti cél','<label>Tanulási napok hétfőtől vasárnapig <select id="target">'+[1,2,3,4,5,6,7].map(n=>'<option>'+n+'</option>').join('')+'</select></label><p role="status" id="week"></p>'));
+   const target=$('#target');
+   target.value='3';
+   try{const saved=localStorage.getItem('skolix-week-v1');if(/^[1-7]$/.test(saved))target.value=saved}catch{}
+   function week(){
+     const left=Number(target.value)-active;
+     $('#week').textContent=active+' aktív nap ezen a héten. '+(left>0?'Még '+left+' nap a célodig.':'A heti célod teljesült!');
+   }
+   week();
+   target.onchange=()=>{week();try{localStorage.setItem('skolix-week-v1',target.value)}catch{toast('A heti célt nem sikerült menteni.')}};
    if('serviceWorker' in navigator && window.isSecureContext){
      main.insertAdjacentHTML('beforeend',panel('Offline tanulás','<p>A teljes tananyagot ezen az eszközön tárolhatod. A jegyzetek külön, csak ebben a böngészőben maradnak.</p><button class="answer" id="offline">Tananyag letöltése</button><p role="status" id="network"></p>'));
      const button=$('#offline'),status=$('#network');
@@ -141,11 +157,19 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    host.querySelector('.scenehead').insertAdjacentHTML('beforeend','<button id="zoom" aria-label="Ábra nagyítása">1×</button><button id="focusmode" aria-pressed="false">Fókusz</button>');
    let size=1;
    $('#zoom').onclick=()=>{size=size===1?1.5:size===1.5?2:1;board.style.width=size*100+'%';board.style.maxWidth=size===1?'':'none';$('#zoom').textContent=size+'×';stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2};
-   $('#focusmode').onclick=()=>{const on=document.body.classList.toggle('cinema');$('#focusmode').setAttribute('aria-pressed',String(on));$('#focusmode').textContent=on?'Bezárás':'Fókusz';if(on)host.scrollTop=0};
+   $('#focusmode').onclick=()=>{const on=document.body.classList.toggle('cinema');$('#focusmode').setAttribute('aria-pressed',String(on));$('#focusmode').textContent=on?'Bezárás':'Fókusz';if(on)host.scrollTop=0;
+     for(let el=host;el!==document.body;el=el.parentElement){
+       for(const sibling of el.parentElement.children)if(sibling!==el)sibling.inert=on;
+     }
+     $('#focusmode').focus({preventScroll:true})};
    host.insertAdjacentHTML('afterend','<details class="pane helper"><summary>'+icon('robot')+' Perzival · Magyarázat és jegyzet</summary><div class="districts">'+['Röviden','Működés','Kapcsolatok','Gyakorlat'].map((t,i)=>'<button data-view="'+i+'">'+t+'</button>').join('')+'</div><div id="explain"></div><label>Saját jegyzet<textarea maxlength="3000" id="memo" rows="3"></textarea></label><small id="saveNote" role="status">Csak ezen a böngészőn belül, a haladásfájltól külön.</small></details>');
    function explain(i){
      const exp=$('#explain');
-     exp.innerHTML=[l.r.map(t=>'<p>'+esc(t)+'</p>').join(''),l.s.map((s,j)=>'<p><b>'+(j+1)+'. '+esc(s.c)+'</b> '+esc(s.t)+'</p>').join(''),l.n.map(n=>'<p><b>'+esc(n[1])+'</b> '+esc(n[2])+'</p>').join(''),'<p>'+esc(l.q.k)+'</p><details><summary>Megoldás</summary>'+esc(l.q.m)+'</details><a class="jump" href="#/labs">Laborok →</a>'][i];
+     const names=new Map(l.n.map(n=>[n[0],n[1]]));
+     const transfers=l.s.flatMap((step,j)=>(step.go||[]).map(([a,b,label])=>'<p><b>'+(j+1)+'. '+esc(names.get(a))+' → '+esc(names.get(b))+'</b> · '+esc(label)+'</p>')).join('');
+     const lab=(k.id==='dunatel'?AK.dunaCases[k.leckek.indexOf(l)]?.[5]:null)||({'agent':'agent','llm':'token','mcp':'mcp','rag':'rag','api':'api','adatbazis':'sql','sql-gyakorlat':'sql','sap-mm-sd':'sap','felho':'cloud','rendszer':'system','adatmernok':'automation'})[k.id];
+     const practice='<p>'+esc(l.q.k)+'</p><details><summary>Megoldás</summary><p><b>'+esc(l.q.v[l.q.h])+'</b></p>'+esc(l.q.m)+'</details><a class="jump" href="#/labs'+(lab?'/'+esc(lab):'')+'">'+(lab?'Kapcsolódó labor':'Laborok')+' →</a>';
+     exp.innerHTML=[l.r.map(t=>'<p>'+esc(t)+'</p>').join(''),l.s.map((s,j)=>'<p><b>'+(j+1)+'. '+esc(s.c)+'</b> '+esc(s.t)+'</p>').join(''),transfers||l.n.map(n=>'<p><b>'+esc(n[1])+'</b> '+esc(n[2])+'</p>').join(''),practice][i];
      main.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.view===i)));
    }
    main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>explain(+b.dataset.view));

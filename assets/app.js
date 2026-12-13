@@ -400,7 +400,7 @@ const academy=window.Skolix({KS,main,esc,card,prog,key,kdone,streak,total,doneCo
 function route(){
   var p=location.hash.replace(/^#\/?/,'').split('/');
   closeMenu();
-  document.body.classList.remove('cinema');
+  if(document.body.classList.contains('cinema'))$('#focusmode').click();
   academy.nav(p[0]);
   if(academy.has(p[0])){
     stopPlayer();renderSide();academy.open(p);window.scrollTo(0,0);return;
