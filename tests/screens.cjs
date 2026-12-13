@@ -1,0 +1,38 @@
+// Csak a tesztböngésző üres helyi profilját használjuk.
+const path=require('node:path');
+const fs=require('node:fs');
+const {chromium}=require('playwright');
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.PW_CHROMIUM||undefined});
+ const root=path.resolve(__dirname,'..');
+ const folder=path.join(root,'screens');
+ fs.mkdirSync(folder,{recursive:true});
+ try{
+ for(const [width,height] of [[390,844],[1280,900]]){
+   for(const [version,dir] of [['2.0',path.join(root,'previous')],['2.5',root]]){
+     const u='https://course.test/';
+     const p=await b.newPage({viewport:{width,height},reducedMotion:'reduce'});
+     p.setDefaultTimeout(7000);
+     await p.route('**/*',r=>{
+       const req=new URL(r.request().url()),file=path.resolve(dir,'.'+(req.pathname==='/'?'/index.html':req.pathname));
+       if(req.origin+'/'!==u||!file.startsWith(dir+path.sep))return r.abort();
+       return r.fulfill({path:file});
+     });
+     const pages=[['','h1'],['atlas','.citymap'],['profile','#target'],['l/ai-teszt/minta','#player']];
+     if(version==='2.5')pages.push(['studio/plan','#assess'],['studio/work','[data-lab]'],['studio/shelf','.guide']);
+     for(const [hash,sel] of pages){
+       await p.goto(u+'#/'+hash);
+       await p.waitForSelector(sel);
+       await p.evaluate(()=>document.fonts.ready);
+       if(hash.startsWith('l/')){
+         await p.click('[data-a="all"]');
+         await p.locator('#player').evaluate(el=>el.scrollIntoView({block:'center'}));
+       }
+       if(hash==='atlas')await p.locator('.citymap').evaluate(el=>el.scrollIntoView({block:'center'}));
+       await p.screenshot({path:path.join(folder,(hash.split('/').pop()||'home')+'-'+width+'-'+version+'.png')});
+     }
+     await p.close();
+   }
+ }
+ }finally{await b.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});
