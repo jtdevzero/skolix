@@ -1,4 +1,12 @@
 # SKOLIX
+## 5.0 · Olvasás és alkalmazás
+
+Az Aa gomb három betűstílust és négy magyarázatméretet kínál. A helyi beállítás kulcsa `skolix-reading-v1`, külön a tanulási mentéstől. A szókiemelés a böngésző magyar hangjának szóhatár-eseményeitől függ. A jelenet szövege a meglévő jegyzetbe emelhető.
+
+- A `#/muhely` a teljes szövegben keres. A tíz válogatás a meglévő kurzusokból épül fel, mindegyiket egy önálló döntési gyakorlat egészíti ki. A kapcsolatok azonos ábrafeliratok és címek alapján készülnek.
+- A `#/vallalat` heti projekt négy ellenőrzés után nyomtatható összefoglalót ad. A nyolc számsor heti váltásban ismétlődik. A projekt állapota a nézet elhagyásáig él.
+- A 4.5-ös kézi ellenőrzési lista továbbra is érvényes. Fizikai iPhone-on próbáld ki az Aa ablakot, a hosszú feliratokat, a szókiemelést, a nagyított ábra görgetését és a nyomtatást is. Az automatikus ellenőrzés nem igazol teljes WCAG-megfelelést.
+
 
 120 kurzus · 1200 lecke · 32 útvonal, köztük 12 szakmai pálya · 15 szimuláció, 10 kétlépcsős labor és 8 építőműhely. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
 

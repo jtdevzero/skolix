@@ -37,6 +37,9 @@ window.Universe=function({main,items,prog,esc,link,panel}){
    }
    // Központi átszállóhely, a kiválasztott negyed felé induló csomaggal.
    const [tx,ty]=points[selected];
+   const count=items.filter(complete).length;
+   [1,10,50,100,250,500].forEach((goal,j)=>{if(count>=goal)h+=block(78+j*25,155+j*12,8,7+j*3,["#1746c7","#006b50","#941b45"][j%3])});
+   h+='<g class="walker5"><path d="M0 -10h6v6H0z" fill="#e8b52d" stroke="#0f172a"/><path d="M0 -4h6v7H0z" fill="#941b45"/><path d="M1 3v4m4-4v4" stroke="#0f172a" stroke-width="2"/></g>';
    h+='<path d="M202 138L'+tx+' '+ty+'" stroke="#1546b8" stroke-dasharray="4 4" stroke-width="3"/>';
    h+=block(202,141,16,6,'#1546b8')+block(202,135,9,8,'#c68a12');
    h+='<g class="courier4" style="--dx:'+(tx-202)*.54+'px;--dy:'+(ty-138)*.54+'px"><path fill="#f3bc32" stroke="#334155" stroke-width="1.5" d="M196 117h12v10h-12zM196 117l6 5 6-5"/></g>';
@@ -100,7 +103,7 @@ window.Universe=function({main,items,prog,esc,link,panel}){
    return Math.max(0,districts.findIndex(d=>d[3].includes(role)));
  }
  function world(p){
-   main.innerHTML='<div class="eyebrow">SKOLIX / 4.5</div><h1>Tudásváros</h1><div class="metropolis"><div id="map3"></div><div id="ward"></div></div><div class="sx"><a href="#/atlas">Kurzustérkép →</a><a href="#/forge">Építőműhely →</a><a href="#/medals">Jelvényeim →</a><a href="#/studio/plan">Mai terv →</a></div>';
+   main.innerHTML='<div class="eyebrow">SKOLIX / 5.0</div><h1>Tudásváros</h1><div class="metropolis"><div id="map3"></div><div id="ward"></div></div><div class="sx"><a href="#/atlas">Kurzustérkép →</a><a href="#/forge">Építőműhely →</a><a href="#/medals">Jelvényeim →</a><a href="#/studio/plan">Mai terv →</a></div>';
 
    let zoom=false;
    function show(i,focus){
