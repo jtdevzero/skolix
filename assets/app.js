@@ -238,6 +238,50 @@ function mountPlayer(host,k,l){
     if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*2){st.play=false;go(st.i+(dx<0?1:-1))}
     startX=null;
   },{passive:true});
+  // Gyakorlás a tényleges jelenetadatokból. Azonos küldő és csomag
+  // esetén az adott jelenet minden érvényes címzettjét elfogadjuk.
+  const rounds=S.flatMap((scene,i)=>{
+    const groups=new Map();
+    for(const [from,to,label] of scene.go||[]){
+      const key=JSON.stringify([from,label]);
+      if(!groups.has(key))groups.set(key,{i,from,label,targets:new Set()});
+      groups.get(key).targets.add(to);
+    }
+    return [...groups.values()].filter(r=>r.targets.size<l.n.length);
+  });
+  if(rounds.length){
+    const trace=document.createElement('details');
+    trace.className='trace34';
+    trace.innerHTML='<summary>Csomagnyomozó · '+rounds.length+' feladat</summary><div></div>';
+    host.after(trace);
+    const panel=trace.querySelector('div');
+    let round=0;
+    function ask(){
+      const r=rounds[round],source=l.n.find(n=>n[0]===r.from);
+      panel.innerHTML='<strong tabindex="-1">'+(round+1)+' / '+rounds.length+' · '+(r.i+1)+'. jelenet</strong>'+
+        '<p>'+PX.svg(PX.pktIcon(r.label,k.id),'u',2)+' '+esc(source[1])+' → <b>'+esc(r.label)+'</b> → ?</p>'+
+        '<p>Melyik állomás kapja meg a csomagot?'+(r.targets.size>1?' Több jó válasz is van.':'')+'</p>'+
+        l.n.map((n,j)=>'<button data-pick="'+j+'">'+esc(n[1])+'</button>').join('')+
+        '<p role="status"></p><button class="replay">Jelenet mutatása</button><button class="advance" hidden>'+(round+1===rounds.length?'Új kör':'Következő csomag')+'</button>';
+      const output=panel.querySelector('[role=status]'),advance=panel.querySelector('.advance');
+      panel.querySelectorAll('[data-pick]').forEach((b,j)=>b.onclick=()=>{
+        if(!r.targets.has(l.n[j][0])){
+          output.textContent='Próbáld újra! '+(l.n[j][0]===r.from?'Ez a küldő.':'Figyeld meg a nyíl irányát a jelenetben.');
+          return;
+        }
+        output.textContent='Helyes! '+S[r.i].t;
+        advance.hidden=false;
+        panel.querySelectorAll('[data-pick]').forEach(x=>x.disabled=true);
+        advance.focus({preventScroll:true});
+      });
+      panel.querySelector('.replay').onclick=()=>{
+        st.play=false;go(r.i);stepsEl.children[r.i].focus({preventScroll:true});
+        host.scrollIntoView({block:'center'});
+      };
+      advance.onclick=()=>{round=(round+1)%rounds.length;ask();panel.querySelector('strong').focus()};
+    }
+    trace.addEventListener('toggle',()=>{if(trace.open&&!panel.firstChild)ask()});
+  }
   var keyH=function(e){
     if(e.altKey||e.ctrlKey||e.metaKey||side.classList.contains('open'))return;
     if(/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;

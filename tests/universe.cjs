@@ -21,6 +21,7 @@ const {chromium}=require('playwright');
      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),hash);
    };
    await go('world','.city3');
+   await p.click('#zoom3');assert.equal(await p.getAttribute('#zoom3','aria-pressed'),'true');
    for(let i=0;i<4;i++){
      await p.click('[data-area="'+i+'"]');
      assert.equal(await p.locator('#ward .route3').count(),3);

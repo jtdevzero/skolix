@@ -201,7 +201,7 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
  function open(id){
    if(!Object.hasOwn(views,id))id='plan';
    document.title=views[id]+' — SKOLIX';
-   main.innerHTML='<div class="eyebrow">SKOLIX / 3.0</div><h1>'+esc(views[id])+'</h1>'+nav();
+   main.innerHTML='<div class="eyebrow">SKOLIX / 3.4</div><h1>'+esc(views[id])+'</h1>'+nav();
    ({plan,work,shelf})[id]();
  }
  return {nav,open,context,backup};

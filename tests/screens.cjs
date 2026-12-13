@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
  fs.mkdirSync(folder,{recursive:true});
  try{
  for(const [width,height] of [[390,844],[1280,900]]){
-   for(const [version,dir] of [['2.5',path.join(root,'previous')],['3.0',root]]){
+   for(const [version,dir] of [['3.0',path.join(root,'previous')],['3.4',root]]){
      const u='https://course.test/';
      const p=await b.newPage({viewport:{width,height},reducedMotion:'reduce'});
      const errors=[];p.on('pageerror',e=>errors.push(String(e)));
@@ -20,7 +20,7 @@ const {chromium}=require('playwright');
        return r.fulfill({path:file});
      });
      const pages=[['','h1'],['atlas','.citymap'],['profile','#target'],['l/ai-teszt/minta','#player']];
-     if(version==='3.0')pages.push(['world','.city3'],['project/kontroller','#solution'],['forge/dashboard','#bars'],['forge/neuron','#train3'],['medals','.medals'],['studio/plan','#assess'],['studio/work','[data-lab]'],['studio/shelf','.guide']);
+     pages.push(['world','.city3'],['project/kontroller','#solution'],['forge/dashboard','#bars'],['forge/neuron','#train3'],['medals','.medals'],['studio/plan','#assess'],['studio/work','[data-lab]'],['studio/shelf','.guide']);
      for(const [hash,sel] of pages){
        await p.goto(u+'#/'+hash);
        await p.waitForSelector(sel);

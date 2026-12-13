@@ -77,3 +77,12 @@
 .viewport3.zoom .city3{width:165%}
 #zoom3{min-width:100px;min-height:44px;background:#f1f5f9;color:#1546b8;border:1px solid currentColor;border-radius:10px;font:inherit;cursor:pointer}
 #zoom3[aria-pressed=true]{box-shadow:0 3px #c68a12}
+.trace34{border:1px solid #94a3b8;border-left:5px solid #1546b8;border-radius:14px;background:#f1f5f9;margin:18px 0;color:#0f172a;overflow-wrap:anywhere}
+.trace34 summary{cursor:pointer;min-height:48px;padding:14px;font-weight:750;color:#1546b8}
+.trace34>div{padding:0 14px 14px}
+.trace34 p{margin:10px 0}
+.trace34 button{font:inherit;font-weight:650;color:#1546b8;border:1px solid currentColor;border-radius:10px;min-height:46px;min-width:46px;max-width:100%;margin:4px 6px 4px 0;padding:8px 12px;background:#f8fafc;cursor:pointer;overflow-wrap:anywhere}
+.trace34 button:disabled{color:#475569}
+.trace34 .advance{color:#006b50;box-shadow:0 3px #006b50}
+.trace34 button[hidden]{display:none}
+.trace34 svg{vertical-align:middle}
