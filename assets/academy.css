@@ -99,3 +99,50 @@
 .town a[aria-current] .island{filter:drop-shadow(0 6px 3px #0753a64a)}
 @media(prefers-reduced-motion:no-preference){.roads path+path{animation:roadFlow 1.2s linear infinite}}
 @keyframes roadFlow{to{stroke-dashoffset:-24}}
+/* Riportműhely */
+.feature{display:grid;grid-template-columns:104px 1fr auto;align-items:center;gap:16px;margin:18px 0;padding:14px 20px;text-decoration:none;color:#0f172a;border:2px solid #0647b5;border-radius:20px;box-shadow:0 4px #0647b5;background:radial-gradient(#cbd5e1 1px,transparent 1px) 0 0/14px 14px,#f1f5f9}
+.feature svg{width:100%}
+.feature>span{display:grid;gap:4px;justify-items:start}
+.feature small{font:bold 13px var(--pix);letter-spacing:.08em;color:#006347}
+.feature b{font:bold 23px/1.1 var(--pix)}
+.feature strong{font-size:26px;color:#0647b5}
+.feature span span{font-size:14px;color:#334155}
+.feature:hover{border-color:#007553;box-shadow:0 4px #007553}
+.report{max-width:740px;margin:0 auto}
+.report .districts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.report .districts button{padding-inline:3px}
+.report .sheet{padding:clamp(14px,3vw,26px);border-top:4px solid #0647b5}
+.report .sheet h2{font:700 clamp(21px,3vw,28px)/1.2 var(--pix);margin:18px 0 10px}
+.report .eyebrow{font-size:14px}
+.measure{display:grid;grid-template-columns:44px 1fr 80px;gap:6px;align-items:center;margin:14px 0;font-size:15px}
+.measure b{text-align:right}
+.meter{height:20px;background:#e2e8f0;border-radius:4px}
+.meter i{display:block;height:100%;border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 14px,#f8fafc55 14px 16px),#0647b5;box-shadow:0 3px #003ba1}
+.measure+.measure i{background-color:#007553;box-shadow:0 3px #00583d}
+.track{display:flex;gap:4px;margin:26px 0 8px}
+.track span{flex:1;padding:7px 0;font:bold 15px var(--pix);text-align:center;border-top:4px solid #cbd5e1;color:#334155}
+.track .current{color:#0647b5;border-color:#0647b5}
+.track .passed{color:#006347;border-color:#007553}
+.records{display:grid;gap:8px}
+.records button{display:grid;grid-template-columns:30px 1fr auto;text-align:left;align-items:center}
+.records button span{color:#334155}
+.records button strong{color:#0647b5}
+.entry{display:flex;gap:8px}
+.entry input{min-width:0;width:100%;border-radius:10px;border:2px solid #64748b;font:inherit;padding:8px;background:#f8fafc;color:#0f172a}
+.report blockquote{margin:10px 0;padding:16px;background:#f1f5f9;border-left:4px solid #940934}
+.report blockquote strong,.report [role=status]{color:#8f1035}
+.report [role=status]:empty{display:none}
+.report #again,.report #downloadReport{display:block;width:100%;margin:12px 0}
+.report #downloadReport,.entry button{border:2px solid #007553;color:#006347}
+@media(max-width:600px){
+ .hero .art{max-width:184px}
+ .hero p{margin:0}
+ .feature{grid-template-columns:68px 1fr 20px;gap:8px;padding:12px 8px}
+ .feature b{font-size:19px}
+ .feature span span{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .meter i{animation:fillBar .35s ease-out;transform-origin:left}
+ @keyframes fillBar{from{transform:scaleX(0)}}
+}
+.report{scroll-margin-top:84px}

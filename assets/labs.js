@@ -25,7 +25,7 @@ window.SkolixLabs=function(main,esc,id){
  ];
  const list=labs.find(x=>x[0]===id);
  if(!list){
-   main.insertAdjacentHTML('beforeend','<p>15 helyi szimuláció. Kísérletezz mintaadatokkal, külső kapcsolat nélkül.</p><div class="labs">'+labs.map(([slug,name,ic])=>'<a class="labCard" href="#/labs/'+esc(slug)+'">'+PX.island(ic,'a','plain')+esc(name)+'</a>').join('')+'</div>');
+   main.insertAdjacentHTML('beforeend','<a class="jump" href="#/riport">Riportműhely · 3 havi kihívás →</a><p>15 helyi szimuláció. Kísérletezz mintaadatokkal, külső kapcsolat nélkül.</p><div class="labs">'+labs.map(([slug,name,ic])=>'<a class="labCard" href="#/labs/'+esc(slug)+'">'+PX.island(ic,'a','plain')+esc(name)+'</a>').join('')+'</div>');
    return;
  }
  const [,name,ic,intro,fields,calc]=list;
