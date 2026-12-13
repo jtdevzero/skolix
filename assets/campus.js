@@ -38,7 +38,7 @@ window.SkolixCampus=function({main,items,prog,esc,link,toast,dueList}){
    });
    h+='<g class="courier"><rect x="-6" y="-5" width="12" height="10" fill="#ffce46" stroke="#0f172a" stroke-width="2"/><path d="M-5 -4 0 0 5 -4" stroke="#0f172a" fill="none"/></g>';
    return '<div class="art districtMap">'+h+'</svg>'+sites.map(([x,y],i)=>{
-     const role=roles[i],name=role?role.cim:'Perzival',url=role?'career/'+role.id:'mentor';
+     const role=i===5?null:roles[i],name=role?role.cim:'Perzival',url=role?'career/'+role.id:'mentor';
      return '<a class="districtLink" href="#/'+esc(url)+'" aria-label="'+esc(name)+'" title="'+esc(name)+'" style="left:'+x/4+'%;top:'+((y-19)/2.58)+'%"></a>';
    }).join('')+'</div>';
  }
@@ -60,6 +60,15 @@ window.SkolixCampus=function({main,items,prog,esc,link,toast,dueList}){
  ['A beszerzés tíz dobozra szól, dobozonként öt darabbal. Csak 45 darab érkezett.','Hány darab a teljes rendelés?','50','10','Egységváltáskor szorzunk.','Mekkora a hiány?','5 darab','5 doboz','Az ötvenből negyvenötöt vettek át.','Ötven darabos számla érkezik.','Kivizsgálom az eltérést','Felveszek egy fiktív átvételt','A bizonylatnak a valós mozgást kell követnie.'],
  ['A portál három példánya egyenként percenként 80 üzenetet fogad. A terhelés 260 üzenet percenként.','Mekkora a névleges kapacitás?','240','260','A három példány teljesítményét összeadjuk.','Mennyivel nő öt perc alatt a sor, ha nincs elveszett üzenet?','100 üzenettel','20 üzenettel','Ötször húsz a lemaradás.','A negyedik példány elindult. Mit figyelsz?','A sor hosszát és a válaszidőt','Csak az indulási üzenetet','A kapacitás hatását méréssel igazoljuk.']
  ];
+ missions.push(
+ ['Egy importban 104 sor érkezik tízes csomagokban.','Hány csomag kell?','11','10','Az utolsó négy sor is kér egy csomagot.','Két rekord hibás. Hány sikeres?','102','104','A hibás sorokat levonjuk.','Mit ismételj?','A két hibásat javítás után','Mindet ellenőrzés nélkül','Az ismételt írás másolatokat hozhat létre.'],
+ ['Három termékhez négy törzsrekordot találtál. Egy cikkszám kétszer szerepel.','Melyik mezőt vizsgálod?','Cikkszám','Megnevezés hossza','A kapcsolat kulcsa a cikkszám.','Egy-egy eladás kapcsolása hány sort ad, ha minden cikkszám illeszkedik?','4','3','Egy eladás két párt kap.','Mi előzi meg a publikálást?','Kulcsjavítás és forrásösszeg egyeztetése','A többletsor elrejtése','Az összesítőnek újra egyeznie kell.'],
+ ['Öt rendelésből három azonos időponttal érkezett. Az import kettő után leáll.','Mi teszi egyértelművé a sorrendet?','Időpont és egyedi kulcs','Csak időpont','A kulcs oldja fel a holtversenyt.','Két sikeres írás után mennyi maradt?','3','5','A mentett kettő már kész.','Mikor léptethető az ellenőrzőpont?','Sikeres mentéssel együtt','Olvasás előtt','Így nem marad ki mentetlen sor.'],
+ ['Egy tesztkivonatban három hívás van, 30, 60 és 90 másodperc. A középső ismét megérkezik.','Mi alapján szűrsz?','Rekordazonosító','Hossz','Külön hívások lehetnek azonos hosszúak.','Hány másodperc marad?','180','240','30 + 60 + 90.','Másodpercenként két pont a díj. Mennyi összesen?','360','480','A tiszta mennyiséget szorozzuk kettővel.'],
+ ['Egy utas hálózat nélkül is megnyitná tegnapi leckéjét.','Mit készíts elő?','A lecke és helyi erőforrásai','Csak az ikon','A szöveg és a motor is szükséges.','Mit jelezz kapcsolat nélkül?','Az utolsó frissítés idejét','Mindig friss adatot ígérj','A másolat elavulhat.','Mi igazolja a működést?','Offline újratöltés és navigáció','Csak az első online megnyitás','Az újratöltés mutatja meg a hiányzó fájlokat.'],
+ ['Az A csoportban 100-ból 20, a B csoportban 200-ból 50 ember végez.','Mennyi B aránya?','25%','50%','50 osztva 200-zal.','Mekkora az eltérés?','5 százalékpont','30 százalékpont','25 mínusz 20.','Mi kell a döntéshez?','Bizonytalanság és a kiosztás vizsgálata','Elég az abszolút darabszám','Eltérő méretű csoportokat hasonlítunk.'],
+ ['Tíz jelzésből nyolc helyes, két valódi pozitív kimaradt.','Hány téves jelzés van?','2','8','Tízből nyolc helyes.','Mekkora a visszahívás?','80%','100%','8 / (8 + 2).','Mit vizsgálj még?','A nem jelzett eseteket is','Csak a helyes jelzéseket','Kimaradás a nem jelzettek közt lehet.']
+ );
  function boss(id){
    const r=roles.find(x=>x.id===id)||selected(),m=missions[roles.indexOf(r)];
    main.insertAdjacentHTML('beforeend','<section class="pane"><div class="eyebrow">'+esc(r.cim)+'</div><p>'+esc(m[0])+'</p><div id="mission"></div></section>');
@@ -211,7 +220,7 @@ window.SkolixCampus=function({main,items,prog,esc,link,toast,dueList}){
  const pages={mentor,play,career,boss,builder};
  return {menu,city,selected,routeItems,names,open(p){
    document.title=names[p[0]]+' — SKOLIX';
-   main.innerHTML='<div class="eyebrow">SKOLIX / 2.5</div><h1>'+esc(names[p[0]])+'</h1>';
+   main.innerHTML='<div class="eyebrow">SKOLIX / 3.0</div><h1>'+esc(names[p[0]])+'</h1>';
    pages[p[0]](p[1]);main.insertAdjacentHTML('beforeend',menu());
  }};
 };
