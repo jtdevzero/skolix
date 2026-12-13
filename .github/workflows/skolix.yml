@@ -13,11 +13,11 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: A 3.0 képernyőképek forrása
+      - name: A 4.0 képernyőképek forrása
         if: github.event_name == 'pull_request'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 518eb76bfdef49e3265d2bd6c6ddff1ea0fcd624
+          ref: 4fa0905ca3548376e3304a9e105a9496b984d037
           path: previous
           persist-credentials: false
       - run: node tests/screens.cjs

@@ -21,7 +21,7 @@ const {chromium}=require('playwright');
      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),hash);
    };
    await go('studio/plan','#assess');
-   assert.equal(await p.locator('.heat a').count(),100);
+   assert.equal(await p.locator('.heat a').count(),120);
    await p.click('#assess');
    for(let j=0;j<5;j++){
      await p.locator('#probe button').first().click();

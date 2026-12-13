@@ -39,9 +39,11 @@ const {chromium}=require('playwright');
    assert(await done());
    await go('world','#zoom3');
    await p.click('#zoom3');assert.equal(await p.getAttribute('#zoom3','aria-pressed'),'true');
-   for(let i=0;i<4;i++){
+   for(let i=0;i<10;i++){
      await p.click('[data-area="'+i+'"]');
-     assert.equal(await p.locator('#ward .route3').count(),3);
+     assert.equal(await p.locator('#ward .route3').count(),[3,3,3,3,3,4,3,4,3,3][i]);
+     assert.equal(await p.locator('.city401 [data-ward]').count(),10);
+     assert(await p.evaluate(()=>[...document.querySelectorAll('.city401 button')].every(b=>b.offsetWidth>=44&&b.offsetHeight>=44)));
      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    }
    const roles=await p.evaluate(()=>AK.karrier.map(r=>r.id));
@@ -56,7 +58,7 @@ const {chromium}=require('playwright');
    assert.equal(await p.inputValue('#solution'),'<img src=x> quality');
    assert.equal(await p.locator('.forge img').count(),0);
    assert(await p.locator('.judge input').first().isChecked());
-   await go('medals','.medals');assert.equal(await p.locator('.medals a').count(),100);
+   await go('medals','.medals');assert.equal(await p.locator('.medals a').count(),120);
    await go('forge/sql','#code3');
    assert.match(await p.innerText('#result3'),/200/);
    await p.fill('#code3','SELECT COUNT(*) FROM forgalom WHERE osszeg >= 100');await p.click('#run3');
@@ -90,7 +92,7 @@ const {chromium}=require('playwright');
    assert.equal(await p.locator('.recall details').count(),5);
    await p.locator('#lensBody button').first().click();
    assert.deepEqual(errors,[]);
-   console.log(width,'OK · 4 districts, 12 projects, 100 badges, 8 tools, 10 diagram views, recall');
+   console.log(width,'OK · 10 districts, 12 projects, 120 badges, 8 tools, 10 diagram views, recall');
    await p.close();
  }
  }finally{await browser.close()}

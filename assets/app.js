@@ -49,6 +49,7 @@ motion.addEventListener('change',function(e){
 
 // Két oszlop, a folyamat kígyózik, a ciklus a bal ágon indul lefelé.
 function slot(mode,i,n){
+  if(Object.hasOwn(AK.dontesModok,mode))return AK.dontesModok[mode][1][i].slice();
   var half=Math.ceil(n/2);
   if(mode==='layers')return [i+1,0];
   if(mode==='cycle')return i<half?[i+1,1]:[n-i,2];
@@ -152,7 +153,7 @@ function mountPlayer(host,k,l){
   var S=l.s,st={i:0,play:false,voice:true,speed:1,seen:{0:1},generation:0,all:false,paused:false,t:null};
   var hasSpeech=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
   var modes={flow:'Folyamat',cycle:'Körfolyamat',layers:'Rétegek',split:'Elágazás',hub:'Központ'};
-  host.innerHTML='<div class="scenehead"><span>'+esc(modes[l.mod]||modes.flow)+'</span><button data-a="all" aria-pressed="false">Teljes ábra</button></div>'
+  host.innerHTML='<div class="scenehead"><span>'+esc(AK.dontesModok[l.mod]?.[0]||modes[l.mod]||modes.flow)+'</span><button data-a="all" aria-pressed="false">Teljes ábra</button></div>'
    +'<div class="stage"><div class="board" role="group" aria-label="'+esc(l.cim)+'"></div></div>'
    +'<div class="transfers" hidden></div>'
    +'<div class="cap" aria-live="polite"><div class="no"></div><div class="tx"></div></div>'

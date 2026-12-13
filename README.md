@@ -1,6 +1,6 @@
 # SKOLIX
 
-100 kurzus · 1070 lecke · 31 útvonal, köztük 12 szakmai pálya · 15 szimuláció, 10 kétlépcsős labor és 8 építőműhely. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
+120 kurzus · 1200 lecke · 32 útvonal, köztük 12 szakmai pálya · 15 szimuláció, 10 kétlépcsős labor és 8 építőműhely. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
 
 Narrált, jelenetekre bontott interaktív leckék magyarul: LLM-ek, agentek, memória, MCP, RAG, rendszertervezés. Minden lecke egy animált diagram, amelyen a kérések és adatok vándorolnak az elemek között, közben magyar narráció és felirat vezeti végig a folyamatot.
 
@@ -85,3 +85,9 @@ A Csomagnyomozó a jelenetben szereplő küldő és csomag alapján kérdez rá 
 - A `#/company` három fiktív havi zárás. Mindegyiknél a bizonylatszámot, a tisztított költséget, az eltérést és a minősítést kell megadni.
 - A `#/evidence` az utolsó sikeres modellbeállítást és a lezárt hónapokat tárolja. A meglévő mentés változatlan. A teljes profilmentésben az opcionális `skolix-evidence-v1` kulcs is szerepelhet.
 - Az új felületeket a `node tests/orbit.cjs` teszteli a két szokásos képernyőméreten. A teszt az akadémiai tesztsor része.
+
+## 4.0.1 · Döntési műhelyek
+
+A Világ tíz negyedéből az első négy a meglévő szakmai pályákat nyitja meg. Az 5–10. negyed húsz új kurzust fog össze 130 döntési esettel. A kezdőlap a négy karriernegyed rövidített térképét mutatja. A teljes térkép a `#/world` címen érhető el.
+
+A tíz új lejátszási elrendezés a döntési leckék öt csomópontját rendezi el. A helyzet, a két lehetőség, a mérlegelés és az eredmény közötti utat a lecke adatai vezérlik. A 15 kísérlet ettől külön, továbbra is a Kísérletek menüben működik.
