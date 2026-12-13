@@ -64,3 +64,12 @@ html:not([data-type=classic]) #main .course45 summary>span{font:700 19px/1.35 va
 @media(prefers-reduced-motion:no-preference){html:not(.still5) .walker5{animation:walk5 6s ease-in-out alternate 2}}
 @keyframes walk5{to{transform:translate(144px,157px)}}
 .goal5{font:650 15px/1.5 var(--plain5);color:#006b50}
+.case5{min-inline-size:0;margin:16px 0;padding:12px;border:1px solid #94a3b8;border-radius:12px}
+.case5 legend{font-weight:700;color:#143fa0}
+.case5 button{width:100%;margin:7px 0;text-align:left;overflow-wrap:anywhere;justify-content:start}
+#main .panel5 .case5[data-correct=false] [aria-pressed=true]{color:#941b45;border-color:#941b45;box-shadow:inset 0 -3px #941b45}
+.case5 output{display:block;font:600 var(--reading)/1.5 var(--plain5)}
+#reading5 label:has(input){display:flex;align-items:center;gap:8px;min-height:44px}
+#reading5 select{max-width:100%}
+html body :is(.menu-btn,#bm){min-height:44px;min-width:44px}
+@media(min-width:376px) and (max-width:520px){header.top .chip:not([hidden]){font-size:14px;padding:4px;white-space:nowrap}}

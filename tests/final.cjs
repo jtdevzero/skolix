@@ -66,6 +66,17 @@ async function run(engine,width){
    }
    const metrics=await p.evaluate(()=>({navigationMs:Math.round(performance.getEntriesByType('navigation')[0]?.duration||0),nodes:document.querySelectorAll('*').length}));
    await go('muhely','#find5');
+   const solved=[1,0,2,1,0,2,1,0,2,1];
+   assert.equal(await p.locator('.case5').count(),solved.length);
+   for(const [i,index] of solved.entries()){
+     const box=p.locator('.case5').nth(i);
+     await box.locator('..').locator('summary').click();
+     await box.locator('button').nth((index+1)%3).click();
+     assert.match(await box.innerText('output'),/Gondold/);
+     await box.locator('button').nth(index).click();
+     assert.match(await box.innerText('output'),/Helyes/);
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   }
    await p.fill('#find5','szamla');
    assert(await p.locator('#results5 a').count()>0);
    await go('muhely/ai-teszt/minta','#terms5 button');

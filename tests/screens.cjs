@@ -30,6 +30,19 @@ const {chromium}=require('playwright');
        if(hash==="profile")await p.waitForSelector("#pickAll");
        if(errors.length)throw Error(errors.join(" "));
        await p.evaluate(()=>document.fonts.ready);
+       if(version==='5.0'&&hash==='muhely'){
+         const box=p.locator('.case5').first();
+         await box.locator('..').locator('summary').click();
+         await box.locator('button').nth(1).click();
+         await box.evaluate(el=>el.scrollIntoView({block:'center'}));
+         await p.screenshot({path:path.join(folder,'dontes-'+width+'.png')});
+         await p.evaluate(()=>window.scrollTo(0,0));
+       }
+       if(version==='5.0'&&!hash){
+         await p.click('#aa5');
+         await p.screenshot({path:path.join(folder,'olvasas-'+width+'.png')});
+         await p.keyboard.press('Escape');
+       }
        if(version==='5.0'&&!hash){
          const card=p.locator('.case4');
          if(await card.evaluate(el=>el.querySelector('span').clientWidth<160))throw Error('Keskeny küldetéskártya');
