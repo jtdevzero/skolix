@@ -14,3 +14,18 @@ Forrás: jtdevzero/onismeret, b17f154, ai-kurzus/. A cél első importjának Git
 | Üzemeltetés | A korábbi repóban a böngészőteszt a gyökér Playwright csomagját használta. Az új repó saját célzott ellenőrzést és dokumentációt igényel. A README betűlistájából hiányzott a Pixelify Sans. A korábbi TERV történeti dokumentum. |
 
 A tartalmi ellenőrzés szerkezeti és ismétlődési vizsgálat, szakmai mintavétellel. Nem bizonyítja minden állítás aktualitását. A valódi iOS-hang, a képernyőolvasó, a több eszköz közötti kézi fájlátvitel és a szakértői lektorálás külön ellenőrzést igényel. A jelzett hibaszám a tesztben mérhető DOM-elemekre vonatkozik.
+
+## Az önálló változat ellenőrzése
+
+| Hely az importált változatban | Súly | Eredmény |
+|---|---|---|
+| assets/app.js, norm és impf.onchange | magas | Az import csak ismert azonosítókat fogad el. Érvénytelen napok és hibás számlálók szűrése, utolsó lecke visszaállítása üres profilnál. |
+| assets/app.js, lesson és review | magas | A kvízválaszokat megjelenítéskor keverjük, az eredeti index alapján értékeljük. |
+| kurzusok/k14*, 87. sor és k42*, 16. sor | közepes | A második CLS-kérdés helyén képelmozdulást megelőző gyakorlati döntés szerepel. A teszt tiltja az ismétlődő kérdéseket. |
+| assets/academy.css, .ctl | magas | A fejlesztés közben kipróbált rögzített vezérlősáv 285 mobilos takarást okozott. A gombok a magyarázat után maradnak a dokumentumban. |
+| assets/academy.js, tools | közepes | A fókusznézetből Escape-pel lehet kilépni, a háttér vezérlői ilyenkor nem érhetők el Tab-bal. |
+| assets/app.js, save | közepes | Sikertelen mentéskor külön figyelmeztetés jelenik meg. |
+
+A két méret mindegyikén 44 kurzus, 358 lecke, 2010 jelenet és 1295 adatküldés. Az automatizált vizsgálat minden jelenetgombot és leckénként egy kvízválaszt aktivál. A tests/diagram.cjs 28–38. sora sorolja fel a vizsgált szövegeket és a túlcsordulás feltételeit. A teszt nem végez képpontonkénti vizsgálatot.
+
+A tests/academy.cjs próbái lefedik a navigációt, a laborok betöltését, az esetek számát, a vizsgafolyamatot, a kihívást, a fókuszt, a jegyzetek szövegként történő kezelését, az exportot, a visszatöltést és az ismétlést. A tests/offline.cjs külön helyi kiszolgálón ellenőrzi az offline újratöltést, a lecke megnyitását és a gyorsítótár törlését. Az egyes szimulációk minden lehetséges bemenete nem része a próbának.
