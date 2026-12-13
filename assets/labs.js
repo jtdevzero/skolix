@@ -38,17 +38,6 @@ window.SkolixLabs=function(main,esc,id){
  lab.oninput=update;update();
 };
 window.SkolixStories=function(main,esc,items,link){
- const stories=[
- ['Két hívás, egyetlen díj','A DunaTel ugyanazt a hívásrekordot kétszer kapja meg. Az időpont és az összeg két külön hívásnál is egyezhet.','Melyik mező alapján szűrnéd ki az ismétlést?','A forrás által adott stabil eseményazonosító alapján. A második példányt naplózzuk, de nem könyveljük újra.','adatbazis','sql'],
- ['Elfogyott a feltöltőkártya kerete','Két párhuzamos munkamenet ugyanazt a 300 forintos egyenleget olvassa. Mindkettő 200 forintot kér.','Elég az egyenleget kiolvasni?','A vizsgálat és a foglalás egyetlen oszthatatlan művelet legyen. Az első után csak 100 forint szabad.','elosztott','system'],
- ['Egy számla útja','A rendelés 100 router, a raktár 95 darabot igazol. A partner mind a százat számlázza.','Melyik három bizonylatot vetnéd össze?','A megrendelést, az áruátvételt és a számlát. Az öt darab eltérést tisztázni kell.','sap-mm-sd','sap'],
- ['Havi zárás','A számlázó kivonatában 1200 tétel van, a főkönyvi feladásban 1199. Az összeg mégis egyezik.','Elég az összeg szerinti egyezés?','Nem. Ellenőrizd az azonosítókat is. Egy nulla összegű sor hiányát például elfedheti az összegzés.','sap-fico','sql'],
- ['Ügyfélszolgálati agent','Egy ügyfél címmódosítást kér. A robotnak csak olvasási jogosultsága van.','Mit tehet a robot?','Összefoglalhatja a kérést és továbbíthatja jogosult munkatársnak. A módosítást nem igazolhatja vissza.','agent','agent'],
- ['Elavult díjcsomag','A keresés két eltérő díjat talál. Az egyik dokumentum már lejárt.','Mi előzze meg a rangsorolást?','Szűrés hozzáférés, termék és érvényességi idő alapján. A válaszban az érvényes forrás szerepeljen.','rag','rag'],
- ['Pénteki vezetői riport','A heti kivonat megérkezik, de hiányzik a régió oszlop.','Mehet a területi bontás?','Állítsd le az érintett feldolgozást, és jelezd a hiányt. A hiányzó adat nem nulla.','adatmernok','automation'],
- ['Lassú ügyfélportál','Az adatbázis gyors, a várakozási sor mégis növekszik. Egy példány 80 kérésre képes másodpercenként, három működik, de 260 kérés érkezik.','Mekkora a hiány?','Másodpercenként 20 kérés. A negyedik példány a modellben elég lehet, de terheléspróbával kell ellenőrizni.','rendszer','cloud'],
- ['Későn érkező esemény','Egy decemberi hívás rekordja januárban érkezik.','Melyik dátum kerüljön az adattárba?','Mindkettő. A használat napja és a feldolgozás napja külön kérdésre válaszol.','adatmernok','sql'],
- ['Megtérül-e a pilot?','A fiktív fejlesztés ma 1000 egység, egy év múlva 1200 egység nettó pénzáramot ad. A példában a ráta 10%.','Azonos a nyereség és a nettó jelenérték?','A névleges különbség 200. A diszkontált pénzáram 1090,91, a nettó jelenérték 90,91.','erp','finance']
- ];
- main.insertAdjacentHTML('beforeend','<p>A DunaTel kitalált szolgáltató. Oldd meg az eseteket, majd ellenőrizd a döntésed a laborban.</p>'+stories.map(([title,story,question,answer,k,lab],i)=>'<section class="pane"><h2>'+(i+1)+'. '+esc(title)+'</h2><p>'+esc(story)+'</p><b>'+esc(question)+'</b><details><summary>Megoldás</summary><p>'+esc(answer)+'</p>'+link(items.find(x=>x.k.id===k))+'</details><a class="jump" href="#/labs/'+esc(lab)+'">Kipróbálom a laborban →</a></section>').join(''));
+ const stories=AK.dunaCases;
+ main.insertAdjacentHTML('beforeend','<p>A DunaTel kitalált szolgáltató. Oldd meg az eseteket, majd próbáld ki a kapcsolódó laborokat.</p>'+stories.map(([title,story,question,answer,k,lab],i)=>'<section class="pane"><h2>'+(i+1)+'. '+esc(title)+'</h2><p>'+esc(story)+'</p><b>'+esc(question)+'</b>'+link(items.filter(x=>x.k.id==='dunatel')[i],'Animált lecke')+'<details><summary>Megoldás</summary><p>'+esc(answer)+'</p>'+link(items.find(x=>x.k.id===k))+'</details><a class="jump" href="#/labs/'+esc(lab)+'">Kipróbálom a laborban →</a></section>').join(''));
 };

@@ -1,5 +1,6 @@
 /* Tanulási útvonalak: kurzusok ajánlott sorrendben */
 window.AK.utak=[
+{id:'telco',cim:'DunaTel',leiras:'A hívásrekordtól a vezetői döntésig.',k:['dunatel','adatbazis','api','adatmernok','sap-fico']},
 {id:'ai',cim:'AI-építő',leiras:'Az alapoktól a működő, biztonságos AI-rendszerig.',k:['llm','agent','rag','mcp','ai-gyakorlat','biztonsag','mlops','gt-alapok']},
 {id:'backend',cim:'Háttérrendszer és felhő',leiras:'Hogyan épül, fut és marad életben egy nagy rendszer.',k:['rendszer','halozat','adatbazis','api','devops','felho','elosztott','megbizhatosag']},
 {id:'biztonsag',cim:'Biztonság',leiras:'Titkosítás, hálózat, webes támadások és védekezés.',k:['kripto','halozat','webbiztonsag','biztonsag','oprendszer','megbizhatosag']},

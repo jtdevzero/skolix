@@ -1,0 +1,38 @@
+AK.dunaCases=[
+ ['Két hívás, egyetlen díj','A DunaTel ugyanazt a hívásrekordot kétszer kapja meg. Az időpont és az összeg két külön hívásnál is egyezhet.','Melyik mező alapján szűrnéd ki az ismétlést?','A forrás által adott stabil eseményazonosító alapján. A második példányt naplózzuk, de nem könyveljük újra.','adatbazis','sql'],
+ ['Elfogyott a feltöltőkártya kerete','Két párhuzamos munkamenet ugyanazt a 300 forintos egyenleget olvassa. Mindkettő 200 forintot kér.','Elég az egyenleget kiolvasni?','A vizsgálat és a foglalás egyetlen oszthatatlan művelet legyen. Az első után csak 100 forint szabad.','elosztott','system'],
+ ['Egy számla útja','A rendelés 100 router, a raktár 95 darabot igazol. A partner mind a százat számlázza.','Melyik három bizonylatot vetnéd össze?','A megrendelést, az áruátvételt és a számlát. Az öt darab eltérést tisztázni kell.','sap-mm-sd','sap'],
+ ['Havi zárás','A számlázó kivonatában 1200 tétel van, a főkönyvi feladásban 1199. Az összeg mégis egyezik.','Elég az összeg szerinti egyezés?','Nem. Ellenőrizd az azonosítókat is. Egy nulla összegű sor hiányát például elfedheti az összegzés.','sap-fico','sql'],
+ ['Ügyfélszolgálati agent','Egy ügyfél címmódosítást kér. A robotnak csak olvasási jogosultsága van.','Mit tehet a robot?','Összefoglalhatja a kérést és továbbíthatja jogosult munkatársnak. A módosítást nem igazolhatja vissza.','agent','agent'],
+ ['Elavult díjcsomag','A keresés két eltérő díjat talál. Az egyik dokumentum már lejárt.','Mi előzze meg a rangsorolást?','Szűrés hozzáférés, termék és érvényességi idő alapján. A válaszban az érvényes forrás szerepeljen.','rag','rag'],
+ ['Pénteki vezetői riport','A heti kivonat megérkezik, de hiányzik a régió oszlop.','Mehet a területi bontás?','Állítsd le az érintett feldolgozást, és jelezd a hiányt. A hiányzó adat nem nulla.','adatmernok','automation'],
+ ['Lassú ügyfélportál','Az adatbázis gyors, a várakozási sor mégis növekszik. Egy példány 80 kérésre képes másodpercenként, három működik, de 260 kérés érkezik.','Mekkora a hiány?','Másodpercenként 20 kérés. A negyedik példány a modellben elég lehet, de terheléspróbával kell ellenőrizni.','rendszer','cloud'],
+ ['Későn érkező esemény','Egy decemberi hívás rekordja januárban érkezik.','Melyik dátum kerüljön az adattárba?','Mindkettő. A használat napja és a feldolgozás napja külön kérdésre válaszol.','adatmernok','sql'],
+ ['Megtérül-e a pilot?','A fiktív fejlesztés ma 1000 egység, egy év múlva 1200 egység nettó pénzáramot ad. A példában a ráta 10%.','Azonos a nyereség és a nettó jelenérték?','A névleges különbség 200. A diszkontált pénzáram 1090,91, a nettó jelenérték 90,91.','erp','finance']
+];
+(()=>{
+const cases=AK.dunaCases.concat([
+ ['A lassú egy százalék','Száz kérésből 98 válasza 50 ms, kettőé 2050 ms.','Miért nem elég az átlag?','Az átlag 90 ms. Növekvő sorrendben a 99. válasz mégis 2050 ms, ezért a lassú eseteket külön vizsgáljuk.'],
+ ['Elveszett válasz','A feltöltés sikerült, de az ügyfél készüléke a visszaigazolás előtt elvesztette a kapcsolatot.','Biztosan meghiúsult a feltöltés?','Az időtúllépés csak a válasz hiányát jelzi. A szerver a már lezárt művelet eredményét adja vissza azonos kulcs és azonos kérés esetén.']
+]);
+// Az első három mező az azonosító, a diagram állomásai és a két átadás felirata.
+const paths=[
+ ['hivas','Hívásnapló|Ellenőrzés|Számlázó','esemény|egyedi tétel','A hálózat újraküldi a rekordot, ha nem kapott nyugtát.','Két eltérő azonosító ugyanazzal a díjjal érkezik. Mit teszel?',['Mindkettőt külön vizsgálom','Az olcsóbbat tartom meg','A másodikat törlöm'],'Az azonos díj önmagában nem jelent ismétlést.'],
+ ['egyenleg','Telefon|Foglalás|Egyenleg','200 Ft|foglalás','Ha mindkét kérés a régi értéket látja, együtt 400 forintot költenének.','Mennyi marad szabadon az első sikeres foglalás után?',['100 Ft','200 Ft','300 Ft'],'A 300 forintos keretből 200 már foglalt.'],
+ ['router','Rendelés|Raktár|Számla','100 db|95 db','A rendelés a szándékot rögzíti. A raktári bizonylat mutatja a beérkezett darabszámot.','Mi igazolja a 95 darab beérkezését?',['Az áruátvételi bizonylat','A megrendelés','A partner számlája'],'A számla a partner igényét rögzíti.'],
+ ['zaras','Számlázó|Főkönyv|Egyeztetés','1200 sor|1199 sor','A példában minden forrássornak pontosan egy könyvelési sor felel meg. Keress pár nélküli kulcsot mindkét oldalon.','Melyik hiba maradhat rejtve puszta összegellenőrzéssel?',['Egy nulla értékű sor hiánya','Egyetlen plusz 100 Ft','Egyetlen hiányzó 200 Ft'],'A nulla elhagyása nem változtatja az összeget.'],
+ ['ugyfel','Ügyfél|Agent|Ügyintéző','kérés|átadás','A kérés megértése után a robot összeveti a szükséges műveletet a rendelkezésére álló jogokkal.','Mit igazolhat vissza a továbbítás után?',['A kérés átadását','Az új cím mentését','A szerződés módosítását'],'Csak az elvégzett lépést lehet késznek jelölni.'],
+ ['dij','Dokumentum|Szűrő|Válasz','két díj|forrás','A szó szerinti egyezés magas pontszámot adhat egy régi árlistának is.','Mit tegyen a kereső, ha egyik díj sem érvényes?',['Jelezze a forrás hiányát','Adja meg az olcsóbbat','Átlagolja a díjakat'],'Érvényes forrás nélkül a díj nem igazolható.'],
+ ['riport','Adatfájl|Ellenőrzés|Értesítés','kivonat|hiba','A régió szerinti csoportosítás kulcsát már a betöltéskor ellenőrizd.','Mikor indítható újra a területi bontás?',['A javított fájl ellenőrzése után','A dátum átírásával','Az üres mezők nullázásával'],'A csoportosításhoz valódi régióértékek kellenek.'],
+ ['sor','Portál|Szerverek|Várósor','260 kérés/s|többlet','A három példány együttesen 3 × 80, azaz 240 kérést szolgál ki másodpercenként.','Mennyivel nő a sor tíz másodperc alatt változatlan terhelésnél, kiesés nélkül?',['200 kéréssel','20 kéréssel','240 kéréssel'],'Tíz másodpercen át másodpercenként húsz kérés marad a sorban.'],
+ ['keses','Hívás|Betöltés|Adattár','december|január','Ha a betöltés idejét használod a forgalom elemzéséhez, a hívás átkerül a következő évbe.','Melyik hónaphoz tartozik a használati statisztikában a hívás?',['December','Január','Mindkettőhöz teljes egészében'],'A használati statisztika az esemény idejét követi.'],
+ ['pilot','Beruházás|Pénzáram|Jelenérték','1000 ma|1200 később','Az egy évvel későbbi pénzáramot a példában 1,10-zel osztjuk, majd levonjuk az induló költséget.','Mennyi lenne a nettó jelenérték nulla százalékos rátával?',['200','90,91','1200'],'Nulla rátánál a pénzáram jelenértéke 1200, ebből még lejön az 1000.'],
+ ['kesleltetes','Kérések|Rendezés|Elemzés','100 mérés|99. elem','A legközelebbi felső rang módszerével a 99. percentilishez a száz mérésből a 99. elemet választjuk.','Mennyi a medián?',['50 ms','90 ms','2050 ms'],'Mindkét középső elem az 50 ms-os csoportban van.'],
+ ['ujraproba','Mobil|API|Napló','azonos kulcs|lekérdezés','A kliens új próbálkozáskor megőrzi az eredeti művelet azonosítóját. A szerver ellenőrzi a felhasználót és a kérés tartalmát is.','Mi legyen egy új, önálló feltöltés azonosítója?',['Új kulcs','Az előző kulcs','Mindig a telefonszám'],'A kulcs egyetlen üzleti művelet próbálkozásait köti össze.']
+];
+AK.add({id:'dunatel',cim:'DunaTel · szolgáltatói műhely',szin:'emerald',leiras:'Tizenkét döntési helyzet egy kitalált távközlési cégnél. Kövesd a tranzakció útját, és próbáld ki, mi történik más feltételekkel.',leckek:paths.map(([id,names,labels,why,k,v,m],i)=>{
+ const [cim,o,prompt,answer]=cases[i], [a,b,c]=names.split('|'),[x,y]=labels.split('|');
+ return {id,cim,o,mod:'flow',n:[['a',a,'','u'],['b',b,'','t'],['c',c,'','s']],e:[['a','b'],['b','c']],
+ s:[{c:a,t:o,on:['a']},{c:b,t:why,on:['a','b'],go:[['a','b',x]]},{c:'Döntési pont',t:prompt,on:['b']},{c:c,t:answer,on:['b','c'],go:[['b','c',y]]},{c:'Tanulság',t:m,on:['a','b','c']}],r:[answer,m],q:{k,v,h:0,m}};
+})});
+})();
