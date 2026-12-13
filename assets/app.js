@@ -40,9 +40,9 @@ function edgesOf(l){
   return e}
 function arrowMk(id,col){var h='<marker id="'+id+'" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><g fill="'+col+'" shape-rendering="crispEdges">',w=[2,4,6,8,8,6,4,2];
   for(var i=0;i<8;i++)h+='<rect x="0" y="'+i+'" width="'+w[i]+'" height="1"/>';return h+'</g></marker>'}
-var motion=matchMedia('(prefers-reduced-motion: reduce)'),reduce=motion.matches;
+var motion=matchMedia('(prefers-reduced-motion: reduce)'),reduce=motion.matches||document.documentElement.classList.contains("still5");
 motion.addEventListener('change',function(e){
-  reduce=e.matches;
+  reduce=e.matches||document.documentElement.classList.contains("still5");
   if(P)P.paint();
 
 });
@@ -148,6 +148,10 @@ var P=null; // aktuális lejátszó állapot
 function stopSpeech(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 function huVoice(){try{var v=speechSynthesis.getVoices();for(var i=0;i<v.length;i++)if(/^hu/i.test(v[i].lang))return v[i]}catch(e){}return null}
 function stopPlayer(){if(P){P.st.play=false;clearTimeout(P.st.t);stopSpeech();window.removeEventListener('keydown',P.key);P.observer.disconnect();P=null}}
+window.addEventListener('readingchange',()=>{
+  reduce=motion.matches||document.documentElement.classList.contains('still5');
+  if(P)P.paint();
+});
 function mountPlayer(host,k,l){
   stopPlayer();
   var S=l.s,st={i:0,play:false,voice:true,speed:1,seen:{0:1},generation:0,all:false,paused:false,t:null};
@@ -164,7 +168,32 @@ function mountPlayer(host,k,l){
   var board=host.querySelector('.board'),no=host.querySelector('.no'),tx=host.querySelector('.tx'),stepsEl=host.querySelector('.steps'),warn=host.querySelector('.warn');
   var btn=function(a){return host.querySelector('[data-a="'+a+'"]')};
   S.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+'. jelenet');b.textContent=i+1;b.onclick=function(){st.play=false;go(i)};stepsEl.appendChild(b)});
+  const stage=host.querySelector('.stage');
+  host.querySelector('.scenehead').insertAdjacentHTML('beforeend','<button id="zoom5" aria-pressed="false">Nagyítás</button>');
+  const zoom=host.querySelector('#zoom5');
+  zoom.onclick=()=>{
+    const wide=stage.classList.toggle('wide5');
+    zoom.setAttribute('aria-pressed',String(wide));
+    zoom.textContent=wide?'Alapméret':'Nagyítás';
+    stage.tabIndex=wide?0:-1;
+    paint();
+    stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;
+  };
+  stepsEl.insertAdjacentHTML('afterend','<details class="compare5"><summary>Lépések összevetése</summary><div></div><button type="button">Előző lépés lejátszása</button></details>');
+  const compare=host.querySelector('.compare5');
+  compare.querySelector('button').onclick=()=>{st.play=true;go(st.i-1)};
+  function compareSteps(){
+    const a=st.i?st.i-1:0,b=Math.min(a+1,S.length-1);
+    compare.querySelector('div').innerHTML=[...new Set([a,b])].map(i=>{
+      const sc=S[i],name=id=>l.n.find(n=>n[0]===id)?.[1]||id;
+      const trail=(sc.go||[]).map(g=>name(g[0])+' → '+name(g[1])).join(' · ')||(sc.on||[]).map(name).join(' · ');
+      return '<section><strong>'+esc((i+1)+'. '+(sc.c||'jelenet'))+'</strong><p>'+esc(sc.t)+'</p><b>'+esc(trail)+'</b></section>';
+    }).join('');
+    compare.querySelector('button').disabled=st.i===0;
+  }
+  compare.ontoggle=()=>{if(compare.open)compareSteps()};
   function paint(){
+    if(compare.open)compareSteps();
     drawScene(board,k,l,st);
     btn('all').setAttribute('aria-pressed',String(st.all));
     btn('all').textContent=st.all?'Lépésenként':'Teljes ábra';
@@ -189,6 +218,13 @@ function mountPlayer(host,k,l){
     if(hasSpeech&&st.voice&&v){
       var u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=st.speed;
       var done=false,fin=function(){if(done||!st.play||generation!==st.generation)return;done=true;clearTimeout(st.t);st.t=setTimeout(next,450)};
+      u.onboundary=function(e){
+        if(done||generation!==st.generation||!st.play||reduce||e.name!=='word')return;
+        const i=e.charIndex,j=i+(e.charLength||text.slice(i).match(/^\S+/)?.[0].length||0);
+        const mark=document.createElement('mark');
+        mark.textContent=text.slice(i,j);
+        tx.replaceChildren(text.slice(0,i),mark,text.slice(j));
+      };
       u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);
       st.t=setTimeout(fin,Math.max(6000,text.length*140/st.speed)); // biztonsági tartalék
     }else{
@@ -289,7 +325,7 @@ function mountPlayer(host,k,l){
     trace.addEventListener('toggle',()=>{if(trace.open&&!panel.firstChild)ask()});
   }
   var keyH=function(e){
-    if(e.altKey||e.ctrlKey||e.metaKey||side.classList.contains('open'))return;
+    if(document.querySelector('dialog[open]')||e.target===stage||e.altKey||e.ctrlKey||e.metaKey||side.classList.contains('open'))return;
     if(/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;
     if(e.key==='ArrowRight'){st.play=false;go(st.i+1)}
     else if(e.key==='ArrowLeft'){st.play=false;go(st.i-1)}
@@ -460,6 +496,12 @@ function lesson(kid,lid){
   main.innerHTML=h;document.title=l.cim+' — SKOLIX';
   mountPlayer($('#player'),k,l);
   academy.tools(k,l);
+  const study=document.createElement('nav');
+  study.className='tools5';study.setAttribute('aria-label','Tanulási segédletek');
+  study.innerHTML='<button>Betűméret</button><a href="#/muhely/'+esc(k.id)+'/'+esc(l.id)+'">Kapcsolódó fogalmak</a><button>Nyomtatás</button>';
+  study.firstChild.onclick=Reading.open;
+  study.lastChild.onclick=()=>window.print();
+  $('#player').after(study);
   $('#bm').onclick=function(){var on=!prog.bm[key(k,l)];if(on)prog.bm[key(k,l)]=1;else delete prog.bm[key(k,l)];save(prog);this.setAttribute('aria-pressed',on);this.textContent=on?'★':'☆';toast(on?'Könyvjelző felvéve':'Könyvjelző törölve')};
   const host=$('#quiz');
   $('#player').insertAdjacentHTML('beforebegin','<div class="study45"><button id="jump45">'+(prog.done[key(k,l)]?'✓ Teljesítve · Gyakorlás':'Ezt már tudom · Tudáspróba →')+'</button></div>');

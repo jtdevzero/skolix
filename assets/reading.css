@@ -32,3 +32,22 @@ html body :focus-visible{outline:3px solid #1746c7;outline-offset:3px}
 @media(max-width:375px){header.top .brand img,header.top .chip{display:none}}
 html:is(.idle5,.still5) *,html:is(.idle5,.still5) *::before,html:is(.idle5,.still5) *::after{animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){html * ,html *::before,html *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html:not([data-type=classic]) #main .course45 summary>span{font:700 19px/1.35 var(--plain5)}
+#player .scenehead{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#player .scenehead button,.compare5 button,.compare5 summary{cursor:pointer;min-height:44px;padding:9px;color:#143fa0;background:#f1f5f9;border:1px solid #94a3b8;border-radius:10px;font:650 15px/1.5 var(--plain5)}
+#player .stage.wide5{min-width:0;max-width:100%;overflow:auto;max-height:58dvh;align-content:start}
+#player .wide5 .board{width:150%;max-width:none;min-width:510px}
+#player .wide5 .placard b{font-size:19px}
+#player .wide5 .island{width:96px}
+#player mark{background:#ffdf80;color:#0f172a}
+#player .compare5{grid-column:1/-1;min-width:0;padding:8px 12px}
+.compare5>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;margin:12px 0}
+.compare5 section{border-left:4px solid #1746c7;padding:8px 12px;background:#f8fafc;overflow-wrap:anywhere}
+.compare5 section+section{border-color:#006b50}
+.compare5 button:disabled{opacity:.6}
+@media print{
+ body :is(.top,#dock,.side,.tools5,.study45,.ctl,.steps,.scenehead,.compare5,button,.toast,.scrim){display:none!important}
+ body .layout,body #main,body .lesson{display:block;width:100%;padding:0;margin:0}
+ #player .stage.wide5{max-height:none;overflow:visible}
+ #player .wide5 .board{min-width:0;width:100%}
+}

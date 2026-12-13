@@ -8,6 +8,7 @@ window.Reading=(()=>{
    root.style.setProperty('--reading',Math.max(+size.value,type.value==='reader'?19:17)+'px');
    root.classList.toggle('still5',still.checked);
    window.dispatchEvent(new Event('resize'));
+   window.dispatchEvent(new Event('readingchange'));
  }
  try{
    const prefs=JSON.parse(localStorage.getItem(key));
