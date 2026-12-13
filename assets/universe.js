@@ -100,7 +100,7 @@ window.Universe=function({main,items,prog,esc,link,panel}){
    return Math.max(0,districts.findIndex(d=>d[3].includes(role)));
  }
  function world(p){
-   main.innerHTML='<div class="eyebrow">SKOLIX / 4.5</div><h1>Tudásváros</h1><div class="metropolis"><div id="map3"></div><div id="ward"></div></div><div class="sx"><a href="#/atlas">Kurzustérkép →</a><a href="#/forge">Építőműhely →</a><a href="#/medals">Jelvényeim →</a><a href="#/studio/plan">Mai terv →</a></div>';
+   main.innerHTML='<div class="eyebrow">SKOLIX / 5.0</div><h1>Tudásváros</h1><div class="metropolis"><div id="map3"></div><div id="ward"></div></div><div class="sx"><a href="#/atlas">Kurzustérkép →</a><a href="#/forge">Építőműhely →</a><a href="#/medals">Jelvényeim →</a><a href="#/studio/plan">Mai terv →</a></div>';
 
    let zoom=false;
    function show(i,focus){

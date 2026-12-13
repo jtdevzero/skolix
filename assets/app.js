@@ -374,7 +374,7 @@ function home(){
     var candidateLesson=academy.campus.routeItems(path).find(x=>!prog.done[x.id]);
     if(candidateLesson)first=candidateLesson;
   }
-  var h='<div class="hero campus today"><div class="eyebrow">SKOLIX 4.5 / '+(chosen?esc(path.cim):'MAI KÜLDETÉS')+'</div>'+
+  var h='<div class="hero campus today"><div class="eyebrow">SKOLIX 5.0 / '+(chosen?esc(path.cim):'MAI KÜLDETÉS')+'</div>'+
     '<h1>'+(start||chosen?'Innen <em>folytasd</em>':'Indulj <em>felfedezni!</em>')+'</h1>'+
     '<div class="art">'+academy.universe.preview()+'</div>'+
     '<p><strong>'+esc(first.l.cim)+'</strong><br>'+esc(first.k.cim)+' · '+first.l.s.length+' jelenet</p>';
