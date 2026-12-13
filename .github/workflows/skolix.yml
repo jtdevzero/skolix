@@ -13,6 +13,21 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: A 2.0 képernyőképek forrása
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bbe4d08f1b9e5cd60e4724c2b93162abfc96770b
+          path: previous
+          persist-credentials: false
+      - run: node tests/screens.cjs
+        if: github.event_name == 'pull_request'
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: skolix-kepernyokepek
+          path: screens/*.png
+          retention-days: 14
       - run: npm test
       - run: npm run test:academy
   publish:
