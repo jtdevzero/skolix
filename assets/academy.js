@@ -1,7 +1,7 @@
 'use strict';
 window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,dueList,toast,ymd}){
  const $=s=>document.querySelector(s);
- const pages=[['','Kezdőlap','building'],['learn','Tanulás','book'],['labs','Labor','gear'],['atlas','Térkép','net'],['profile','Profil','person']];
+ const pages=[['','Kezdőlap','building'],['learn','Tanulás','book'],['labs','Labor','gear'],['world','Világ','net'],['profile','Profil','person']];
  const more=[['stories','DunaTel','phone'],['quest','Kihívás','target'],['exams','Vizsga','check'],['library','Szótár','search']];
  const items=KS.flatMap(k=>k.leckek.map(l=>({k,l,id:key(k,l)})));
  const link=(x,title=x.l.cim)=>'<a class="jump" href="#/l/'+esc(x.id)+'">'+esc(title)+' →</a>';
@@ -265,7 +265,7 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    if(universe.has(p[0]))return universe.open(p);
    if(p[0]==='studio')return studio.open(p[1]);
    if(Object.hasOwn(campus.names,p[0]))return campus.open(p);
-   const title=p[0]==='riport'?'Riportműhely':pages.concat(more).find(x=>x[0]===p[0])[1];
+   const title=p[0]==='riport'?'Riportműhely':pages.concat(more,[['atlas','Térkép']]).find(x=>x[0]===p[0])[1];
    document.title=title+' — SKOLIX';
    main.innerHTML='<div class="eyebrow">SKOLIX / AKADÉMIA</div><h1>'+esc(title)+'</h1>'+(p[0]==='riport'?'':shortcuts());
    if(['labs','learn','profile'].includes(p[0]))main.insertAdjacentHTML('beforeend',campus.menu());

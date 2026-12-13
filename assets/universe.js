@@ -55,16 +55,26 @@ window.Universe=function({main,items,prog,esc,link,panel}){
    return Math.max(0,districts.findIndex(d=>d[3].includes(role)));
  }
  function world(p){
-   main.innerHTML='<div class="eyebrow">SKOLIX / 3.0</div><h1>Tudásváros</h1><div class="metropolis"><div id="map3"></div><div id="ward"></div></div><div class="sx"><a href="#/forge">Építőműhely →</a><a href="#/medals">Jelvényeim →</a><a href="#/studio/plan">Mai terv →</a></div>';
+   main.innerHTML='<div class="eyebrow">SKOLIX / 3.0</div><h1>Tudásváros</h1><div class="metropolis"><div id="map3"></div><div id="ward"></div></div><div class="sx"><a href="#/atlas">Kurzustérkép →</a><a href="#/forge">Építőműhely →</a><a href="#/medals">Jelvényeim →</a><a href="#/studio/plan">Mai terv →</a></div>';
 
+   let zoom=false;
    function show(i,focus){
      const [title,,color,rs,lab,desc]=districts[i];
-     $('#map3').innerHTML=city(i)+'<div class="wardNav">'+districts.map(([name],j)=>'<button data-area="'+j+'" aria-pressed="'+(j===i)+'">'+esc(name)+'</button>').join('')+'</div>';
+     $('#map3').innerHTML='<div class="viewport3">'+city(i)+'</div><button id="zoom3" aria-pressed="'+zoom+'">Nagyítás</button><div class="wardNav">'+districts.map(([name],j)=>'<button data-area="'+j+'" aria-pressed="'+(j===i)+'">'+esc(name)+'</button>').join('')+'</div>';
      $('#ward').innerHTML='<div class="eyebrow" style="color:'+color+'">0'+(i+1)+' / 04</div><h2>'+esc(title)+'</h2><p>'+esc(desc)+'</p>'+rs.map(j=>{
        const r=paths[j],g=lessons(r);
        return '<a class="route3" href="#/career/'+esc(r.id)+'">'+icon(districts[i][1],i)+'<span>'+esc(r.cim)+'<progress aria-label="Teljesítés" value="'+g.filter(complete).length+'" max="'+g.length+'"></progress></span><b>'+percent(g)+'%</b></a>';
      }).join('')+'<a class="jump" href="#/forge/'+esc(lab)+'">Gyakorlás a negyedben →</a>';
      main.querySelectorAll('[data-ward],[data-area]').forEach(b=>b.onclick=()=>show(Number(b.dataset.ward??b.dataset.area),b.hasAttribute('data-area')?'area':'ward'));
+     function scale(){
+       const view=$('.viewport3');
+       view.classList.toggle('zoom',zoom);
+       $('#zoom3').setAttribute('aria-pressed',String(zoom));
+       const target=view.querySelector('[aria-pressed=true]');
+       view.scrollLeft=target.offsetLeft-view.clientWidth/2;
+     }
+     $('#zoom3').onclick=()=>{zoom=!zoom;scale()};
+     scale();
      if(focus)$('[data-'+focus+'="'+i+'"]').focus({preventScroll:true});
    }
    show(/^[0-3]$/.test(p[1])?Number(p[1]):initial());

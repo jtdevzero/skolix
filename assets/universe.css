@@ -72,3 +72,8 @@
 .daily a:nth-child(2){color:#1546b8}
 .daily a:last-child{color:#006b50}
 @media(max-width:860px){.hero.today .art{grid-row:3;max-width:285px;margin:auto}.today.hero{padding:16px;gap:8px}}
+#map3{min-width:0}
+.viewport3{overflow:auto;max-height:62dvh}
+.viewport3.zoom .city3{width:165%}
+#zoom3{min-width:100px;min-height:44px;background:#f1f5f9;color:#1546b8;border:1px solid currentColor;border-radius:10px;font:inherit;cursor:pointer}
+#zoom3[aria-pressed=true]{box-shadow:0 3px #c68a12}
