@@ -1,0 +1,67 @@
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {chromium}=require('playwright');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.PW_CHROMIUM||undefined});
+ try{
+ for(const [width,height] of [[390,844],[1280,900]]){
+   const url='https://course.test/skolix/',errors=[];
+   const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',hasTouch:width===390});
+   p.setDefaultTimeout(6000);
+   p.on('pageerror',e=>errors.push(String(e)));
+   p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+   await p.route('**/*',r=>{
+     const u=r.request().url();
+     if(!u.startsWith(url)){errors.push(u);return r.abort()}
+     return r.fulfill({path:path.join(__dirname,'..',u.slice(url.length).split('?')[0]||'index.html')});
+   });
+   const go=async(hash,sel)=>{
+     await p.goto(url+'#/'+hash);
+     await p.waitForSelector(sel);
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),hash);
+   };
+   await go('world','.city3');
+   for(let i=0;i<4;i++){
+     await p.click('[data-area="'+i+'"]');
+     assert.equal(await p.locator('#ward .route3').count(),3);
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   }
+   await go('medals','.medals');assert.equal(await p.locator('.medals a').count(),100);
+   await go('forge/sql','#code3');
+   assert.match(await p.innerText('#result3'),/200/);
+   await p.fill('#code3','SELECT COUNT(*) FROM forgalom WHERE osszeg >= 100');await p.click('#run3');
+   assert.match(await p.innerText('#result3'),/· 2/);
+   await p.fill('#code3','<img src=x>');await p.click('#run3');assert.match(await p.innerText('#result3'),/támogatott/);
+   await go('forge/python','#code3');await p.waitForFunction(()=>document.querySelector('#code3').value.startsWith('sum'));
+   assert.match(await p.innerText('#result3'),/340/);
+   await go('forge/sheet','#expr');assert.match(await p.innerText('#result3'),/420/);
+   await p.fill('#expr','=B3-A3');assert.match(await p.innerText('#result3'),/30/);
+   await p.fill('#A3','0');await p.fill('#expr','=B3/A3');assert.match(await p.innerText('#result3'),/Nullával/);
+   await go('forge/dashboard','#measure');await p.selectOption('#measure',{index:2});
+   assert.equal(await p.locator('.negative').count(),1);
+   await go('forge/neuron','#train3');
+   for(let j=0;j<10;j++)await p.click('#train3');
+   assert.match(await p.innerText('#result3'),/4\/4/);
+   for(const [id,n] of [['agent',6],['flow',5]]){
+     await go('forge/'+id,'#test3');
+     await p.waitForFunction(n=>document.querySelectorAll('[data-piece]').length===n,n);
+     await p.click('#test3');assert.match(await p.innerText('#result3'),/Megállt/);
+     for(let i=0;i<n;i++)await p.click('[data-piece="'+i+'"]');
+     await p.click('#test3');assert.doesNotMatch(await p.innerText('#result3'),/Megállt/);
+   }
+   await go('forge/sap','#arrived3');await p.fill('#arrived3','50');assert.match(await p.innerText('#result3'),/Egyező/);
+   await go('l/ai-teszt/minta','.lens');
+   await p.click('.lens > summary');
+   for(let i=0;i<10;i++){
+     await p.selectOption('#lensType',{index:i});
+     assert(await p.locator('#lensBody > *').count());
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   }
+   assert.equal(await p.locator('.recall details').count(),5);
+   await p.locator('#lensBody button').first().click();
+   assert.deepEqual(errors,[]);
+   console.log(width,'OK · 4 districts, 100 badges, 8 tools, 10 diagram views, recall');
+   await p.close();
+ }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
