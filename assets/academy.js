@@ -41,6 +41,14 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
  function atlas(p){
    const paths=AK.utak;
    main.insertAdjacentHTML('beforeend',campus.menu()+'<section class="campus citymap">'+campus.city()+'</section><p>Válassz városrészt. Az arany talapzat a bejárt kurzusokat jelöli.</p><div class="districts">'+paths.map((u,i)=>'<button data-path="'+i+'">'+esc(u.cim)+'</button>').join('')+'</div><div id="city"></div>');
+   const map=$('.citymap');
+   map.insertAdjacentHTML('beforebegin','<button class="mapScale" aria-pressed="false">Térkép nagyítása</button>');
+   $('.mapScale').onclick=e=>{
+     const large=map.classList.toggle('large');
+     e.currentTarget.setAttribute('aria-pressed',String(large));
+     e.currentTarget.textContent=large?'Eredeti méret':'Térkép nagyítása';
+     map.scrollLeft=(map.scrollWidth-map.clientWidth)/2;
+   };
    function render(i){
      const u=paths[i],ks=u.k.map(id=>KS.find(k=>k.id===id)).filter(Boolean);
      main.querySelectorAll('[data-path]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.path===i)));
@@ -153,6 +161,22 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    }
  }
  const terms=[
+ ['Precizitás','Az összes pozitív jelzésből a helyesek aránya. Tíz jelzésből nyolc helyes esetén 80%.','muhely-1'],
+ ['Visszahívás','A tényleges pozitív esetek mekkora részét sikerült megtalálni. A kihagyott esetek a nevezőben szerepelnek.','muhely-6'],
+ ['Költésbontás','Az összeg változását egységdíj- és mennyiségváltozásra bontjuk. A két rész összege egyezzen a teljes eltéréssel.','muhely-22'],
+ ['Egységfedezet','Az egységár és az egy egységre jutó változó költség különbsége.','koltseg'],
+ ['Köteg','Egyszerre feldolgozott elemek csoportja. A maradék is külön futást igényelhet.','muhely-3'],
+ ['Ellenőrzőpont','A már biztosan feldolgozott adatok határa. Innen folytatható a megszakított munka.','muhely-16'],
+ ['Idempotencia','Ugyanazt a műveletet megismételve a kívánt végállapot ugyanaz marad.','muhely-36'],
+ ['LEFT JOIN','A bal oldal minden sorát megtartó illesztés. Több jobb oldali pár esetén egy bal sor többször is megjelenhet.','muhely-14'],
+ ['NULL','Adatbázisban hiányzó vagy ismeretlen érték jelölése. A nulla ismert számérték.','muhely-15'],
+ ['Generátor','Pythonban sorban adja a következő elemeket. Kimerülés után egy újabb bejáráshoz új példány kell.','muhely-11'],
+ ['Egyedi kulcs','Olyan mező vagy mezőcsoport, amely megkülönbözteti a rekordokat.','muhely-10'],
+ ['Perceptron','A bemenetek súlyozott összegéhez eltolást ad, majd küszöbbel dönt. A műhelyben egyetlen kétbemenetű egység tanítható.','llm'],
+ ['Törzsadat','Több folyamatban közösen használt alapadat, például egy termék azonosítója és mértékegysége.','sap-alapok'],
+ ['Kontrollösszeg','Az eredményt egy függetlenül ismert összeggel vetjük össze. Két egymást kiegyenlítő hiba így rejtve maradhat.','riport-adat'],
+ ['Százalékpont','Két százalékos arány különbségének egysége. Húszról huszonöt százalékra öt százalékpont a növekedés.','ab-teszt'],
+ ['Mintaeltolódás','Az éles adatok összetétele eltér a vizsgált mintáétól. Egy korábbi teszt eredménye ilyenkor kevésbé lehet jellemző.','ai-teszt'],
  ['Agent','Szoftver, amely egy célhoz lépéseket választ, eszközt hívhat, és az eredmény szerint folytatja.','agent'],
  ['LLM','Nagy nyelvi modell. A kapott szöveg és a tanult minták alapján becsüli a következő token eloszlását.','llm'],
  ['Token','A szöveg egy feldolgozási egysége. Lehet szórész vagy akár egyetlen írásjel.','llm'],
@@ -217,6 +241,8 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
      }
      $('#focusmode').focus({preventScroll:true})};
    host.insertAdjacentHTML('afterend','<details class="pane helper"><summary>'+icon('robot')+' Perzival · Magyarázat és jegyzet</summary><div class="districts">'+['Röviden','Működés','Kapcsolatok','Gyakorlat'].map((t,i)=>'<button data-view="'+i+'">'+t+'</button>').join('')+'</div><div id="explain"></div><label>Saját jegyzet<textarea maxlength="3000" id="memo" rows="3"></textarea></label><small id="saveNote" role="status">Csak ezen a böngészőn belül, a haladásfájltól külön.</small></details>');
+   studio.context(k,l);
+   window.Lens(k,l,esc,host);
    function explain(i){
      const exp=$('#explain');
      const names=new Map(l.n.map(n=>[n[0],n[1]]));
@@ -232,14 +258,21 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    memo.oninput=()=>{try{const notes=readNotes();if(memo.value.trim())notes[id]=memo.value;else delete notes[id];localStorage.setItem(noteKey,JSON.stringify(notes));$('#saveNote').textContent='Helyben mentve, a haladásfájltól külön.'}catch{$('#saveNote').textContent='A jegyzet mentése sikertelen.'}};
  }
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cinema'))$('#focusmode').click()});
+ const universe=window.Universe({main,items,prog,esc,link,panel});
+ const studio=window.Studio({main,items,prog,esc,link,panel,toast});
  const routes={riport:()=>window.SkolixReport(main,esc),learn,atlas,profile,library,quest:()=>challenge(false),exams:p=>challenge(true,p[1]),labs:p=>window.SkolixLabs(main,esc,p[1]),stories:()=>window.SkolixStories(main,esc,items,link)};
  function open(p){
+   if(universe.has(p[0]))return universe.open(p);
+   if(p[0]==='studio')return studio.open(p[1]);
    if(Object.hasOwn(campus.names,p[0]))return campus.open(p);
    const title=p[0]==='riport'?'Riportműhely':pages.concat(more).find(x=>x[0]===p[0])[1];
    document.title=title+' — SKOLIX';
    main.innerHTML='<div class="eyebrow">SKOLIX / AKADÉMIA</div><h1>'+esc(title)+'</h1>'+(p[0]==='riport'?'':shortcuts());
    if(['labs','learn','profile'].includes(p[0]))main.insertAdjacentHTML('beforeend',campus.menu());
    routes[p[0]](p);
+   if(['labs','atlas','profile'].includes(p[0]))main.querySelector('h1').insertAdjacentHTML('afterend',universe.door());
+   if(['learn','labs','profile'].includes(p[0]))main.querySelector('h1').insertAdjacentHTML('afterend',studio.nav());
+   if(p[0]==='profile')studio.backup();
  }
- return {campus,nav,tools,shortcuts,open,has:id=>Object.hasOwn(routes,id)||Object.hasOwn(campus.names,id)};
+ return {universe,studio,campus,nav,tools,shortcuts,open,has:id=>universe.has(id)||id==='studio'||Object.hasOwn(routes,id)||Object.hasOwn(campus.names,id)};
 };

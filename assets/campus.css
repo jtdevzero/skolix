@@ -54,3 +54,31 @@
  .module.pass:last-child:before{display:none}
  @keyframes passPacket{from{opacity:1}to{opacity:1;transform:translateY(50px)}}
 }
+.unit[role=button]{cursor:pointer;min-height:44px}
+.unit[role=button]:focus-visible,.unit[role=button]:hover{outline:3px solid #0647b5;outline-offset:-3px;border-radius:12px}
+.mapScale{min-height:44px;padding:8px 16px;border:2px solid #0647b5;background:#f8fafc;color:#0647b5;font:inherit;border-radius:12px}
+.citymap.large{display:block;overflow:auto;max-height:70dvh}
+.citymap.large .districtMap{width:155%;max-width:none;margin:0}
+.sx,.heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:16px 0}
+.sx a,.sx button,.sx label,.heat a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;min-width:0;padding:10px 12px;border:2px solid #334155;background:#f8fafc;color:#0f172a;font:700 15px/1.35 var(--sans);text-decoration:none;border-radius:12px;box-shadow:0 3px #334155;overflow-wrap:anywhere}
+.sx a:hover,.sx button:hover,.heat a:hover{background:#e2e8f0}
+.sx label{flex-wrap:wrap}
+.sx input{max-width:100%;min-height:44px}
+.heat a{border:1px solid #94a3b8;box-shadow:none;border-left:7px solid #94a3b8}
+.heat .high{border-left-color:#007553}
+.heat .mid{border-left-color:#0647b5}
+.heat .low{border-left-color:#97143e}
+.heat b{flex:none}
+.calc input{display:block;width:100%;margin:12px 0;min-height:48px;font:inherit;color:#0f172a;background:#f8fafc;border:2px solid #0647b5;border-radius:10px;padding:8px}
+#bench:empty{display:none}
+#bench{scroll-margin:100px}
+.caseText{white-space:pre-line;overflow-wrap:anywhere}.pane summary{min-height:44px;padding-block:10px}
+.sxNav{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.sxNav a,.sxLabs button{--tone:#0647b5;justify-content:center;text-align:center;flex-direction:column;gap:6px;border:1px solid #94a3b8;box-shadow:0 3px var(--tone);padding:10px 4px;color:var(--tone)}
+.sxNav a:nth-child(3n+2),.sxLabs button:nth-child(3n+2){--tone:#007553}
+.sxNav a:nth-child(3n),.sxLabs button:nth-child(3n){--tone:#97143e}
+.sxNav [aria-current],.sxLabs [aria-pressed=true]{border-color:var(--tone);background:#f1f5f9;outline:2px solid #b7791f;outline-offset:-4px}
+.sxLabs button{min-height:90px;padding:10px;justify-content:flex-start}
+.sxLabs svg,.sxNav svg{flex:none}
+.sx input[hidden]{display:none}
+@media(max-width:450px){.sxNav a{font-size:14px}}

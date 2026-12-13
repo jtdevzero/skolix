@@ -129,6 +129,12 @@ var R=[
 R=meaning.concat(R);
 var FB={u:'person',a:'chip',t:'gear',s:'db'};
 function iconFor(label,sub,kind,course){var t=fold(label),u=fold(sub);
+  if(t==='tevut')return 'warn';
+  if(t==='bal tabla'||t==='jobb tabla')return 'db';
+  if(t==='illesztes')return 'branch';
+  if(t==='koteg')return 'stack';
+  if(t==='dij')return 'coin';
+  if(t==='meres'||t==='mennyiseg'||t==='teny')return 'chart';
   if(/token/.test(t)&&/^(biztonsag|mcp|halozat|webbiztonsag)$/.test(course))return 'key';
   for(var i=0;i<R.length;i++)if(R[i][0].test(t))return R[i][1];
   for(var i=0;i<R.length;i++)if(R[i][0].test(u))return R[i][1];
@@ -162,6 +168,12 @@ var operations=[
 ].concat(PK,R.slice(meaning.length));
 function pktIcon(label,course){
   var t=fold(label);
+  if(t==='tevut')return 'warn';
+  if(t==='bal tabla'||t==='jobb tabla')return 'db';
+  if(t==='illesztes')return 'branch';
+  if(t==='koteg')return 'stack';
+  if(t==='dij')return 'coin';
+  if(t==='meres'||t==='mennyiseg'||t==='teny')return 'chart';
   if(/token/.test(t)&&/^(biztonsag|mcp|halozat|webbiztonsag)$/.test(course))return 'key';
   for(var rule of meaning.concat(operations))if(rule[0].test(t))return rule[1];
   return 'mail';

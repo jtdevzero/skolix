@@ -28,8 +28,13 @@ const {chromium}=require('playwright');
    await go('','.districtMap');
    assert.equal(await p.locator('.districtLink').count(),6);
    assert.equal(await p.locator('.courier').evaluate(e=>getComputedStyle(e).animationName),'none');
-   for(const role of ['mernok','kontroller','elemzo','tanacsado','tervezo']){
-     await click('.districtLink[href="#/career/'+role+'"]');
+   for(const role of ['mernok','kontroller','elemzo','tanacsado','tervezo','python','bi','adatmernok-pro','telco-pro','mobile','product','quality']){
+     const district={python:0,bi:2,'adatmernok-pro':2,'telco-pro':3,mobile:3,product:1,quality:0};
+     if(Object.hasOwn(district,role)){
+       await click('a.portal');
+       await click('[data-area="'+district[role]+'"]');
+       await click('.route3[href="#/career/'+role+'"]');
+     }else await click('.districtLink[href="#/career/'+role+'"]');
      await p.waitForSelector('.rolecard a[href="#/boss/'+role+'"]');
      await layout();await click('#pickRole');
      await click('.rolecard a[href="#/boss/'+role+'"]');
@@ -41,7 +46,7 @@ const {chromium}=require('playwright');
      assert.match(await p.innerText('#mission'),/3 javítás/);
      await go('','.districtMap');
    }
-   assert.match(await p.innerText('.hero'),/rendszertervező/i);
+   assert.match(await p.innerText('.hero'),/AI-minőségbiztosító/i);
    await go('mentor','#topic');await p.fill('#topic','RAG');await click('#ask button');
    assert(await p.locator('#found a').count());
    await p.fill('#topic','xxxxxzzzz');await click('#ask button');assert.match(await p.innerText('#found'),/Nincs találat/);
@@ -63,7 +68,7 @@ const {chromium}=require('playwright');
      await p.locator('.switch input').nth(i).check();assert.match(await p.innerText('#result'),re);
    }
    await layout();assert.deepEqual(errors,[]);
-   console.log(width,'OK · 5 careers, 15 decisions, 3 agent cases, 5 experiments, mentor');
+   console.log(width,'OK · 12 careers, 36 decisions, 3 agent cases, 5 experiments, mentor');
    await p.close();
  }
  }finally{await browser.close()}

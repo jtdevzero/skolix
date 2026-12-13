@@ -90,14 +90,16 @@ function drawScene(board,k,l,st){
   board.dataset.mode=l.mod||'flow';
   board.classList.toggle('still',reduce||st.paused);
   board.classList.toggle('dense',order.length>2);
+  const focusIndex=board.contains(document.activeElement)?document.activeElement.dataset.node:null;
   board.innerHTML=l.n.map(function(n,i){
     var id=n[0],pos=slots[i],row=order.indexOf(pos[0])+1;
     if(rows.filter(r=>r===pos[0]).length===1)pos[1]=0;
     var state=dest.has(id)?'target':orig.has(id)?'source':hot.has(id)?'current':seen.has(id)?'past':full||!seen.size?'plain':'future';
     var symbol=PX.iconFor(n[1],n[2],n[3],k.id);
-    return '<div data-node="'+i+'" class="unit '+state+'" style="grid-row:'+(row||1)+';grid-column:'+(pos[1]||'1/-1')+'">'+
+    return '<div role="button" tabindex="0" data-node="'+i+'" class="unit '+state+'" style="grid-row:'+(row||1)+';grid-column:'+(pos[1]||'1/-1')+'">'+
       PX.island(symbol,n[3],state)+'<div class="placard"><b>'+esc(n[1])+'</b>'+(n[2]?'<small>'+esc(n[2])+'</small>':'')+'</div></div>';
   }).join('');
+  if(focusIndex!=null)board.querySelectorAll('.unit')[Number(focusIndex)]?.focus({preventScroll:true});
   // A jel alatti szöveg mindig vízszintes. A pályák az épületek oldalsó
   // csatlakozóit kötik össze, a hosszabb élek a címkéken kívül futnak.
   var origin=board.getBoundingClientRect();
@@ -212,6 +214,19 @@ function mountPlayer(host,k,l){
     else if(a==='voice'){st.voice=!st.voice;b.setAttribute('aria-pressed',st.voice);b.textContent=st.voice?'Hang':'Néma';if(st.play)speakOrWait()}
     else if(a==='speed'){st.speed=st.speed===1?1.25:st.speed===1.25?1.5:1;b.textContent=st.speed+'×';if(st.play)speakOrWait()}
   });
+  // A csomópont első magyarázatára ugrás után a rajz újraépül.
+  function inspect(e){
+    const node=e.target.closest('[data-node]');
+    if(!node||e.type==='keydown'&&!['Enter',' '].includes(e.key))return;
+    e.preventDefault();e.stopPropagation();
+    const i=Number(node.dataset.node),id=l.n[i][0];
+    const scene=S.findIndex(s=>s.on?.includes(id)||s.go?.some(g=>g.slice(0,2).includes(id)));
+    if(scene<0)return;
+    st.play=false;go(scene);
+    board.querySelector('[data-node="'+i+'"]').focus({preventScroll:true});
+  }
+  board.addEventListener('keydown',inspect);
+  board.addEventListener('click',inspect);
   var startX,startY;
   host.querySelector('.cap').addEventListener('touchstart',function(e){
     startX=e.touches.length===1?e.touches[0].clientX:null;
@@ -231,7 +246,15 @@ function mountPlayer(host,k,l){
     else if(e.key===' '&&!e.target.closest('button,a,summary,[contenteditable]')){e.preventDefault();toggle()}
   };
   window.addEventListener('keydown',keyH);
-  var observer=new ResizeObserver(function(){if(P&&P.st===st)drawScene(board,k,l,st)});
+  // A jelenet magasságváltásakor a paint már felrajzolta az éleket.
+  // Ugyanazon szélességnél a második rajzolás elvenné a billentyűfókuszt.
+  let measured=board.clientWidth;
+  var observer=new ResizeObserver(function(){
+    if(!P||P.st!==st||measured===board.clientWidth)return;
+    measured=board.clientWidth;
+    drawScene(board,k,l,st);
+  });
+  document.fonts.ready.then(()=>{if(P?.st===st)drawScene(board,k,l,st)});
   observer.observe(board);
   P={st:st,key:keyH,observer:observer,paint:paint};
   if(hasSpeech&&speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){};
@@ -241,6 +264,12 @@ function mountPlayer(host,k,l){
 /* ---------- oldalak ---------- */
 function find(kid,lid){for(var i=0;i<KS.length;i++){if(KS[i].id===kid){for(var j=0;j<KS[i].leckek.length;j++)if(KS[i].leckek[j].id===lid)return {k:KS[i],l:KS[i].leckek[j],i:j}}}return null}
 function kdone(k){var n=0;k.leckek.forEach(function(l){if(prog.done[key(k,l)])n++});return n}
+function sideLinks(k,ls,cur){
+  var h='';
+  ls.forEach(function(l){var d=prog.done[key(k,l)];
+      h+='<a href="#/l/'+esc(k.id)+'/'+esc(l.id)+'" class="'+(d?'done ':'')+(cur[2]===k.id&&cur[3]===l.id?'on':'')+'"><span class="ck">'+(d?'✓':'')+'</span><span>'+esc(l.cim)+'</span></a>'});
+  return h;
+}
 function renderSide(){
   var q=(side.dataset.q||'').toLowerCase(),cur=location.hash.split('/');
   var h='<a class="home-link'+(!cur[1]?' on':'')+'" href="#/">⌂ Kezdőlap</a><a class="home-link'+(cur[1]==='ismetles'?' on':'')+'" href="#/ismetles">↻ Ismétlés</a><input class="search" id="q" type="search" placeholder="Lecke keresése…" aria-label="Lecke keresése" value="'+esc(side.dataset.q||'')+'">';
@@ -249,14 +278,20 @@ function renderSide(){
     var ls=k.leckek.filter(function(l){return !q||l.cim.toLowerCase().indexOf(q)>=0});
     if(q&&!ls.length)return;
     h+='<div class="kur acc-'+esc(k.szin)+(open?' open':'')+'" data-k="'+esc(k.id)+'"><button type="button" aria-expanded="'+open+'"><span class="num">'+(ki+1)+'</span><span class="mt">'+esc(k.cim)+'<br><span class="mp">'+kdone(k)+' / '+k.leckek.length+' lecke</span></span><span class="chev">▶</span></button><div class="lv">';
-    ls.forEach(function(l){var d=prog.done[key(k,l)];
-      h+='<a href="#/l/'+esc(k.id)+'/'+esc(l.id)+'" class="'+(d?'done ':'')+(cur[2]===k.id&&cur[3]===l.id?'on':'')+'"><span class="ck">'+(d?'✓':'')+'</span><span>'+esc(l.cim)+'</span></a>'});
+    if(open)h+=sideLinks(k,ls,cur);
     h+='</div></div>'});
   side.innerHTML=h;
   var qi=$('#q');qi.addEventListener('input',function(){side.dataset.q=qi.value;var pos=qi.selectionStart;renderSide();var n=$('#q');n.focus();n.setSelectionRange(pos,pos)});
 }
 side.addEventListener('click',function(e){
-  var b=e.target.closest('.kur>button');if(b){b.setAttribute('aria-expanded',String(b.parentNode.classList.toggle('open')));return}
+  var b=e.target.closest('.kur>button');if(b){
+    const row=b.parentNode,list=row.querySelector('.lv');
+    if(!list.childElementCount){
+      const k=KS.find(c=>c.id===row.dataset.k);
+      list.innerHTML=sideLinks(k,k.leckek,location.hash.split('/'));
+    }
+    b.setAttribute('aria-expanded',String(row.classList.toggle('open')));return
+  }
   if(e.target.closest('a'))closeMenu()});
 function closeMenu(){side.classList.remove('open');$('#scrim').classList.remove('on');$('#menu-btn').setAttribute('aria-expanded','false')}
 $('#menu-btn').onclick=function(){var o=side.classList.toggle('open');$('#scrim').classList.toggle('on',o);this.setAttribute('aria-expanded',o)};
@@ -287,10 +322,10 @@ function home(){
     var candidateLesson=academy.campus.routeItems(path).find(x=>!prog.done[x.id]);
     if(candidateLesson)first=candidateLesson;
   }
-  var h='<div class="hero campus"><div class="eyebrow">SKOLIX 2.0 / '+(chosen?esc(path.cim):'TUDÁSVÁROS')+'</div><h1>'+(start||chosen?'Innen <em>folytasd</em>':'Építsd fel a <em>tudásod!</em>')+'</h1>'+heroArt()+'<p>'+(start||chosen?esc(first.l.cim):'Öt karrierút, 500 lecke. Válassz szakmát, vagy építsd meg az első saját agentedet.')+'</p>';
+  var h='<div class="hero campus"><div class="eyebrow">SKOLIX 3.0 / '+(chosen?esc(path.cim):'UNIVERZUM')+'</div><h1>'+(start||chosen?'Innen <em>folytasd</em>':'Építsd fel a <em>tudásod!</em>')+'</h1>'+heroArt()+'<p>'+(start||chosen?esc(first.l.cim):'Tizenkét karrierút, '+T+' lecke. Válassz szakmát, vagy építsd meg az első saját agentedet.')+'</p>';
   h+='<div class="launch"><a href="#/l/'+esc(first.k.id)+'/'+esc(first.l.id)+'">▶ '+(start||chosen?(D===T?'Újranézem':'Folytatás'):'Első lecke')+'</a><a href="#/atlas">Térkép →</a></div>';
   h+='<div class="stats"><div><b>'+KS.length+'</b><span>kurzus</span></div><div><b>'+T+'</b><span>lecke</span></div><div><b>'+D+'</b><span>kész</span></div><div><b>'+sn+'</b><span>napos sorozat</span></div></div></div>';
-  h+=academy.campus.menu();
+  h+=academy.universe.door()+academy.campus.menu()+academy.studio.nav();
   h+='<a class="feature" href="#/riport">'+PX.island('chart','t','target')+'<span><small>RIPORTMŰHELY</small><b>Mentsd meg a havi riportot!</b><span>3 hónap · 3 döntés havonta</span></span><strong aria-hidden="true">→</strong></a>';
   h+=academy.shortcuts();
   var act='';

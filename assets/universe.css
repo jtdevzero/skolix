@@ -1,0 +1,64 @@
+.portal,.route3,.medals a,.metropolis,.wardNav button,.forge button,.forge input,.forge select,.forge textarea{background:#f8fafc;color:#0f172a;border:1px solid #94a3b8;border-radius:14px;font:inherit;min-width:0;min-height:44px}
+.portal,.route3,.medals a,.metropolis{box-shadow:0 4px #cbd5e1;padding:14px;margin:16px 0;overflow-wrap:anywhere}
+.portal,.route3{display:flex;align-items:center;gap:12px;text-decoration:none}
+.portal{border-bottom:3px solid #0647b5;background:radial-gradient(#cbd5e1 1px,transparent 1px) 0 0/18px 18px,#f8fafc;font-size:14px}
+.portal span,.route3 span{flex:1;background:#f8fafc;min-width:0}
+.portal strong,.portal small{display:block;color:#0647b5}
+.portal strong{font:700 clamp(19px,4vw,25px)/1.2 var(--pix);color:#0f172a;margin:5px 0}
+.portal small{font-weight:800;letter-spacing:1px}
+.portal .island{width:clamp(62px,18vw,100px)}
+.metropolis{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;border-top:4px solid #007553}
+.metropolis>div{min-width:0}
+.city3{position:relative;background:radial-gradient(#cbd5e1 1px,transparent 1px) 0 0/15px 15px}
+.city3 svg{display:block;width:100%}
+.city3 button{position:absolute;transform:translate(-50%,-50%);width:22%;height:28%;min-width:44px;min-height:44px;border:0;border-radius:16px;background:transparent}
+.city3 button:is(:hover,:focus-visible){outline:3px dashed #0647b5}
+.wardNav,.medals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.wardNav button{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.wardNav button[aria-pressed=true],.forge [aria-pressed=true]{border:2px solid #0647b5;color:#0647b5;box-shadow:0 3px #d4a017}
+.route3{margin:10px 0;padding:10px;font-weight:700}
+.route3 progress{display:block;width:100%;height:10px;accent-color:#007553}
+.medals{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
+.medals a{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0;font-weight:700;font-size:15px;text-decoration:none}
+.medals .island{width:84px;filter:grayscale(1)}
+.medals .earned{border:2px solid #b7791f}
+.earned .island{filter:none}
+.tram{offset-path:path("M55 113L255 213");offset-distance:30%}
+@media(prefers-reduced-motion:no-preference){.tram{animation:ride 6s ease-in-out infinite alternate}@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}}
+@media(max-width:760px){.metropolis{grid-template-columns:1fr;gap:12px}}
+.forgeTabs{grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}
+.forgeTabs a,.forge button{display:flex;align-items:center;justify-content:center;min-height:46px;min-width:44px;background:#f8fafc;border:1px solid #94a3b8;box-shadow:0 3px #0647b5;color:#0647b5;text-decoration:none;font-weight:700;border-radius:12px;padding:8px;overflow-wrap:anywhere}
+.forgeTabs a[aria-current],.forge button:hover{border:2px solid #007553;color:#007553;box-shadow:0 3px #d4a017}
+.forge label,.forge input,.forge select,.forge textarea{display:block;width:100%;margin:8px 0}
+.forge input,.forge textarea,.forge select{padding:9px;font-size:16px}
+.forge textarea{font-family:monospace}
+.forge button{display:inline-flex;margin:5px 5px 9px 0}
+.forge button:disabled{opacity:.55}
+.forge output{margin-top:16px;overflow-wrap:anywhere}
+.ledger,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:8px}
+.ledger>*{border-bottom:1px solid #cbd5e1}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px}
+.signal,#chain3 li{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cbd5e1;padding:10px 0}
+#chain3{padding:0}
+#chain3 b{flex:1}
+.rail{height:14px;background:#e2e8f0;position:relative}
+.rail i{display:block;height:100%;position:absolute}
+.positive{left:50%;background:#007553}
+.negative{right:50%;background:#97143e}
+.lens,.recall{overflow-wrap:anywhere}
+.lens button,.lens select{min-width:44px;min-height:44px;padding:8px;margin:4px 0;color:#0647b5;border:1px solid #94a3b8;border-radius:10px;font:inherit;background:#f8fafc;max-width:100%;overflow-wrap:anywhere}
+.lens select,.lens progress{display:block;width:100%;accent-color:#007553}
+.lens svg{display:block;max-width:300px;width:100%;margin:auto}
+.timeline3,.branch3{border-left:3px solid #0647b5;padding-left:14px;list-style:none}
+.branch3 button{display:block;margin-left:10px;max-width:calc(100% - 12px)}
+.matrix3{overflow:auto}
+.matrix3 table{width:100%;text-align:center}
+.matrix3 td,.matrix3 th{padding:7px}
+.matrix3 .hot{background:#e2e8f0;color:#0647b5;font-weight:bold}
+.legend3,.hist3,.sequence3{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.hist3 i{display:block;background:#007553;margin:5px;border-radius:4px 4px 0 0}
+.key3{border-left:7px solid;padding-left:8px}
+.sequence3{align-items:center;border-bottom:1px solid #94a3b8}
+.sequence3 span{color:#97143e;font-weight:700}
+.forge .judge{display:flex;align-items:center;gap:12px;min-height:48px}
+.forge .judge input{width:24px;height:24px;min-height:24px;flex:none;accent-color:#007553}

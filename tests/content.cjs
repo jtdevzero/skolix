@@ -25,6 +25,7 @@ for (const k of AK.kurzusok) {
     assert(['hub','flow','split','cycle','layers'].includes(l.mod),id);
     const nodes=new Set(l.n.map(n=>n[0]));
     assert.equal(nodes.size,l.n.length,id);
+    for(const node of nodes)assert(l.s.some(s=>s.on?.includes(node)||s.go?.some(([a,b])=>a===node||b===node)),id+" / "+node);
     for(const [a,b] of l.e||[])assert(nodes.has(a)&&nodes.has(b),id);
     for(const s of l.s){
       scenes++;
@@ -35,5 +36,5 @@ for (const k of AK.kurzusok) {
   }
 }
 for(const u of AK.utak) for(const id of u.k) assert(courses.has(id),id);
-assert(ids.size>=500&&courses.size>=60);
+assert(ids.size>=1030&&courses.size>=100);
 console.log({courses:courses.size,lessons:ids.size,scenes,moves});

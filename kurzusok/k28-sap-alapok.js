@@ -47,6 +47,7 @@ leckek:[
  {c:'Anyagtörzs',on:['a'],t:'Az anyagtörzs nézetekre bomlik: alapadat, értékesítés, beszerzés, raktár, gyártás. Minden részleg a saját nézetét tölti ki.'},
  {c:'Üzleti partner',on:['p'],t:'Az S/4HANA-ban a vevő és a szállító egy közös objektum, az üzleti partner, különböző szerepkörökkel. Egy cég így nem szerepel kétszer.'},
  {c:'Főkönyvi számla',on:['f'],t:'A számlakeret a könyvelés alapja. Egy számla vállalati kód szinten kap beállításokat, például a pénznemet.'},
+ {c:'Árlista',on:['s','t'],t:'Egy termék új ára hétfőtől érvényes. A pénteki és a hétfői rendelés ellenőrzéséhez az ár mellett az érvényességi idő is kell.'},
  {c:'Minőség',on:['t'],t:'A hibás törzsadat minden folyamatot megzavar: rossz súly, rossz adókód, duplikált vevő. Ezért a törzsadat-felelős és a bevezetett jóváhagyás kulcsfontosságú.'}],
  r:['A törzsadat ritkán változik, a mozgásadat erre épül.','Az üzleti partner a vevő és a szállító közös objektuma.','A törzsadat minősége az egész rendszer minőségét meghatározza.'],
  q:{k:'Melyik a mozgásadat?',v:['Anyagtörzs','Vevőrendelés','Főkönyvi számla','Üzleti partner'],h:1,m:'A rendelés sokszor keletkezik, és a törzsadatokra hivatkozik.'}},

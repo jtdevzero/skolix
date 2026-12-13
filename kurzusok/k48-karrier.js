@@ -1,14 +1,26 @@
 /* Döntési minileckék. Minden sor egy önálló eset, megoldás, tévút és magyarázat. */
 (()=>{
  function course(id,cim,szin,leiras,route,body){
+   const courseId=id;
    const [a,b,c]=route.split('/');
    const leckek=body.trim().split('\n').map(line=>{
      const [id,cim,o,k,yes,no,m]=line.split('|');
      if(!m)throw Error('Hiányos eset: '+id);
-     return {id,cim,o,mod:'flow',n:[['a',a,'','u'],['b',b,'','t'],['c',c,'','s']],e:[['a','b'],['b','c']],
-       s:[{c:'Helyzet',t:o,on:['a']},{c:'Döntés',t:k,on:['a','b'],go:[['a','b',cim]]},
-          {c:'Megoldás',t:yes+'.',on:['b','c'],go:[['b','c','döntés']]},{c:'Miért?',t:m,on:['c']}],
-       r:[yes+'.',m],q:{k,v:[yes,no],h:0,m}};
+     const cycle=['agent-terv','forecast','uzem','termek'].includes(courseId);
+     const layers=['tudasbazis','sap-beszerzes','ai-iroda'].includes(courseId);
+     const mod=cycle?'cycle':layers?'layers':'split';
+     const n=[['a',a,'','u'],['b',b,'','t'],['c',c,'','s']];
+     const e=[['a','b'],['b','c']];
+     const s=[{c:a,t:o,on:['a']},{c:b,t:k,on:['a','b'],go:[['a','b',cim]]}];
+     if(mod==='split'){
+       n.splice(2,0,['d','Tévút','','a']);
+       e.push(['a','d']);
+       s.push({c:'Csábító tévút',t:no+'. Mi maradna így ellenőrizetlen?',on:['a','d'],go:[['a','d','tévút']]});
+     }
+     s.push({c:c,t:yes+'.',on:['b','c'],go:[['b','c','döntés']]});
+     if(cycle)e.push(['c','a']);
+     s.push(cycle?{c:'Visszacsatolás',t:m,on:['c','a'],go:[['c','a','tanulság']]}:{c:'Indoklás',t:m,on:['c']});
+     return {id,cim,o,mod,n,e,s,r:[yes+'.',m],q:{k,v:[yes,no],h:0,m}};
    });
    AK.add({id,cim,szin,leiras,leckek});
  }

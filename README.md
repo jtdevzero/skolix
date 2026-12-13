@@ -1,6 +1,6 @@
 # SKOLIX
 
-60 kurzus · 500 lecke · 15 útvonal · 15 helyi szimuláció. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
+100 kurzus · 1030 lecke · 31 útvonal, köztük 12 szakmai pálya · 15 szimuláció, 10 kétlépcsős labor és 8 építőműhely. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
 
 Narrált, jelenetekre bontott interaktív leckék magyarul: LLM-ek, agentek, memória, MCP, RAG, rendszertervezés. Minden lecke egy animált diagram, amelyen a kérések és adatok vándorolnak az elemek között, közben magyar narráció és felirat vezeti végig a folyamatot.
 
@@ -53,3 +53,21 @@ A kezdőlap öt szakmai épülete és a mentor billentyűzettel is elérhető. A
 - `#/builder` a számlázási folyamat öt lépésének összeállítására szolgál. A három mintakód egy pozitív, egy nulla összegű és egy hiányzó rekordot modellez. Az átadás csak helyi szimuláció.
 
 A korábbi tartalom mellett az új kurzusokat is szakmai lektorálással érdemes tovább finomítani. Az automatizált próbák a működést és az adatszerkezetet ellenőrzik.
+
+## 2.5 · Tanulási terv és gyakorlótér
+
+A kezdőlapról elérhető a terv (`#/studio/plan`), a tíz számolólabor (`#/studio/work`) és a portfólió (`#/studio/shelf`). Az öt kérdéses gyorsfelmérés az aktuális tervet rendezi át, az ismétlési állapotot nem írja felül. A hőtérkép a tartós kvízelőzményeket használja. Az előzménylink a kurzus sorrendjét követi. A korábbi leckék három szintje a meglévő anyagból válogat, a számítási módszerek külön szerkesztett magyarázatot is kapnak.
+
+Az új 40 kurzusban 40 bevezető döntés és 490 kapcsolódó számítási feladat szerepel. A négy közös módszer a besorolás, a kötegelés, a táblák illesztése és a terv–tény bontás. A feladatok kitalált adatokkal működnek. A szakmai lektorálás még nyitott.
+
+A profil teljes mentése külön `skolix-full-1` fájlt készít. Importkor megerősítés után a helyi adatokat a fájl tartalmára cseréli. Előtte mentsd el az aktuális állást. A régi haladási fájl és a jegyzetexport változatlan. A játékban a laboronként legutóbb megoldott feladatok helyi kulcsa `skolix-projects`. A játszótér ideiglenes tanítópéldái nem kerülnek mentésbe.
+
+## 3.0 · Univerzum
+
+A `#/world` négy városrészt köt össze a szakmai pályákkal. A kiválasztott negyedből elérhető a hozzá tartozó gyakorlat. A `#/medals` a bejárt kurzusok és a naptári hét alapján rajzolja ki a gyűjteményt és a heti feladatsort. A heti válogatás korábban elvégzett leckét is tartalmazhat.
+
+A leckékben a tíz kiegészítő ábra az eredeti öt jelenetmód mellett érhető el. A kapcsolati mátrix a ténylegesen animált adatátadásokat számlálja. A kördiagram és a sugárdiagram a jelenetekben aktív elemekből dolgozik. Az öt felidéző kártya a lecke anyagából áll össze, a kvíz pontozása változatlan.
+
+A `#/forge` műhelyekben minden művelet a böngészőben történik. Az SQL és a Python szerkesztő a kiírt nyelvi részhalmazt értelmezi, teljes programokat nem futtat. A munkalap két cella műveletét vagy egy oszlop egybefüggő tartományának összegét számolja. A neuron egy perceptron. A folyamat és az agent előre meghatározott helyi lépésekből rendezhető össze. A beszerzési eset szemléltető modell.
+
+A `#/project/kontroller` mintájára minden szakmai pályához tartozik egy önálló feladat. A megoldást és a három önértékelési jelet a `skolix-capstone` kulcs és a teljes mentés őrzi. A szöveges letöltés fájlonként egy megoldást tartalmaz. A korábbi tanulási fájl változatlan maradt.
