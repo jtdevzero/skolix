@@ -1,6 +1,6 @@
 {
   "name": "skolix",
-  "version": "4.0.1",
+  "version": "4.5.0",
   "private": true,
   "scripts": {
     "test": "node tests/content.cjs && node tests/diagram.cjs",
