@@ -86,3 +86,9 @@
 .trace34 .advance{color:#006b50;box-shadow:0 3px #006b50}
 .trace34 button[hidden]{display:none}
 .trace34 svg{vertical-align:middle}
+.city401 button{width:24%;height:19%}
+.city401 button[aria-pressed=true]{outline:2px dashed #1546b8}
+#ward{scroll-margin-top:82px}
+#map3 .wardNav button{padding:7px;line-height:1.25}
+.taxi401{offset-path:path("M81 121L202 71 323 121 81 221 323 321 202 371 81 321 323 221 81 121");offset-distance:24%}
+@media(prefers-reduced-motion:no-preference){.taxi401{animation:ride 22s linear infinite}}

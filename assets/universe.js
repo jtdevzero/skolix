@@ -5,7 +5,13 @@ window.Universe=function({main,items,prog,esc,link,panel}){
   ['AI-negyed','robot','#0647b5',[0,11,5],'neuron','A bemenettől az ellenőrzött döntésig.'],
   ['Üzleti negyed','coin','#97143e',[1,3,10],'sheet','Költség, bizonylat és termékdöntés.'],
   ['Adatváros','db','#007553',[2,6,7],'sql','Nyers sorokból ellenőrizhető mutatók.'],
-  ['Technológiai park','server','#6840a0',[4,8,9],'flow','Hálózatok, szolgáltatások és működtetés.']
+  ['Technológiai park','server','#6840a0',[4,8,9],'flow','Hálózatok, szolgáltatások és működtetés.'],
+  ['Szerkesztőség','doc','#921c43',[],'agent','Források és utasítások próbája.',['prompt','forras','rag-proba']],
+  ['Automatizálási üzem','gear','#006b50',[],'python','A sorok beolvasásától az ütemezett riportig.',['excel','query','python-lista','python-fajl']],
+  ['Elemzőtorony','chart','#1546b8',[],'dashboard','Adatmodell, mutatók és vizuális döntések.',['bi','diagram','adatmodell']],
+  ['Pénzügyi központ','building','#921c43',[],'sap','Tervek, tények és belső rendelések.',['terv','becsles','rendeles','szamla']],
+  ['Telekom kikötő','phone','#006b50',[],'flow','Forgalom és ügyfélkiszolgálás.',['telco','ugyfel','munka']],
+  ['Kutatólabor','chip','#1546b8',[],'neuron','Ügynökök, kísérletek és időbeli adatok.',['agent-proba','kiserlet','ido']]
  ];
  const paths=AK.karrier;
  const lessons=r=>r.k.flatMap(id=>items.filter(x=>x.k.id===id));
@@ -13,7 +19,7 @@ window.Universe=function({main,items,prog,esc,link,panel}){
  const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('skolix-'+k))??f}catch{return f}};
  const percent=g=>Math.round(g.filter(complete).length*100/g.length);
  const icon=(name,i)=>PX.svg(name,['u','s','t','a'][i%4],2);
- const door=()=>'<a class="portal" href="#/world">'+PX.island('globe','t','target')+'<span><small>SKOLIX UNIVERZUM</small><strong>Fedezd fel a várost</strong>4 negyed · 12 pálya · 100 jelvény</span><b>→</b></a>';
+ const door=()=>'<a class="portal" href="#/world">'+PX.island('globe','t','target')+'<span><small>SKOLIX UNIVERZUM</small><strong>Fedezd fel a várost</strong>10 negyed · 12 pálya · 120 jelvény</span><b>→</b></a>';
  function city(selected){
    const points=[[202,81],[109,141],[295,141],[202,200]];
    let h='<div class="city3"><svg viewBox="0 0 404 250" aria-hidden="true"><path fill="#cbd5e1" stroke="#334155" stroke-width="2" d="M6 138 202 40 398 138v10L202 246 6 148Z"/><path fill="#f1f5f9" stroke="#334155" stroke-width="2" d="M6 138 202 40 398 138 202 236Z"/>';
@@ -55,6 +61,33 @@ window.Universe=function({main,items,prog,esc,link,panel}){
    });
    return h+'<g class="tram"><rect x="-7" y="-5" width="14" height="10" rx="2" fill="#ffcd45" stroke="#0f172a" stroke-width="2"/><path d="M-5 -2h10" stroke="#334155" stroke-width="3"/></g></svg>'+points.map(([x,y],i)=>'<button data-ward="'+i+'" style="left:'+x/4.04+'%;top:'+(y-18)/2.5+'%" aria-label="'+esc(districts[i][0])+'" aria-pressed="'+(i===selected)+'"></button>').join('')+'</div>';
  }
+ function metropolis(active){
+   const points=[[202,71],[81,121],[323,121],[202,171],[81,221],[323,221],[202,271],[81,321],[323,321],[202,371]];
+   let h='<div class="city3 city401"><svg viewBox="0 0 404 420" aria-hidden="true"><path d="M12 109L202 25 392 109V322L202 410 12 322Z" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>';
+   const roads='M81 121L202 71 323 121 81 221 323 321 202 371 81 321 323 221 81 121';
+   h+='<path d="'+roads+'" stroke="#64748b" stroke-width="15" fill="none"/><path d="'+roads+'" stroke="#f8fafc" stroke-dasharray="6 6" stroke-width="2" fill="none"/>';
+   for(const x of [30,374,143,261])for(const y of [168,269]){
+     h+='<path d="M'+x+' '+y+'v8" stroke="#334155" stroke-width="4"/><path d="M'+x+' '+y+'h-8l8 -18 8 18Z" fill="#006b50"/>';
+   }
+   h+='<g class="taxi401"><rect x="-7" y="-5" width="14" height="10" rx="2" fill="#ffcd45" stroke="#0f172a" stroke-width="2"/></g>';
+   points.forEach(([x,y],i)=>{
+     const [,sym,c,rs]=districts[i];
+     const group=territory(i);
+     const z=16+Math.round(percent(group)/8);
+     h+='<g transform="translate('+x+' '+y+')" stroke-linejoin="round"><path d="M-52 0L0 -23 52 0v7L0 30 -52 7Z" stroke="#334155" stroke-width="2" fill="'+c+'"/><path d="M-52 0L0 -23 52 0 0 23Z" fill="#f8fafc" stroke="'+(active===i?'#c68a12':'#334155')+'" stroke-width="'+(active===i?5:1.5)+'"/>';
+     const tower=(a,b,w,t)=>'<g transform="translate('+a+' '+b+')" stroke="#0f172a" stroke-width="1.5"><path d="M-'+w+' 0l'+w+' '+w/2+' '+w+' -'+w/2+'v-'+t+'l-'+w+' -'+w/2+' -'+w+' '+w/2+'Z" fill="'+c+'"/><path d="M0 '+w/2+'l'+w+' -'+w/2+'v-'+t+'l-'+w+' '+w/2+'Z" fill="#f8fafc" opacity=".32"/><path d="M0 -'+(t+w/2)+'l'+w+' '+w/2+' -'+w+' '+w/2+' -'+w+' -'+w/2+'Z" fill="#f8fafc"/></g>';
+     if(i%3===0)h+=tower(-23,-5,13,11)+tower(23,-5,13,11);
+     if(i%3===1)h+=tower(-17,-5,18,z+5);
+     if(i%3===2)h+=tower(0,0,31,7)+tower(0,-8,26,6);
+     h+=tower(0,2,20,z)+PX.rects(sym,['u','s','t','a'][i%4],2,-12,-z-23);
+     h+='<text x="0" y="19" font-size="15" font-weight="800" text-anchor="middle" stroke="#f8fafc" stroke-width="3" paint-order="stroke" fill="#0f172a">'+(i+1)+'</text></g>';
+   });
+   return h+'</svg>'+points.map(([x,y],i)=>'<button data-ward="'+i+'" style="left:'+x/4.04+'%;top:'+(y-10)/4.2+'%" aria-label="'+esc(districts[i][0])+'" aria-pressed="'+(active===i)+'"></button>').join('')+'</div>';
+ }
+ function territory(i){
+   const d=districts[i];
+   return d[6]?items.filter(x=>d[6].includes(x.k.id.slice(7))&&x.k.id.startsWith('dontes-')):[...new Set(d[3].flatMap(j=>lessons(paths[j])))];
+ }
  function initial(){
    const role=paths.findIndex(r=>r.id===read('career',''));
    return Math.max(0,districts.findIndex(d=>d[3].includes(role)));
@@ -65,11 +98,19 @@ window.Universe=function({main,items,prog,esc,link,panel}){
    let zoom=false;
    function show(i,focus){
      const [title,,color,rs,lab,desc]=districts[i];
-     $('#map3').innerHTML='<div class="viewport3">'+city(i)+'</div><button id="zoom3" aria-pressed="'+zoom+'">Nagyítás</button><div class="wardNav">'+districts.map(([name],j)=>'<button data-area="'+j+'" aria-pressed="'+(j===i)+'">'+esc(name)+'</button>').join('')+'</div>';
-     $('#ward').innerHTML='<div class="eyebrow" style="color:'+color+'">0'+(i+1)+' / 04</div><h2>'+esc(title)+'</h2><p>'+esc(desc)+'</p>'+rs.map(j=>{
+     $('#map3').innerHTML='<div class="viewport3">'+metropolis(i)+'</div><button id="zoom3" aria-pressed="'+zoom+'">Nagyítás</button><div class="wardNav">'+districts.map(([name],j)=>'<button data-area="'+j+'" aria-pressed="'+(j===i)+'">'+(j+1)+'. '+esc(name)+'</button>').join('')+'</div>';
+     $('#ward').innerHTML='<div class="eyebrow" style="color:'+color+'">'+(i+1)+' / 10</div><h2>'+esc(title)+'</h2><p>'+esc(desc)+'</p>'+rs.map(j=>{
        const r=paths[j],g=lessons(r);
        return '<a class="route3" href="#/career/'+esc(r.id)+'">'+icon(districts[i][1],i)+'<span>'+esc(r.cim)+'<progress aria-label="Teljesítés" value="'+g.filter(complete).length+'" max="'+g.length+'"></progress></span><b>'+percent(g)+'%</b></a>';
      }).join('')+'<a class="jump" href="#/forge/'+esc(lab)+'">Gyakorlás a negyedben →</a>';
+     if(i>=4){
+       const g=territory(i);
+       $('#ward .jump').insertAdjacentHTML('beforebegin',districts[i][6].map(slug=>{
+         const all=g.filter(x=>x.k.id==='dontes-'+slug);
+         const next=all.find(x=>!complete(x))||all[0];
+         return '<a class="route3" href="#/l/'+esc(next.id)+'">'+icon(districts[i][1],i)+'<span>'+esc(next.k.cim)+'<progress aria-label="Teljesítés" value="'+all.filter(complete).length+'" max="'+all.length+'"></progress></span><b>'+percent(all)+'%</b></a>';
+       }).join(''));
+     }
      main.querySelectorAll('[data-ward],[data-area]').forEach(b=>b.onclick=()=>show(Number(b.dataset.ward??b.dataset.area),b.hasAttribute('data-area')?'area':'ward'));
      function scale(){
        const view=$('.viewport3');
@@ -77,12 +118,17 @@ window.Universe=function({main,items,prog,esc,link,panel}){
        $('#zoom3').setAttribute('aria-pressed',String(zoom));
        const target=view.querySelector('[aria-pressed=true]');
        view.scrollLeft=target.offsetLeft-view.clientWidth/2;
+       view.scrollTop=target.offsetTop-view.clientHeight/2;
      }
      $('#zoom3').onclick=()=>{zoom=!zoom;scale()};
      scale();
-     if(focus)$('[data-'+focus+'="'+i+'"]').focus({preventScroll:true});
+     if(focus){
+       history.replaceState(null,'','#/world/'+i);
+       if(innerWidth<=760){$('#ward h2').tabIndex=-1;$('#ward h2').focus({preventScroll:true});$('#ward').scrollIntoView({block:'start'})}
+       else $('[data-'+focus+'="'+i+'"]').focus({preventScroll:true});
+     }
    }
-   show(/^[0-3]$/.test(p[1])?Number(p[1]):initial());
+   show(/^[0-9]$/.test(p[1])?Number(p[1]):initial());
  }
  function medals(){
    const groups=AK.kurzusok.map(k=>items.filter(x=>x.k===k));
@@ -91,10 +137,10 @@ window.Universe=function({main,items,prog,esc,link,panel}){
    const week=Math.floor((date.getTime()/86400000+3)/7);
    const role=paths[week%paths.length];
    const missions=lessons(role).filter((x,i)=>i%3===week%3).slice(0,3);
-   const levels=[[0,'Felfedező','person'],[1,'Térképész','globe'],[5,'Alkotó','gear'],[15,'Feltaláló','robot'],[40,'Építész','building'],[100,'Városmester','chip']];
+   const levels=[[0,'Felfedező','person'],[1,'Térképész','globe'],[5,'Alkotó','gear'],[15,'Feltaláló','robot'],[40,'Építész','building'],[100,'Városmester','chip'],[120,'Városépítész','building']];
    const nextLevel=levels.find(([n])=>n>unlocked);
    const [,title,symbol]=levels.filter(([n])=>unlocked>=n).at(-1);
-   main.innerHTML='<div class="eyebrow">SKOLIX / GYŰJTEMÉNY</div><h1>'+unlocked+' / 100 jelvény</h1>'+
+   main.innerHTML='<div class="eyebrow">SKOLIX / GYŰJTEMÉNY</div><h1>'+unlocked+' / 120 jelvény</h1>'+
     panel(title,'<div class="guide">'+PX.island(symbol,'t','target')+'<p>'+esc(nextLevel?nextLevel[0]+' kurzusnál új karaktert kapsz.':'Minden karaktert megszereztél.')+'</p></div>')+
     panel('A hét útvonala · '+role.cim,missions.map(x=>link(x,(complete(x)?'✓ ':'')+x.l.cim)).join('')+'<a class="jump" href="#/boss/'+esc(role.id)+'">Záróküldetés →</a>')+
     '<p>Egy kurzus minden leckéjét bejárva színes lesz a jelvényed.</p><div class="medals">'+groups.map((g,i)=>{
