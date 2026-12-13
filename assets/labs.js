@@ -39,5 +39,58 @@ window.SkolixLabs=function(main,esc,id){
 };
 window.SkolixStories=function(main,esc,items,link){
  const stories=AK.dunaCases;
- main.insertAdjacentHTML('beforeend','<p>A DunaTel kitalált szolgáltató. Oldd meg az eseteket, majd próbáld ki a kapcsolódó laborokat.</p>'+stories.map(([title,story,question,answer,k,lab],i)=>'<section class="pane"><h2>'+(i+1)+'. '+esc(title)+'</h2><p>'+esc(story)+'</p><b>'+esc(question)+'</b>'+link(items.filter(x=>x.k.id==='dunatel')[i],'Animált lecke')+'<details><summary>Megoldás</summary><p>'+esc(answer)+'</p>'+link(items.find(x=>x.k.id===k))+'</details><a class="jump" href="#/labs/'+esc(lab)+'">Kipróbálom a laborban →</a></section>').join(''));
+ main.insertAdjacentHTML('beforeend','<p>A DunaTel kitalált szolgáltató. Oldd meg az eseteket, majd próbáld ki a kapcsolódó laborokat.</p>'+stories.map(([title,story,question,answer,k,lab],i)=>'<section class="pane"><h2>'+(i+1)+'. '+esc(title)+'</h2><p>'+esc(story)+'</p><b>'+esc(question)+'</b><div class="decision"></div>'+link(items.filter(x=>x.k.id==='dunatel')[i],'Animált lecke')+'<details><summary>Megoldás</summary><p>'+esc(answer)+'</p>'+link(items.find(x=>x.k.id===k))+'</details><a class="jump" href="#/labs/'+esc(lab)+'">Kipróbálom a laborban →</a></section>').join(''));
+ const choices=[
+   ['A rekord forrásazonosítóját nézem','Az időpontot és az árat nézem','Két egyforma árú hívás közül az egyik elveszhet.','A hívás újbóli beküldésekor is ugyanaz marad az azonosító.'],
+   ['Egy lépésben ellenőrzök és foglalok','Mindkét munkamenetnek jóváhagyom a 200 Ft-ot','A két kérés együtt 100 forinttal meghaladja a keretet.','Az első foglalás után a második kérés már csak 100 forintot lát.'],
+   ['Összevetem a rendelést, átvételt és számlát','Kifizetem a megrendelt mennyiséget','Öt router átvételére nincs igazolás.','Az eltérés tisztázásáig az öt hiányzó darab kifizetése várhat.'],
+   ['Tételenként párosítok','Az egyező végösszeg alapján lezárom a hónapot','Egy kimaradó nullás tétel például láthatatlan marad.','A párosítás megmutatja, melyik forrássorhoz nincs könyvelés.'],
+   ['Jogosult ügyintézőhöz továbbítom','Visszaigazolom az új címet','Az ügyfél késznek hiszi az el nem végzett módosítást.','A kérést átadtad. A mentésről az ügyintéző tud nyilatkozni.'],
+   ['Érvényesség és jogosultság alapján szűrök','A legjobb szöveges találatot választom','A lejárt árlista is lehet tökéletes szöveges egyezés.','A díjhoz most már érvényes forrást is tudsz rendelni.'],
+   ['Javított kivonatot kérek','Az összes sort a központi régióba teszem','A központ kimutatott forgalma megnő, miközben más régiók eltűnnek.','A régiók szerinti bontás a javított adat ellenőrzése után indulhat.'],
+   ['Negyedik példánnyal terheléspróbát indítok','Megduplázom a várósor méretét','A nagyobb sor is megtelik, ha másodpercenként húsz kérés bent marad.','A modellben 320 kérés/s a kapacitás. A próbán a közös szűk keresztmetszeteket is figyeld.'],
+   ['A hívás és a betöltés dátumát is megőrzöm','Csak a januári beérkezést rögzítem','A decemberi használat átcsúszik a következő évbe.','A forgalmat és a feldolgozás késését külön mérheted.'],
+   ['A jövőbeli pénzáramot 1,10-zel osztom','Közvetlenül kivonom az 1000-et az 1200-ból','A 200 egység névleges különbség. A két összeg időpontja eltér.','Az 1090,91 egységnyi jelenértékből 90,91 marad a befektetés levonásakor.']
+ ];
+ const sequences=[
+   ['Kiolvasom az eseményazonosítót','Ellenőrzöm, hogy új-e','Csak az új tételt könyvelem'],
+   ['Megnyitom a tranzakciót','Ellenőrzöm és lefoglalom a keretet','Véglegesítem a foglalást'],
+   ['Rögzítem a rendelést','Igazolom a tényleges átvételt','Egyeztetem az eltérő számlát'],
+   ['Kinyerem mindkét tétellistát','Összepárosítom az azonosítókat','Kivizsgálom a pár nélküli sorokat'],
+   ['Azonosítom a kért módosítást','Ellenőrzöm a szükséges jogot','Jogosult ügyintézőhöz továbbítok'],
+   ['Kiszűröm a lejárt és tiltott forrásokat','Rangsorolom a megmaradt találatokat','Hivatkozom az érvényes díjra'],
+   ['Észlelem a hiányzó oszlopot','Leállítom az érintett feldolgozást','Újraellenőrzöm a javított adatot'],
+   ['Megmérem a bejövő és kiszolgált forgalmat','Kiszámolom a kapacitáshiányt','Terheléspróbával ellenőrzöm a bővítést'],
+   ['Rögzítem az esemény idejét a hálózatban','Betöltéskor hozzáadom az érkezési időt','Elkészítem a késési kimutatást'],
+   ['Azonosítom a jövőbeli pénzáramot','Kiszámítom a jelenértékét','Levonással meghatározom a nettó jelenértéket']
+ ];
+ main.querySelectorAll('.decision').forEach((box,i)=>{
+   const [right,wrong,loss,gain]=choices[i];
+   const options=Math.random()<.5?[right,wrong]:[wrong,right];
+   box.innerHTML=options.map(t=>'<button class="answer" aria-pressed="false">'+esc(t)+'</button>').join('')+'<div role="status"></div>';
+   const buttons=box.querySelectorAll('button');
+   buttons.forEach((button,j)=>button.onclick=()=>{
+     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+     const status=box.lastElementChild;
+     status.textContent=options[j]===right?'Jó döntés. '+gain:'Következmény. '+loss+' Próbáld ki a másik lehetőséget.';
+     if(options[j]!==right)return;
+     const task=document.createElement('div');
+     task.className='orderTask';
+     status.append(task);
+     const steps=sequences[i];
+     let current=0;
+     const order=Math.random()<.5?[2,0,1]:[1,2,0];
+     task.innerHTML='<p><b>Milyen sorrendben járnál el?</b></p>'+order.map(n=>'<button class="answer" data-order="'+n+'">'+esc(steps[n])+'</button>').join('')+'<ol></ol><p tabindex="-1">Válaszd az első lépést.</p>';
+     const message=task.lastElementChild;
+     task.querySelectorAll('button').forEach(step=>step.onclick=()=>{
+       if(Number(step.dataset.order)!==current){
+         message.textContent='Ezt valami megelőzi. Keresd a szükséges előfeltételt.';return;
+       }
+       const li=document.createElement('li');li.textContent=steps[current++];task.querySelector('ol').append(li);
+       step.hidden=true;
+       message.textContent=current===3?'Kész! Helyes a teljes folyamat.':'Válaszd a következő lépést.';
+       (task.querySelector('button:not([hidden])')||message).focus();
+     });
+   });
+ });
 };

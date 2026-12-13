@@ -29,9 +29,22 @@ const fs=require('node:fs');
  assert(await p.locator('#results .jump').count());
  await go('atlas','#city');
  for(const btn of await p.locator('[data-path]').all()){
-   await btn.click();assert(await p.locator('#city a').count());
+   await btn.click();assert(await p.locator('#city .town a').count());assert.equal(await p.locator('.roads path').count(),2);
  }
  await go('stories','main details');assert.equal(await p.locator('main details').count(),10);
+ assert.equal(await p.locator('.decision').count(),10);
+ for(const box of await p.locator('.decision').all()){
+   const outcomes=[];
+   for(const b of await box.locator('button').all()){
+     await b.evaluate(el=>el.click());outcomes.push(await box.locator('[role=status]').innerText());
+     if(await box.locator('.orderTask').count()){
+       for(const n of [2,0,1,2])await box.locator('[data-order="'+n+'"]').evaluate(el=>el.click());
+       assert.equal(await box.locator('li').count(),3);
+     }
+   }
+   assert.equal(outcomes.filter(t=>t.startsWith('Jó döntés')).length,1);
+   assert.equal(outcomes.filter(t=>t.startsWith('Következmény')).length,1);
+ }
  await go('labs','.labs');
  const links=await p.locator('.labs a').evaluateAll(a=>a.map(x=>x.hash.slice(2)));
  assert.equal(links.length,15);
@@ -49,6 +62,15 @@ const fs=require('node:fs');
    }
    assert.match(await p.innerText('#exam'),/helyes válasz/);
  }
+ assert.equal(await p.locator('#subject option').count(),45);
+ await p.selectOption('#subject','dunatel');
+ await p.waitForFunction(()=>document.querySelector('#exam h2').textContent.includes('/ 12'));
+ for(let i=0;i<12;i++){
+   await p.click('#exam [data-j="'+(i===0?1:0)+'"]');await p.click('#advance');
+ }
+ assert.match(await p.innerText('#exam'),/11 \/ 12/);
+ await p.click('#retry');await p.click('#exam [data-j="0"]');await p.click('#advance');
+ assert.match(await p.innerText('#exam'),/1 \/ 1/);assert.equal(await p.locator('#print').count(),0);
  const id='agent/memoria-pipeline';
  await go('l/'+id,'#zoom');await p.click('#zoom');assert.match(await p.innerText('#zoom'),/1.5/);
  await p.click('#focusmode');assert(await p.locator('#dock').evaluate(e=>e.inert));await p.keyboard.press('Escape');
@@ -61,6 +83,13 @@ const fs=require('node:fs');
  const read=()=>p.evaluate(()=>JSON.parse(localStorage['ai-kurzus-v1']));
  assert.equal((await read()).quiz[id].ok,1);
  await go('profile','.memo');await p.selectOption('#target','4');assert.equal(await p.evaluate(()=>localStorage['skolix-week-v1']),'4');assert.match(await p.innerText('.memo'),/<img/);
+ const noteDownload=p.waitForEvent('download');await p.click('#notesOut');
+ const file=JSON.parse(fs.readFileSync(await (await noteDownload).path(),'utf8'));
+ assert.equal(file.notes[id],'<img src=x onerror=alert(1)>');
+ file.notes[id]='másik';file.notes['dunatel/hivas']='Próba';file.notes['x/y']='ismeretlen';
+ await p.setInputFiles('#noteFile',{name:'notes.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(file))});
+ await p.waitForFunction(()=>document.querySelectorAll('.memo').length===2);
+ assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage['skolix-notes-v1'])),{[id]:'<img src=x onerror=alert(1)>','dunatel/hivas':'Próba'});
  await go('','#exp');
  const dl=p.waitForEvent('download');await p.click('#exp');
  const save=JSON.parse(fs.readFileSync(await (await dl).path(),'utf8'));
@@ -72,7 +101,7 @@ const fs=require('node:fs');
  const restored=await read();assert.equal(restored.last,id);assert(!Object.hasOwn(restored.done,'constructor'));assert(!restored.days.includes('2026-99-99'));
  await go('ismetles','#quiz');await p.click('#quiz [data-j="'+correct+'"]');
  assert.equal((await read()).quiz[id].ok,2);
- assert.deepEqual(errors,[]);console.log(width,'OK · navigation, atlas, 15 labs, 10 cases, challenge, exam, focus, notes, save, review');
+ assert.deepEqual(errors,[]);console.log(width,'OK · navigation, atlas, 15 labs, 20 decisions, challenge, course exam and retry, focus, notes, save, review');
  await p.close();
  }
  }finally{await b.close()}

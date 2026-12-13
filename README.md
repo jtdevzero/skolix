@@ -31,3 +31,9 @@ A TERV.md a korábbi alkalmazás történeti terve. A további kiadásokhoz a [f
 Egy lecke kompakt adat, a motor rajzolja ki. Séma a `kurzusok/k01-memoria.js` fejlécében. Elrendezések: `flow` (sorokban, kígyózva), `hub` (középen egy elem), `cycle` (körforgás), `layers` (egymás alatt), `split` (szétosztás és összegyűjtés). A pozíciókat a motor számolja, telefonon automatikusan álló elrendezésre vált.
 
 Új kurzusfájl után fel kell venni egy `<script>` sort az `index.html`-ben.
+
+## 1.1 · Gyakorlás
+
+A térképen az útvonal következő befejezetlen leckéjére lehet ugrani. A Tanulás oldalon a kurzus végén vizsga indítható. Hibás válaszok esetén csak azokból kérhető új kör, erre a rövidebb körre nem jár vizsgaemléklap. A DunaTel-esetekben a döntést következmény és háromlépéses sorrendfeladat követi. A Profil külön JSON-fájlba exportálja a jegyzeteket. Importáláskor a meglévő szöveg élvez elsőbbséget.
+
+A GitHub Pages forrása a Settings / Pages részben legyen GitHub Actions. A főág ellenőrzése után a publish feladat csak a statikus oldalhoz szükséges fájlokat teszi közzé.
