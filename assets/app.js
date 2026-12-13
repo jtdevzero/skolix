@@ -169,16 +169,6 @@ function mountPlayer(host,k,l){
   var btn=function(a){return host.querySelector('[data-a="'+a+'"]')};
   S.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+'. jelenet');b.textContent=i+1;b.onclick=function(){st.play=false;go(i)};stepsEl.appendChild(b)});
   const stage=host.querySelector('.stage');
-  host.querySelector('.scenehead').insertAdjacentHTML('beforeend','<button id="zoom5" aria-pressed="false">Nagyítás</button>');
-  const zoom=host.querySelector('#zoom5');
-  zoom.onclick=()=>{
-    const wide=stage.classList.toggle('wide5');
-    zoom.setAttribute('aria-pressed',String(wide));
-    zoom.textContent=wide?'Alapméret':'Nagyítás';
-    stage.tabIndex=wide?0:-1;
-    paint();
-    stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;
-  };
   stepsEl.insertAdjacentHTML('afterend','<details class="compare5"><summary>Lépések összevetése</summary><div></div><button type="button">Előző lépés lejátszása</button></details>');
   const compare=host.querySelector('.compare5');
   compare.querySelector('button').onclick=()=>{st.play=true;go(st.i-1)};
@@ -191,6 +181,7 @@ function mountPlayer(host,k,l){
     }).join('');
     compare.querySelector('button').disabled=st.i===0;
   }
+  compareSteps();
   compare.ontoggle=()=>{if(compare.open)compareSteps()};
   function paint(){
     if(compare.open)compareSteps();
@@ -501,10 +492,22 @@ function lesson(kid,lid){
   academy.tools(k,l);
   const study=document.createElement('nav');
   study.className='tools5';study.setAttribute('aria-label','Tanulási segédletek');
-  study.innerHTML='<button>Betűméret</button><a href="#/muhely/'+esc(k.id)+'/'+esc(l.id)+'">Kapcsolódó fogalmak</a><button>Nyomtatás</button>';
+  study.innerHTML='<button>Betűméret</button><a href="#/muhely/'+esc(k.id)+'/'+esc(l.id)+'">Kapcsolódó fogalmak</a><button id="clip5">Jelenet a jegyzetbe</button><button>Nyomtatás</button>';
   study.firstChild.onclick=Reading.open;
   study.lastChild.onclick=()=>window.print();
   $('#player').after(study);
+  $('#clip5').onclick=()=>{
+    const memo=$('#memo'),i=P.st.i;
+    const selection=window.getSelection();
+    const part=selection&&$('#player .tx').contains(selection.anchorNode)&&$('#player .tx').contains(selection.focusNode)?selection.toString().trim():'';
+    const line='['+(i+1)+'. jelenet] '+(part||l.s[i].t);
+    if(memo.value.includes(line))return toast('Már szerepel a jegyzetben.');
+    const value=[memo.value,line].filter(Boolean).join('\n');
+    if(value.length>3000)return toast('A jegyzet megtelt.');
+    memo.value=value;
+    memo.dispatchEvent(new Event('input'));
+    toast($('#saveNote').textContent);
+  };
   $('#bm').onclick=function(){var on=!prog.bm[key(k,l)];if(on)prog.bm[key(k,l)]=1;else delete prog.bm[key(k,l)];save(prog);this.setAttribute('aria-pressed',on);this.textContent=on?'★':'☆';toast(on?'Könyvjelző felvéve':'Könyvjelző törölve')};
   const host=$('#quiz');
   $('#player').insertAdjacentHTML('beforebegin','<div class="study45"><button id="jump45">'+(prog.done[key(k,l)]?'✓ Teljesítve · Gyakorlás':'Ezt már tudom · Tudáspróba →')+'</button></div>');

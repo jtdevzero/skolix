@@ -70,18 +70,21 @@ async function run(engine,width){
    assert(await p.locator('#results5 a').count()>0);
    await go('muhely/ai-teszt/minta','#terms5 button');
    await p.click('#terms5 button:first-child');
-   await go('l/ai-teszt/minta','#zoom5');
+   await go('l/ai-teszt/minta','#zoom');
    await p.click('#aa5');
    await p.selectOption('#type5','reader');
    await p.selectOption('#size5','22');
    await p.click('#reading5 button');
    await p.reload();
-   await p.waitForSelector('#zoom5');
+   await p.waitForSelector('#zoom');
    assert.equal(await p.locator('.cap .tx').evaluate(n=>getComputedStyle(n).fontSize),'22px');
-   await p.click('#zoom5');
+   await p.click('#zoom');
    await p.click('.compare5 summary');
+   await p.waitForSelector('.compare5 section');
    assert.equal(await p.locator('.compare5 section').count(),2);
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await p.click('#clip5');
+   assert.match(await p.inputValue('#memo'),/jelenet/);
    await go('vallalat','#job5');
    const qty=await p.locator('.panel5 tbody td:nth-child(2)').first().evaluate(n=>Number(n.textContent));
    for(const v of ['DT-72',String((qty+12)*25),String(Math.round(12000/qty)/10),'']){

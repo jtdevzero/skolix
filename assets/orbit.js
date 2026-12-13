@@ -28,7 +28,7 @@ window.Orbit=({main,items,prog,esc,link})=>{
      $('#queue4').innerHTML=ordered.slice(0,Number(b.dataset.time)/5).map(x=>'<article><small>'+esc(pending[x.id]?"Hibafüzet · javításra vár":reasons[rank(x)])+'</small>'+link(x)+'<span>'+esc(rank(x)===3?'Folyamatban':levels[level(x)])+'</span></article>').join('');
    });
    buttons[1].click();
-   schools();
+   schools(pending);
  }
  function read(key){try{return localStorage.getItem(key)}catch{return null}}
  // név, kurzusok, változó, maximum, feladat, számítás, egység, magyarázat
@@ -127,7 +127,7 @@ window.Orbit=({main,items,prog,esc,link})=>{
    const i=labs.findIndex((_,j)=>courses(j).includes(k.id));
    return i<0?'':'<div class="sx">'+href('models/'+i,'Kísérlet · '+labs[i][0])+'</div>';
  }
- function schools(){
+ function schools(pending){
    $('#schools4').innerHTML=concepts.map(([name,term,def],i)=>{
      const group=items.filter(x=>courses(i).includes(x.k.id));
      const next=group.slice().sort((a,b)=>Number(!!pending[b.id])-Number(!!pending[a.id])||rank(a)-rank(b))[0];

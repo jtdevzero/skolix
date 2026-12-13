@@ -264,7 +264,7 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    const id=key(k,l),host=$('#player'),stage=host.querySelector('.stage'),board=stage.querySelector('.board');
    host.querySelector('.scenehead').insertAdjacentHTML('beforeend','<button id="zoom" aria-label="Ábra nagyítása">1×</button><button id="focusmode" aria-pressed="false">Fókusz</button>');
    let size=1;
-   $('#zoom').onclick=()=>{size=size===1?1.5:size===1.5?2:1;board.style.width=size*100+'%';board.style.maxWidth=size===1?'':'none';$('#zoom').textContent=size+'×';stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2};
+   $('#zoom').onclick=()=>{size=size===1?1.5:size===1.5?2:1;stage.classList.toggle('wide5',size>1);stage.tabIndex=size>1?0:-1;board.style.width=size*100+'%';board.style.maxWidth=size===1?'':'none';$('#zoom').textContent=size+'×';stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2};
    $('#focusmode').onclick=()=>{const on=document.body.classList.toggle('cinema');$('#focusmode').setAttribute('aria-pressed',String(on));$('#focusmode').textContent=on?'Bezárás':'Fókusz';if(on)host.scrollTop=0;
      for(let el=host;el!==document.body;el=el.parentElement){
        for(const sibling of el.parentElement.children)if(sibling!==el)sibling.inert=on;

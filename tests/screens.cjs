@@ -59,7 +59,7 @@ const {chromium}=require('playwright');
          await p.screenshot({path:path.join(folder,'trace-'+width+'.png')});
          await p.locator('#player').evaluate(el=>el.scrollIntoView({block:'center'}));
        }
-       await p.screenshot({path:path.join(folder,(hash.split('/').pop()||'home')+'-'+width+'-'+version+'.png')});
+       await p.screenshot({path:path.join(folder,(hash.startsWith('muhely/')?'kapcsolat':hash.split('/').pop()||'home')+'-'+width+'-'+version+'.png')});
      }
      await p.close();
    }

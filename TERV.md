@@ -1,4 +1,4 @@
-# Skolix 4.5 · állapot
+# Skolix 5.0 · állapot
 
 120 kurzus, 1200 lecke, 6025 jelenet és 3600 kérdésszöveg. A [README](README.md) az aktuális működést, a [kiadási jegyzőkönyv](docs/QA-4.5.md) az ellenőrzést írja le.
 
