@@ -251,8 +251,8 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    main.innerHTML='<div class="eyebrow">SKOLIX / AKADÉMIA</div><h1>'+esc(title)+'</h1>'+(p[0]==='riport'?'':shortcuts());
    if(['labs','learn','profile'].includes(p[0]))main.insertAdjacentHTML('beforeend',campus.menu());
    routes[p[0]](p);
-   if(p[0]==='profile')studio.backup();
    if(['learn','labs','profile'].includes(p[0]))main.querySelector('h1').insertAdjacentHTML('afterend',studio.nav());
+   if(p[0]==='profile')studio.backup();
  }
  return {studio,campus,nav,tools,shortcuts,open,has:id=>id==='studio'||Object.hasOwn(routes,id)||Object.hasOwn(campus.names,id)};
 };

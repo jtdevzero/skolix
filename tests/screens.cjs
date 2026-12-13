@@ -12,6 +12,7 @@ const {chromium}=require('playwright');
    for(const [version,dir] of [['2.0',path.join(root,'previous')],['2.5',root]]){
      const u='https://course.test/';
      const p=await b.newPage({viewport:{width,height},reducedMotion:'reduce'});
+     const errors=[];p.on('pageerror',e=>errors.push(String(e)));
      p.setDefaultTimeout(7000);
      await p.route('**/*',r=>{
        const req=new URL(r.request().url()),file=path.resolve(dir,'.'+(req.pathname==='/'?'/index.html':req.pathname));
@@ -23,6 +24,8 @@ const {chromium}=require('playwright');
      for(const [hash,sel] of pages){
        await p.goto(u+'#/'+hash);
        await p.waitForSelector(sel);
+       if(version==="2.5"&&hash==="profile")await p.waitForSelector("#pickAll");
+       if(errors.length)throw Error(errors.join(" "));
        await p.evaluate(()=>document.fonts.ready);
        if(hash.startsWith('l/')){
          await p.click('[data-a="all"]');
