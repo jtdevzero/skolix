@@ -54,3 +54,8 @@
  .module.pass:last-child:before{display:none}
  @keyframes passPacket{from{opacity:1}to{opacity:1;transform:translateY(50px)}}
 }
+.unit[role=button]{cursor:pointer;min-height:44px}
+.unit[role=button]:focus-visible,.unit[role=button]:hover{outline:3px solid #0647b5;outline-offset:-3px;border-radius:12px}
+.mapScale{min-height:44px;padding:8px 16px;border:2px solid #0647b5;background:#f8fafc;color:#0647b5;font:inherit;border-radius:12px}
+.citymap.large{display:block;overflow:auto;max-height:70dvh}
+.citymap.large .districtMap{width:155%;max-width:none;margin:0}

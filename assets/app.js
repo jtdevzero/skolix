@@ -95,7 +95,7 @@ function drawScene(board,k,l,st){
     if(rows.filter(r=>r===pos[0]).length===1)pos[1]=0;
     var state=dest.has(id)?'target':orig.has(id)?'source':hot.has(id)?'current':seen.has(id)?'past':full||!seen.size?'plain':'future';
     var symbol=PX.iconFor(n[1],n[2],n[3],k.id);
-    return '<div data-node="'+i+'" class="unit '+state+'" style="grid-row:'+(row||1)+';grid-column:'+(pos[1]||'1/-1')+'">'+
+    return '<div role="button" tabindex="0" data-node="'+i+'" class="unit '+state+'" style="grid-row:'+(row||1)+';grid-column:'+(pos[1]||'1/-1')+'">'+
       PX.island(symbol,n[3],state)+'<div class="placard"><b>'+esc(n[1])+'</b>'+(n[2]?'<small>'+esc(n[2])+'</small>':'')+'</div></div>';
   }).join('');
   // A jel alatti szöveg mindig vízszintes. A pályák az épületek oldalsó
@@ -212,6 +212,19 @@ function mountPlayer(host,k,l){
     else if(a==='voice'){st.voice=!st.voice;b.setAttribute('aria-pressed',st.voice);b.textContent=st.voice?'Hang':'Néma';if(st.play)speakOrWait()}
     else if(a==='speed'){st.speed=st.speed===1?1.25:st.speed===1.25?1.5:1;b.textContent=st.speed+'×';if(st.play)speakOrWait()}
   });
+  // A csomópont első magyarázatára ugrás után a rajz újraépül.
+  function inspect(e){
+    const node=e.target.closest('[data-node]');
+    if(!node||e.type==='keydown'&&!['Enter',' '].includes(e.key))return;
+    e.preventDefault();e.stopPropagation();
+    const i=Number(node.dataset.node),id=l.n[i][0];
+    const scene=S.findIndex(s=>s.on?.includes(id)||s.go?.some(g=>g.slice(0,2).includes(id)));
+    if(scene<0)return;
+    st.play=false;go(scene);
+    board.querySelector('[data-node="'+i+'"]').focus({preventScroll:true});
+  }
+  board.addEventListener('keydown',inspect);
+  board.addEventListener('click',inspect);
   var startX,startY;
   host.querySelector('.cap').addEventListener('touchstart',function(e){
     startX=e.touches.length===1?e.touches[0].clientX:null;
@@ -287,7 +300,7 @@ function home(){
     var candidateLesson=academy.campus.routeItems(path).find(x=>!prog.done[x.id]);
     if(candidateLesson)first=candidateLesson;
   }
-  var h='<div class="hero campus"><div class="eyebrow">SKOLIX 2.0 / '+(chosen?esc(path.cim):'TUDÁSVÁROS')+'</div><h1>'+(start||chosen?'Innen <em>folytasd</em>':'Építsd fel a <em>tudásod!</em>')+'</h1>'+heroArt()+'<p>'+(start||chosen?esc(first.l.cim):'Öt karrierút, 500 lecke. Válassz szakmát, vagy építsd meg az első saját agentedet.')+'</p>';
+  var h='<div class="hero campus"><div class="eyebrow">SKOLIX 2.5 / '+(chosen?esc(path.cim):'TUDÁSVÁROS')+'</div><h1>'+(start||chosen?'Innen <em>folytasd</em>':'Építsd fel a <em>tudásod!</em>')+'</h1>'+heroArt()+'<p>'+(start||chosen?esc(first.l.cim):'Öt karrierút, '+total+' lecke. Válassz szakmát, vagy építsd meg az első saját agentedet.')+'</p>';
   h+='<div class="launch"><a href="#/l/'+esc(first.k.id)+'/'+esc(first.l.id)+'">▶ '+(start||chosen?(D===T?'Újranézem':'Folytatás'):'Első lecke')+'</a><a href="#/atlas">Térkép →</a></div>';
   h+='<div class="stats"><div><b>'+KS.length+'</b><span>kurzus</span></div><div><b>'+T+'</b><span>lecke</span></div><div><b>'+D+'</b><span>kész</span></div><div><b>'+sn+'</b><span>napos sorozat</span></div></div></div>';
   h+=academy.campus.menu();

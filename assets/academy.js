@@ -41,6 +41,14 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
  function atlas(p){
    const paths=AK.utak;
    main.insertAdjacentHTML('beforeend',campus.menu()+'<section class="campus citymap">'+campus.city()+'</section><p>Válassz városrészt. Az arany talapzat a bejárt kurzusokat jelöli.</p><div class="districts">'+paths.map((u,i)=>'<button data-path="'+i+'">'+esc(u.cim)+'</button>').join('')+'</div><div id="city"></div>');
+   const map=$('.citymap');
+   map.insertAdjacentHTML('beforebegin','<button class="mapScale" aria-pressed="false">Térkép nagyítása</button>');
+   $('.mapScale').onclick=e=>{
+     const large=map.classList.toggle('large');
+     e.currentTarget.setAttribute('aria-pressed',String(large));
+     e.currentTarget.textContent=large?'Eredeti méret':'Térkép nagyítása';
+     map.scrollLeft=(map.scrollWidth-map.clientWidth)/2;
+   };
    function render(i){
      const u=paths[i],ks=u.k.map(id=>KS.find(k=>k.id===id)).filter(Boolean);
      main.querySelectorAll('[data-path]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.path===i)));

@@ -23,6 +23,12 @@ window.SkolixCampus=function({main,items,prog,esc,link,toast,dueList}){
    }
    const sites=[[200,78,33],[114,112,25],[287,112,26],[111,164,29],[287,164,24],[200,192,42]];
    sites.forEach(([x,y,z],i)=>{
+     if(i<5){
+       const list=routeItems(roles[i]);
+       const ratio=list.filter(t=>prog.done[t.id]).length/Math.max(1,list.length);
+       z+=Math.round(12*ratio);
+       if(ratio===1)h+=block(x+29,y,7,26,'#ca8a04');
+     }
      const active=i===5||roles[i]===activeRole;
      const color=['#0647b5','#007553','#97143e','#0647b5','#007553','#97143e'][i];
      h+=block(x,y,33,6,active?'#e7ac19':'#94a3b8');
