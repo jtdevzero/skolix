@@ -300,10 +300,10 @@ function home(){
     var candidateLesson=academy.campus.routeItems(path).find(x=>!prog.done[x.id]);
     if(candidateLesson)first=candidateLesson;
   }
-  var h='<div class="hero campus"><div class="eyebrow">SKOLIX 2.5 / '+(chosen?esc(path.cim):'TUDÁSVÁROS')+'</div><h1>'+(start||chosen?'Innen <em>folytasd</em>':'Építsd fel a <em>tudásod!</em>')+'</h1>'+heroArt()+'<p>'+(start||chosen?esc(first.l.cim):'Öt karrierút, '+total+' lecke. Válassz szakmát, vagy építsd meg az első saját agentedet.')+'</p>';
+  var h='<div class="hero campus"><div class="eyebrow">SKOLIX 2.5 / '+(chosen?esc(path.cim):'TUDÁSVÁROS')+'</div><h1>'+(start||chosen?'Innen <em>folytasd</em>':'Építsd fel a <em>tudásod!</em>')+'</h1>'+heroArt()+'<p>'+(start||chosen?esc(first.l.cim):'Öt karrierút, '+T+' lecke. Válassz szakmát, vagy építsd meg az első saját agentedet.')+'</p>';
   h+='<div class="launch"><a href="#/l/'+esc(first.k.id)+'/'+esc(first.l.id)+'">▶ '+(start||chosen?(D===T?'Újranézem':'Folytatás'):'Első lecke')+'</a><a href="#/atlas">Térkép →</a></div>';
   h+='<div class="stats"><div><b>'+KS.length+'</b><span>kurzus</span></div><div><b>'+T+'</b><span>lecke</span></div><div><b>'+D+'</b><span>kész</span></div><div><b>'+sn+'</b><span>napos sorozat</span></div></div></div>';
-  h+=academy.campus.menu();
+  h+=academy.campus.menu()+academy.studio.nav();
   h+='<a class="feature" href="#/riport">'+PX.island('chart','t','target')+'<span><small>RIPORTMŰHELY</small><b>Mentsd meg a havi riportot!</b><span>3 hónap · 3 döntés havonta</span></span><strong aria-hidden="true">→</strong></a>';
   h+=academy.shortcuts();
   var act='';

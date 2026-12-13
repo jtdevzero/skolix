@@ -105,7 +105,7 @@ window.SkolixCampus=function({main,items,prog,esc,link,toast,dueList}){
  }
  function mentor(){
    const role=selected(),due=dueList().length;
-   main.insertAdjacentHTML('beforeend','<section class="pane"><div class="guide">'+PX.island('robot','a','target')+'<p>Az 500 lecke szövegéből keresek. A válaszok a tananyagból származnak. A kérdésed itt marad a böngészőben.</p></div><form id="ask"><label for="topic">Mit szeretnél megérteni?</label><input id="topic" maxlength="160" placeholder="Hogyan működik a RAG?" required><button class="answer">Keress magyarázatot →</button></form><div id="found" aria-live="polite"></div></section><section class="pane"><h2>Mai javaslatom</h2>'+(due?'<a class="jump" href="#/ismetles">'+due+' kérdés vár ismétlésre →</a>':'')+card(role)+'<a href="#/career" class="jump">Másik pályát választok →</a></section>');
+   main.insertAdjacentHTML('beforeend','<section class="pane"><div class="guide">'+PX.island('robot','a','target')+'<p>A teljes lecke szövegéből keresek. A válaszok a tananyagból származnak. A kérdésed itt marad a böngészőben.</p></div><form id="ask"><label for="topic">Mit szeretnél megérteni?</label><input id="topic" maxlength="160" placeholder="Hogyan működik a RAG?" required><button class="answer">Keress magyarázatot →</button></form><div id="found" aria-live="polite"></div></section><section class="pane"><h2>Mai javaslatom</h2>'+(due?'<a class="jump" href="#/ismetles">'+due+' kérdés vár ismétlésre →</a>':'')+card(role)+'<a href="#/career" class="jump">Másik pályát választok →</a></section>');
    get('#ask').onsubmit=e=>{
      e.preventDefault();const hits=search(get('#topic').value);
      get('#found').innerHTML=hits.map(({x})=>'<article>'+link(x)+'<p>'+esc(x.l.r[0])+'</p><small>'+esc(x.k.cim)+'</small></article>').join('')||'<p>Nincs találat. Próbálj egy rövidebb kulcsszót, például „memória”.</p>';
@@ -211,7 +211,7 @@ window.SkolixCampus=function({main,items,prog,esc,link,toast,dueList}){
  const pages={mentor,play,career,boss,builder};
  return {menu,city,selected,routeItems,names,open(p){
    document.title=names[p[0]]+' — SKOLIX';
-   main.innerHTML='<div class="eyebrow">SKOLIX / 2.0</div><h1>'+esc(names[p[0]])+'</h1>';
+   main.innerHTML='<div class="eyebrow">SKOLIX / 2.5</div><h1>'+esc(names[p[0]])+'</h1>';
    pages[p[0]](p[1]);main.insertAdjacentHTML('beforeend',menu());
  }};
 };
