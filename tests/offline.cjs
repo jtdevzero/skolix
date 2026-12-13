@@ -15,6 +15,7 @@ server.listen(0,'127.0.0.1',async()=>{
  await p.goto('http://127.0.0.1:'+server.address().port+'/skolix/#/profile');
  await p.click('#offline');await p.waitForFunction(()=>document.querySelector('#network').textContent.includes('elérhető'));
  await p.context().setOffline(true);await p.reload();
+ await p.evaluate(()=>location.hash='/models/2');await p.waitForSelector('#range4');await p.evaluate(()=>location.hash='/company');await p.waitForSelector('#close4');await p.evaluate(()=>location.hash='/profile');
  await p.waitForSelector('#offline');await p.evaluate(()=>location.hash='/l/dunatel/hivas');
  await p.waitForSelector('#player');assert.equal(await p.evaluate(()=>AK.kurzusok.length),100);
  await p.evaluate(()=>location.hash='/riport');await p.click('[data-row="1"]');await p.waitForSelector('#percent');

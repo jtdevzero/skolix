@@ -165,6 +165,40 @@ window.Orbit=({main,items,prog,esc,link})=>{
    const bar=(title,n)=>'<label>'+esc(title)+' · '+n+' millió Ft<progress value="'+n+'" max="'+Math.max(total,budget)+'"></progress></label>';
    return '<article><h3>'+esc(month)+' · '+esc(verdict(pct(i)))+'</h3>'+bar('Terv',budget)+bar('Tény',total)+'<p>Eltérés '+(pct(i)>0?'+':'')+pct(i)+'% ('+(total-budget)+' millió Ft).</p><p>'+esc(note)+'</p></article>';
  }
+ const journal='skolix-evidence-v1';
+ function records(){
+   try{
+     const obj=JSON.parse(localStorage.getItem(journal)||'{}');
+     if(!window.validEvidence(obj))throw Error();
+     return obj;
+   }catch{return null}
+ }
+ function save(key,x){
+   try{
+     const obj=records();
+     obj[key]=x;
+     localStorage.setItem(journal,JSON.stringify(obj));
+     return ' Mentve a munkanaplóba.';
+   }catch{return ' A munkanapló nem menthető ezen az eszközön.'}
+ }
+ function evidence(){
+   const obj=records();
+   if(!obj){$('#work4').textContent='A munkanapló nem olvasható. Ellenőrizd a böngésző tárhelyét.';return}
+   const has=k=>Object.hasOwn(obj,k);
+   const count=labs.filter((_,i)=>has('lab'+i)).length;
+   const closed=periods.filter((_,i)=>has('case'+i)).length;
+   $('#work4').innerHTML='<section><h2>Zárások · '+closed+' / 3</h2>'+periods.map(([m],i)=>has('case'+i)?report(i):href('company/'+i,m+' lezárása')).join('')+'<button id="export4">Napló letöltése</button>'+href('profile','Teljes mentés és offline mód')+href('studio/shelf','Saját portfólió')+'</section><section><h2>Kísérletek · '+count+' / 15</h2><p>Az utolsó helyesen megoldott beállítást őrizzük meg minden témában.</p>'+labs.map(([title,,label,,,fn,unit],i)=>{
+     const x=obj['lab'+i];
+     return '<article>'+href('models/'+i,title)+(x?esc(label+' · '+x+' → '+fn(x)+' '+unit):'Még nincs eredmény')+'</article>';
+   }).join('')+'</section>';
+   $('#export4').onclick=()=>{
+     const a=document.createElement('a');
+     a.href=URL.createObjectURL(new Blob(['Skolix 4.0 · Munkanapló\n'+$('#work4').innerText],{type:'text/plain;charset=utf-8'}));
+     a.download='skolix-munkanaplo.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+   };
+ }
+ window.validEvidence=obj=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.entries(obj).every(([k,v])=>
+   /^case[0-2]$/.test(k)?v===1:/^lab([0-9]|1[0-4])$/.test(k)&&Number.isInteger(v)&&v>0&&v<=labs[Number(k.slice(3))][3]);
  function open(p){
    const name={orbit:'Tudásprofil',models:'Kísérletek',company:'DunaTel zárás',evidence:'Munkanapló'}[p[0]];
    document.title=name+' — SKOLIX';
