@@ -1,19 +1,11 @@
-# SKOLIX · következő kiadások
+# Skolix · karbantartás a 4.5 után
 
-## Kiindulópont
+A motor 120 kurzust kezel. A tartalmi bővítés előtt a meglévő példák és magyarázatok ellenőrzése élvez elsőbbséget.
 
-Az első önálló ág a stabil motort, a tananyagot, az izometrikus rajzolást és a mentést együtt őrzi. A gyakorlóvizsga tíz kérdést választ. A hibátlan eredmény nyomtatható emléklapja gyakorlási visszajelzés. A tudásváros útvonalak szerint mutatja a bejárható kurzusokat.
-
-## Tartalmi cél
-
-A 100 kurzus és 1030 lecke számszerű célját a 2.5 elérte. Az új anyag 40 döntést és 490 kapcsolódó számítási gyakorlatot tartalmaz. A következő szerkesztési körök javasolt témái a vállalati AI, az adatelemzés, a kontrollerek munkája, a távközlés, az ERP és a szoftvertervezés. Minden új blokkhoz önálló tanulási cél, ellenőrizhető példa, saját diagram, indokolt megoldás és szerkesztői ellenőrzés szükséges. A meglévő 1030 leckénél is hátravan a teljes szakmai lektorálás.
-
-## Fejlesztési sorrend
-
-1. A négy segédnézet mellett külön szerkesztett magyarázatok több tudásszinten, bővebb fogalomtár és leckeszintű előfeltételek.
-2. A DunaTel döntések és a Riportműhely mintájára több lépéses adatfeldolgozási feladatok a többi laborban is.
-3. További városrészek és a tudáspróbák alapján ajánlott megállók.
-4. Mobil Safari, VoiceOver és valódi magyar hang próbája. A jegyzetek és a haladás átvitelének ellenőrzése két eszköz között.
+1. Szakmai lektor tematikánként ellenőrizze a feladatokat, az indoklást és a források relevanciáját. A forrásjegyzék témaszintű.
+2. Fizikai iPhone-on és második eszközön kövesd a [kézi ellenőrzési listát](QA-4.5.md).
+3. Új leckénél legyen egyedi cím, stabil azonosító, egyértelmű helyes válasz és két további ellenőrizhető feladat. A szerkesztett és szabályból képzett kérdések külön jelölendők a felülvizsgálat során.
+4. Változó termékfunkciók esetén frissítsd a példát és a témához rendelt hivatkozást.
 
 ## Kiadás és visszaállítás
 

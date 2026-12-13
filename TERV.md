@@ -1,4 +1,10 @@
-# Terv és állapot
+# Skolix 4.5 · állapot
+
+120 kurzus, 1200 lecke, 6025 jelenet és 3600 kérdésszöveg. A [README](README.md) az aktuális működést, a [kiadási jegyzőkönyv](docs/QA-4.5.md) az ellenőrzést írja le.
+
+## Az eredeti AI-kurzus történeti terve
+
+Az alábbi számok az átköltözés előtti állapotot dokumentálják.
 
 Cél: saját magyar tananyag, kb. 12 kurzus. Egy lecke = 6–8 jelenet, rövid narráció, 3 megjegyzendő pont, egy ellenőrző kérdés. A leckelista saját tervezésű, külső kurzus listáját nem követi.
 

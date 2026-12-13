@@ -12,12 +12,12 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - name: A 4.0 képernyőképek forrása
+      - run: npx playwright install --with-deps chromium webkit
+      - name: A 4.0.1 képernyőképek forrása
         if: github.event_name == 'pull_request'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 4fa0905ca3548376e3304a9e105a9496b984d037
+          ref: d0b36cd1e0937d214da180d65f8df41eb0b77c24
           path: previous
           persist-credentials: false
       - run: node tests/screens.cjs
@@ -28,6 +28,7 @@ jobs:
           name: skolix-kepernyokepek
           path: screens/*.png
           retention-days: 14
+      - run: node tests/final.cjs
       - run: npm test
       - run: npm run test:academy
   publish:

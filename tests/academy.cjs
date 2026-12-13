@@ -49,6 +49,7 @@ const fs=require('node:fs');
  await p.click('.launch a:first-child');
  await p.waitForSelector('.steps button');
  for(const step of await p.locator('.steps button').all())await step.click();
+ await require('./pass.cjs')(p);
  await go('','#exp');
  assert.equal(await p.getAttribute('.launch a:first-child','href'),'#/l/riport-adat/dupla');
  await go('learn','#filter');await p.fill('#filter','memoria');

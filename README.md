@@ -2,7 +2,7 @@
 
 120 kurzus · 1200 lecke · 32 útvonal, köztük 12 szakmai pálya · 15 szimuláció, 10 kétlépcsős labor és 8 építőműhely. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
 
-Narrált, jelenetekre bontott interaktív leckék magyarul: LLM-ek, agentek, memória, MCP, RAG, rendszertervezés. Minden lecke egy animált diagram, amelyen a kérések és adatok vándorolnak az elemek között, közben magyar narráció és felirat vezeti végig a folyamatot.
+Narrált, jelenetekre bontott interaktív leckék magyarul: LLM-ek, agentek, memória, MCP, RAG, rendszertervezés. A folyamatokat mozgó csomagok, a szerkezeti leckéket lépésenként kiemelt ábra szemlélteti.
 
 Saját tananyag: a szövegeket, a jeleneteket és a diagramokat mi írtuk. Más szolgáltatás kurzusának szövege vagy leckelistája nincs benne.
 
@@ -13,13 +13,22 @@ Saját tananyag: a szövegeket, a jeleneteket és a diagramokat mi írtuk. Más 
 - A profilban a heti cél és a jegyzetek külön helyi adatként élnek. Az eredeti JSON-mentés kizárólag a régi haladási mezőket tartalmazza.
 - Az offline másolatot a Profilban lehet letölteni és törölni HTTPS-en vagy localhoston. A gyorsítótár verzióját kiadáskor frissíteni kell a sw.js-ben. A frissítéshez online kapcsolat és a régi lapok bezárása szükséges.
 
+## 4.5 · Mitől lesz kész egy lecke?
+
+A három kérdés egy körben adott három helyes válasszal teljesíthető. Az „Ezt már tudom” gomb a próbához ugrik. Az első kérdés továbbra is a Leitner-ismétlőbe kerül. A korábbi teljesítéseket megtartjuk, ezért egy régi pipa önmagában nem igazolja az új próba teljesítését.
+
+A Javítóműhely a `#/javitas` címen az utolsó hibás válaszokból legfeljebb tízet ad. A sikeres javítás törli a megfelelő kérdést a listáról. A külön tárolt `skolix-javitas-v1` a teljes profilmentés része. A régi haladásmentés formátuma változatlan. Az önálló gyakorlóvizsga első, hibátlan köréért nyomtatható vagy letölthető helyi igazolás jár, amely nem hivatalos képesítés.
+
+A [kiadási jegyzőkönyv](docs/QA-4.5.md) tartalmazza a tesztek határait és a kézi próbákat.
+
 ## Fejlesztés és ellenőrzés
 
 A gyökérből statikus fájlkiszolgálóval futtatható. Például `python3 -m http.server 8000 --bind 127.0.0.1`. A weboldalhoz nincs csomagtelepítés vagy fordítás. A böngészőteszthez a korábbi repóból átvett Playwright szükséges.
 
 ```sh
 npm ci
-npx playwright install chromium
+npx playwright install --with-deps chromium webkit
+node tests/final.cjs
 npm test
 npm run test:academy
 ```

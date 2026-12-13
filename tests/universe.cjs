@@ -36,6 +36,8 @@ const {chromium}=require('playwright');
    await p.click('.trace34 .replay');
    assert.equal(await p.innerText('.steps [aria-current=step]'),'3');
    for(const step of await p.locator('.steps button').all())await step.click();
+   assert.equal(await done(),false);
+   await require("./pass.cjs")(p);
    assert(await done());
    await go('world','#zoom3');
    await p.click('#zoom3');assert.equal(await p.getAttribute('#zoom3','aria-pressed'),'true');

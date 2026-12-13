@@ -19,8 +19,9 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
      'Kulcs':['Egy névjegyhez két telefonszám is tartozhat. A kapcsolás után a név kétszer jelenhet meg.','Három bal kulcsra rendre 0, 1, 2 találat érkezik. A belső illesztés 3, a bal külső 4 sort ad.','Ellenőrizd a kulcsok számosságát az illesztés előtt és után. A DISTINCT elfedhet duplikációt, és valódi, azonos értékű tételeket is összevonhat.'],
      'Terv':['A végösszeg két okból változhat. Több egységet veszel vagy más lesz az egységdíj.','10 × 5 helyett 12 × 6 a tény. Az 50 és 72 közötti híd a 12 × 5 = 60. A két hatás 10 és 12.','A 2 × 1 kölcsönhatás már szerepel a ténymennyiségen számolt díjhatásban. Ha még egyszer hozzáadod, a bontás nem egyezik a teljes eltéréssel.']
    };
-   const tip=k.id.startsWith('muhely-')?method[l.n[0][1]]:null;
+   const tip=(k.id.startsWith('muhely-')?method[k.leckek[1].n[0][1]]:null)||Guide45.topic(k,l)?.slice(3);
    study.insertAdjacentHTML('beforebegin','<details class="pane levels"><summary>Magyarázat három szinten</summary>'+levels.map(([t,a,b],i)=>'<details><summary>'+esc(t)+'</summary><p>'+esc(tip?.[i]||a)+'</p><p>'+esc(b)+'</p></details>').join('')+'</details>');
+   study.insertAdjacentHTML('afterend',Guide45.extra(k,l,esc));
    const prev=i&&items.find(x=>x.l===k.leckek[i-1]);
    $('.helper').insertAdjacentHTML('afterend','<div class="sx">'+(prev?link(prev,'Előzmény · '+prev.l.cim):'')+'<a href="#/studio/plan">Saját terv</a></div>');
  }
@@ -28,6 +29,7 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
  const all=(v,test)=>map(v)&&Object.entries(v).every(([k,x])=>/^[a-z0-9-]+\/[a-z0-9-]+$/.test(k)&&test(x));
  const num=x=>Number.isSafeInteger(x)&&x>=0;
  const checks={
+   'skolix-javitas-v1':v=>Mastery.valid(v)&&Object.keys(v).every(id=>items.some(x=>x.id===id)),
    'skolix-evidence-v1':v=>window.validEvidence(v),
    'skolix-capstone':v=>map(v)&&Object.entries(v).every(([id,x])=>AK.karrier.some(r=>r.id===id)&&map(x)&&typeof x.text==='string'&&x.text.length<=4000&&Array.isArray(x.mark)&&x.mark.length===3&&x.mark.every(n=>typeof n==='boolean')),
    'ai-kurzus-v1':v=>map(v)&&all(v.done,x=>[0,1,true,false].includes(x))&&all(v.bm,x=>[0,1,true,false].includes(x))&&
@@ -202,7 +204,7 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
  function open(id){
    if(!Object.hasOwn(views,id))id='plan';
    document.title=views[id]+' — SKOLIX';
-   main.innerHTML='<div class="eyebrow">SKOLIX / 4.0</div><h1>'+esc(views[id])+'</h1>'+nav();
+   main.innerHTML='<div class="eyebrow">SKOLIX / 4.5</div><h1>'+esc(views[id])+'</h1>'+nav();
    ({plan,work,shelf})[id]();
  }
  return {nav,open,context,backup};

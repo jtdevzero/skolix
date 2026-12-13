@@ -47,3 +47,28 @@ for(const [mode,[,places]] of Object.entries(AK.dontesModok)){
     assert(!places.slice(i+1).some(([r,c])=>r===row&&(!col||!c||col===c)),mode);
   }
 }
+require('../assets/mastery.js');
+const bank=new Set();
+for(const k of AK.kurzusok)for(const l of k.leckek){
+  const qs=Mastery.questions(k,l);
+  assert.equal(qs.length,3);
+  assert.equal(qs[0],l.q);
+  for(const q of qs){
+    assert(q.m&&q.k&&!bank.has(q.k)&&q.v[q.h],l.cim);
+    assert(q.v.length>=2&&new Set(q.v).size===q.v.length&&q.v.every(Boolean));
+    assert.deepEqual(Mastery.shuffled(q).sort(),q.v.map((_,j)=>j));
+    bank.add(q.k);
+  }
+}
+console.log('Egyedi kérdésszövegek',bank.size);
+require('../assets/guide.js');
+const sources=new Set();
+for(const k of AK.kurzusok)for(const l of k.leckek){
+ const row=Guide45.topic(k,l);
+ assert(row&&row.length===6,k.id);
+ const html=Guide45.extra(k,l,String);
+ assert(html.includes('<code>https://')&&!html.includes('href="https://'),k.id);
+ sources.add(row[1]);
+}
+console.log('Témaszintű hivatkozások',sources.size);
+require('./numeric.cjs');

@@ -79,6 +79,13 @@ window.Universe=function({main,items,prog,esc,link,panel}){
      if(i%3===0)h+=tower(-23,-5,13,11)+tower(23,-5,13,11);
      if(i%3===1)h+=tower(-17,-5,18,z+5);
      if(i%3===2)h+=tower(0,0,31,7)+tower(0,-8,26,6);
+     // Minden negyedhez saját épületsziluett és tetődísz tartozik.
+     if(i===1||i===7)h+=tower(18,-4,12,10+z);
+     if(i===4)h+=tower(21,-5,13,9);
+     if(i===5||i===8)h+='<path d="M22 -6v-36h6v36Z" fill="#f1f5f9" stroke="#334155" stroke-width="2"/><path d="M22 -39h6M22 -32h6" stroke="#921c43" stroke-width="4"/>';
+     if(i===8)h+='<path d="M16 -42q9 -15 18 0M11 -47q14 -21 28 0" fill="none" stroke="#1546b8" stroke-width="3"/>';
+     if(i===6)h+=tower(22,-6,9,29)+tower(32,-3,6,40);
+     if(i===9)h+='<circle cx="23" cy="-23" r="13" fill="#f8fafc" stroke="#334155" stroke-width="2"/><path d="M14 -14l18 -18" stroke="#1546b8" stroke-width="4"/>';
      h+=tower(0,2,20,z)+PX.rects(sym,['u','s','t','a'][i%4],2,-12,-z-23);
      h+='<text x="0" y="19" font-size="15" font-weight="800" text-anchor="middle" stroke="#f8fafc" stroke-width="3" paint-order="stroke" fill="#0f172a">'+(i+1)+'</text></g>';
    });
@@ -93,7 +100,7 @@ window.Universe=function({main,items,prog,esc,link,panel}){
    return Math.max(0,districts.findIndex(d=>d[3].includes(role)));
  }
  function world(p){
-   main.innerHTML='<div class="eyebrow">SKOLIX / 4.0</div><h1>Tudásváros</h1><div class="metropolis"><div id="map3"></div><div id="ward"></div></div><div class="sx"><a href="#/atlas">Kurzustérkép →</a><a href="#/forge">Építőműhely →</a><a href="#/medals">Jelvényeim →</a><a href="#/studio/plan">Mai terv →</a></div>';
+   main.innerHTML='<div class="eyebrow">SKOLIX / 4.5</div><h1>Tudásváros</h1><div class="metropolis"><div id="map3"></div><div id="ward"></div></div><div class="sx"><a href="#/atlas">Kurzustérkép →</a><a href="#/forge">Építőműhely →</a><a href="#/medals">Jelvényeim →</a><a href="#/studio/plan">Mai terv →</a></div>';
 
    let zoom=false;
    function show(i,focus){

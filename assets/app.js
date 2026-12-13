@@ -175,7 +175,12 @@ function mountPlayer(host,k,l){
     btn('next').disabled=st.i===S.length-1;
     btn('play').textContent=st.play?'⏸ Szünet':(st.i===S.length-1?'↻ Újra':'▶ Lejátszás');
   }
-  function finish(){if(Object.keys(st.seen).length!==S.length)return;if(!prog.done[key(k,l)]){prog.done[key(k,l)]=1;addDay();save(prog);updProg();renderSide();toast('Lecke kész ✓')}}
+  function finish(){
+    if(Object.keys(st.seen).length===S.length&&!prog.done[key(k,l)]){
+      const jump=document.querySelector('#jump45');
+      if(jump)jump.textContent='Jelenetek kész · Tudáspróba →';
+    }
+  }
   function speakOrWait(){
     var generation=++st.generation;
     clearTimeout(st.t);stopSpeech();if(!st.play)return;
@@ -302,12 +307,14 @@ function mountPlayer(host,k,l){
   document.fonts.ready.then(()=>{if(P?.st===st)drawScene(board,k,l,st)});
   observer.observe(board);
   P={st:st,key:keyH,observer:observer,paint:paint};
-  if(hasSpeech&&speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){};
+
   paint();
 }
 
 /* ---------- oldalak ---------- */
-function find(kid,lid){for(var i=0;i<KS.length;i++){if(KS[i].id===kid){for(var j=0;j<KS[i].leckek.length;j++)if(KS[i].leckek[j].id===lid)return {k:KS[i],l:KS[i].leckek[j],i:j}}}return null}
+const lessonIndex=new Map();
+KS.forEach(k=>k.leckek.forEach((l,i)=>lessonIndex.set(key(k,l),{k,l,i})));
+function find(kid,lid){return lessonIndex.get(kid+'/'+lid)||null}
 function kdone(k){var n=0;k.leckek.forEach(function(l){if(prog.done[key(k,l)])n++});return n}
 function sideLinks(k,ls,cur){
   var h='';
@@ -320,7 +327,7 @@ function renderSide(){
   var h='<a class="home-link'+(!cur[1]?' on':'')+'" href="#/">⌂ Kezdőlap</a><a class="home-link'+(cur[1]==='ismetles'?' on':'')+'" href="#/ismetles">↻ Ismétlés</a><input class="search" id="q" type="search" placeholder="Lecke keresése…" aria-label="Lecke keresése" value="'+esc(side.dataset.q||'')+'">';
   KS.forEach(function(k,ki){
     var open=!!q||cur[2]===k.id;
-    var ls=k.leckek.filter(function(l){return !q||l.cim.toLowerCase().indexOf(q)>=0});
+    var ls=!q?k.leckek:k.leckek.filter(function(l){return l.cim.toLowerCase().indexOf(q)>=0});
     if(q&&!ls.length)return;
     h+='<div class="kur acc-'+esc(k.szin)+(open?' open':'')+'" data-k="'+esc(k.id)+'"><button type="button" aria-expanded="'+open+'"><span class="num">'+(ki+1)+'</span><span class="mt">'+esc(k.cim)+'<br><span class="mp">'+kdone(k)+' / '+k.leckek.length+' lecke</span></span><span class="chev">▶</span></button><div class="lv">';
     if(open)h+=sideLinks(k,ls,cur);
@@ -345,7 +352,7 @@ $('#scrim').onclick=closeMenu;
 function ring(d,t,c){var r=15,L=2*Math.PI*r,f=t?d/t:0;
   return '<svg class="ring" viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><circle cx="20" cy="20" r="'+r+'" fill="none" stroke="#e2e8f0" stroke-width="4"/><circle cx="20" cy="20" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(f*L).toFixed(1)+' '+L.toFixed(1)+'" transform="rotate(-90 20 20)"/></svg>'}
 function card(k,i){var d=kdone(k),n=k.leckek.length,first=k.leckek.filter(function(l){return !prog.done[key(k,l)]})[0]||k.leckek[0],kd=PX.kindOfCourse(k);
-  return '<a class="card acc-' +esc(k.szin)+'" href="#/l/'+esc(k.id)+'/'+esc(first.id)+'"><div class="ch"><span class="cic">'+PX.svg(PX.courseIcon(k),kd,4,'pxi')+'</span><h3>'+esc(k.cim)+'</h3></div><p>'+esc(k.leiras)+'</p>'+PX.bar(d,n,(PX.KC[kd]||PX.KC.x).a)+'<div class="meta">'+n+' lecke · '+d+' kész'+(d===n?' ★':'')+'</div></a>'}
+  return '<a class="card acc-' +esc(k.szin)+'" href="#/l/'+esc(k.id)+'/'+esc(first.id)+'"><div class="ch"><span class="cic">'+Finish.cover(k)+'</span><h3>'+esc(k.cim)+'</h3></div><p>'+esc(k.leiras)+'</p>'+PX.bar(d,n,(PX.KC[kd]||PX.KC.x).a)+'<div class="meta">'+n+' lecke · '+d+' kész'+(d===n?' ★':'')+'</div></a>'}
 
 function byId(id){for(var i=0;i<KS.length;i++)if(KS[i].id===id)return KS[i];return null}
 function nextUndone(k){return k.leckek.filter(function(l){return !prog.done[key(k,l)]})[0]}
@@ -367,7 +374,7 @@ function home(){
     var candidateLesson=academy.campus.routeItems(path).find(x=>!prog.done[x.id]);
     if(candidateLesson)first=candidateLesson;
   }
-  var h='<div class="hero campus today"><div class="eyebrow">SKOLIX 4.0 / '+(chosen?esc(path.cim):'MAI KÜLDETÉS')+'</div>'+
+  var h='<div class="hero campus today"><div class="eyebrow">SKOLIX 4.5 / '+(chosen?esc(path.cim):'MAI KÜLDETÉS')+'</div>'+
     '<h1>'+(start||chosen?'Innen <em>folytasd</em>':'Indulj <em>felfedezni!</em>')+'</h1>'+
     '<div class="art">'+academy.universe.preview()+'</div>'+
     '<p><strong>'+esc(first.l.cim)+'</strong><br>'+esc(first.k.cim)+' · '+first.l.s.length+' jelenet</p>';
@@ -375,6 +382,7 @@ function home(){
   h+='<div class="stats"><div><b>'+KS.length+'</b><span>kurzus</span></div><div><b>'+T+'</b><span>lecke</span></div><div><b>'+D+'</b><span>kész</span></div><div><b>'+sn+'</b><span>napos sorozat</span></div></div></div>';
   h+='<nav class="daily" aria-label="Napi gyakorlás"><a href="#/ismetles">'+(du.length?du.length+' ismétlés':'Ismétlés')+'</a><a href="#/world">Tudásváros</a><a href="#/forge">Műhely</a></nav>';
   h+='<a class="case4" href="#/company">'+PX.island('chart','s','target')+'<span><small>DUNATEL · 3 HÓNAP</small><strong>Zárd le a negyedévet!</strong>Szűrd ki a dupla számlát, és készíts vezetői riportot.</span><b>→</b></a>';
+  h+='<a class="repairs45" href="#/javitas">Javítóműhely · '+Object.keys(Mastery.pending()).length+' lecke →</a>';
   h+=academy.orbit.menu()+'<details class="more4"><summary>További eszközök és karrierutak</summary>'+academy.campus.menu()+academy.studio.nav()+'</details>';
   h+='<a class="feature" href="#/riport">'+PX.island('chart','t','target')+'<span><small>RIPORTMŰHELY</small><b>Mentsd meg a havi riportot!</b><span>3 hónap · 3 döntés havonta</span></span><strong aria-hidden="true">→</strong></a>';
   h+=academy.shortcuts();
@@ -382,23 +390,24 @@ function home(){
   act+='<a class="act acc-gold" href="#/ismetles"><span class="al">Ismétlés</span><b>'+(du.length?du.length+' kérdés esedékes':'Nincs esedékes kérdés')+'</b><span>Amit megválaszoltál, a megfelelő időközönként újra elétted lesz.</span></a>';
   h+='<div class="acts">'+act+'</div>';
   /* útvonalak */
-  h+='<h2 class="sec" id="paths" tabindex="-1">Tanulási útvonalak</h2><div class="paths">';
+  h+='<details class="more4 tracks45"><summary id="paths" tabindex="0">Tanulási útvonalak · '+AK.utak.length+'</summary><div class="paths">';
   (window.AK.utak||[]).forEach(function(u){var ks=u.k.map(byId).filter(Boolean),t=0,d=0;ks.forEach(function(k){t+=k.leckek.length;d+=kdone(k)});
     var nx=null;for(var i=0;i<ks.length&&!nx;i++){var l=nextUndone(ks[i]);if(l)nx={k:ks[i],l:l}}
     h+='<div class="path"><div class="pt">'+(ks.length?PX.svg(PX.courseIcon(ks[0]),PX.kindOfCourse(ks[0]),3):'')+'<b>'+esc(u.cim)+'</b><span>'+d+' / '+t+'</span></div><p>'+esc(u.leiras)+'</p><div class="pb"><i style="width:'+(t?d/t*100:0)+'%"></i></div><div class="pk2">'+ks.map(function(k){return '<a class="pill acc-' +esc(k.szin)+(kdone(k)===k.leckek.length?' dn':'')+'" href="#/l/'+esc(k.id)+'/'+esc(k.leckek[0].id)+'">'+esc(k.cim)+'</a>'}).join('')+'</div>'+(nx?'<a class="go2" href="#/l/'+esc(nx.k.id)+'/'+esc(nx.l.id)+'">Tovább: '+esc(nx.l.cim)+' →</a>':'<span class="go2 fin">Útvonal teljesítve ✓</span>')+'</div>'});
-  h+='</div>';
+  h+='</div></details>';
   /* könyvjelzők */
   var bm=[];KS.forEach(function(k){k.leckek.forEach(function(l){if(prog.bm[key(k,l)])bm.push({k:k,l:l})})});
   if(bm.length){h+='<h2 class="sec">Könyvjelzők</h2><div class="bms">'+bm.map(function(x){return '<a class="bm acc-'+esc(x.k.szin)+'" href="#/l/'+esc(x.k.id)+'/'+esc(x.l.id)+'">★ '+esc(x.l.cim)+'<span>'+esc(x.k.cim)+'</span></a>'}).join('')+'</div>'}
-  h+='<h2 class="sec">Minden kurzus</h2><div class="cards">';
-  KS.forEach(function(k,i){h+=card(k,i)});
+  h+='<h2 class="sec">Kiemelt kurzusok</h2><div class="cards">';
+  KS.slice(0,6).forEach(function(k,i){h+=card(k,i)});
+  h+='<a class="jump" href="#/learn">Összes kurzus és keresés →</a>';
   h+='</div><div class="tools"><b>Haladás mentése</b><span>A haladás csak ebben a böngészőben él. Mentsd el fájlba, hogy másik eszközön vagy törlés után is megvan.</span><div><button type="button" id="exp">Mentés fájlba</button><button type="button" id="imp">Betöltés fájlból</button><input type="file" id="impf" accept="application/json,.json" hidden></div></div>';
   h+='<div class="note">Saját magyar tananyag: a szövegeket, a jeleneteket és a diagramokat külön írtuk. Oktatási célú összefoglalók, a szolgáltatások működése idővel változhat.</div>';
   main.innerHTML=h;main.querySelectorAll('[data-ward]').forEach(b=>b.onclick=()=>location.hash='/world/'+b.dataset.ward);document.title='SKOLIX — narrált, interaktív leckék magyarul';renderSide();window.scrollTo(0,0);
   $('#exp').onclick=function(){try{var b=new Blob([JSON.stringify(prog)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ai-kurzus-haladas-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('Mentve')}catch(e){toast('A mentés nem sikerült')}};
   $('#imp').onclick=function(){$('#impf').click()};
-  $('#impf').onchange=function(){var f=this.files[0];if(!f)return;if(f.size>2e6){toast('A fájl túl nagy');return}
-    var r=new FileReader();r.onload=function(){try{var data=JSON.parse(r.result);
+  $('#impf').onchange=function(){var thisInput=this,f=this.files[0];if(!f)return;if(f.size>2e6){toast('A fájl túl nagy');return}
+    var r=new FileReader();r.onload=function(){if(!document.contains(thisInput))return;try{var data=JSON.parse(r.result);
       if(!data||typeof data.done!=='object'||!data.done||Array.isArray(data.done))throw Error();
       var v=norm(data);
       /* csak ismert leckékre vonatkozó kulcsokat veszünk át, az adat nem utasítás */
@@ -431,7 +440,7 @@ function review(){
   shuffleOptions();
   var qz=$('#quiz');qz.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b||qz.dataset.d)return;qz.dataset.d=1;var j=+b.dataset.j;
     [].forEach.call(qz.querySelectorAll('.opt'),function(o){var x=Number(o.dataset.j);o.disabled=true;if(x===l.q.h)o.classList.add('ok');else if(x===j)o.classList.add('bad')});
-    var w=qz.querySelector('.why');w.hidden=false;w.tabIndex=-1;w.textContent=(j===l.q.h?'Jó válasz. ':'Nem egészen. ')+l.q.m;w.focus();recQuiz(k,l,j===l.q.h);$('#rn').hidden=false;
+    var w=qz.querySelector('.why');w.hidden=false;w.tabIndex=-1;w.textContent=(j===l.q.h?'Jó válasz. ':'Nem egészen. ')+l.q.m;w.focus();recQuiz(k,l,j===l.q.h);Mastery.record(key(k,l),0,j===l.q.h);$('#rn').hidden=false;
     $('#rn a[data-r]').addEventListener('click',function(ev){ev.preventDefault();review()})})}
 
 function lesson(kid,lid){
@@ -442,7 +451,7 @@ function lesson(kid,lid){
   var h='<article class="lesson acc-' +esc(k.szin)+'"><div class="crumb"><a href="#/">SKOLIX</a> › '+esc(k.cim)+' › '+(i+1)+'. lecke</div><div class="lh"><h1>'+esc(l.cim)+'</h1><button type="button" class="star" id="bm" aria-pressed="'+bm+'" aria-label="Könyvjelző">'+(bm?'★':'☆')+'</button></div><p class="sum">'+esc(l.o)+'</p><div class="player" id="player"></div>';
   h+='<div class="blk script"><h2>A lecke szövege</h2><ol>'+l.s.map(function(s){return '<li>'+(s.c?'<b>'+esc(s.c)+'.</b> ':'')+esc(s.t)+'</li>'}).join('')+'</ol></div>';
   if(l.r&&l.r.length)h+='<div class="blk"><h2>Amit érdemes megjegyezni</h2><ul>'+l.r.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
-  if(l.q)h+='<div class="blk"><h2>Ellenőrző kérdés</h2><div class="quiz" id="quiz"><div class="q">'+esc(l.q.k)+'</div>'+l.q.v.map(function(v,j){return '<button type="button" class="opt" data-j="'+j+'">'+esc(v)+'</button>'}).join('')+'<div class="why" hidden></div></div></div>';
+  h+='<div class="blk"><h2>Tudáspróba</h2><p>Három helyes válasszal teljesíted a leckét. Az első kérdés az ismétlőbe is bekerül.</p><div class="quiz" id="quiz"></div></div>';
   var sug=next||nextUndone(k),nk=null;
   if(!sug){for(var q=1;q<KS.length&&!nk;q++){var kk=KS[(KS.indexOf(k)+q)%KS.length],u=nextUndone(kk);if(u)nk={k:kk,l:u}}}
   h+='<div class="nav2">'+(prev?'<a href="#/l/'+esc(k.id)+'/'+esc(prev.id)+'">← '+esc(prev.cim)+'</a>':'<span></span>')+(next?'<a href="#/l/'+esc(k.id)+'/'+esc(next.id)+'">'+esc(next.cim)+' →</a>':'<a href="#/">Vissza a kezdőlapra</a>')+'</div>';
@@ -452,10 +461,21 @@ function lesson(kid,lid){
   mountPlayer($('#player'),k,l);
   academy.tools(k,l);
   $('#bm').onclick=function(){var on=!prog.bm[key(k,l)];if(on)prog.bm[key(k,l)]=1;else delete prog.bm[key(k,l)];save(prog);this.setAttribute('aria-pressed',on);this.textContent=on?'★':'☆';toast(on?'Könyvjelző felvéve':'Könyvjelző törölve')};
-  shuffleOptions();
-  var qz=$('#quiz');if(qz)qz.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b||qz.dataset.d)return;qz.dataset.d=1;
-    var j=+b.dataset.j;[].forEach.call(qz.querySelectorAll('.opt'),function(o){var x=Number(o.dataset.j);o.disabled=true;if(x===l.q.h)o.classList.add('ok');else if(x===j)o.classList.add('bad')});
-    var w=qz.querySelector('.why');w.hidden=false;w.tabIndex=-1;w.textContent=(j===l.q.h?'Jó válasz. ':'Nem egészen. ')+l.q.m;w.focus();recQuiz(k,l,j===l.q.h)});
+  const host=$('#quiz');
+  $('#player').insertAdjacentHTML('beforebegin','<div class="study45"><button id="jump45">'+(prog.done[key(k,l)]?'✓ Teljesítve · Gyakorlás':'Ezt már tudom · Tudáspróba →')+'</button></div>');
+  $('#jump45').onclick=()=>{
+    if(P?.st.play)$('#player [data-a=play]').click();
+    host.querySelector('.opt:not(:disabled), .next45:not([hidden])')?.focus({preventScroll:true});
+    host.scrollIntoView({block:'start'});
+  };
+  Mastery.mount({host,k,l,esc,recQuiz,toast,complete(){
+    if(prog.done[key(k,l)])return;
+    prog.done[key(k,l)]=1;addDay();save(prog);updProg();renderSide();
+    $('#jump45').textContent='✓ Teljesítve · Gyakorlás';
+    const box=main.querySelector('.done-box');
+    if(box&&sug===l)box.textContent='Ezt a kurzust végigjártad ✓';
+    toast('Lecke teljesítve ✓');
+  }});
   renderSide();window.scrollTo(0,0);
 }
 
@@ -468,7 +488,7 @@ function route(){
   if(academy.has(p[0])){
     stopPlayer();renderSide();academy.open(p);window.scrollTo(0,0);return;
   }
-  if(p[0]==='paths'){if(!$('#paths'))home();$('#paths').focus();$('#paths').scrollIntoView();return}
+  if(p[0]==='paths'){if(!$('#paths'))home();$('#paths').parentElement.open=true;$('#paths').focus();$('#paths').scrollIntoView();return}
   if(p[0]==='l'&&p[1]&&p[2])lesson(p[1],p[2]);else if(p[0]==='ismetles')review();else home();
 }
 window.addEventListener('hashchange',route);
