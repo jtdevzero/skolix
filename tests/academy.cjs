@@ -62,7 +62,7 @@ const fs=require('node:fs');
    }
    assert.match(await p.innerText('#exam'),/helyes válasz/);
  }
- assert.equal(await p.locator('#subject option').count(),45);
+ assert.equal(await p.locator('#subject option').count(),48);
  await p.selectOption('#subject','dunatel');
  await p.waitForFunction(()=>document.querySelector('#exam h2').textContent.includes('/ 12'));
  for(let i=0;i<12;i++){
