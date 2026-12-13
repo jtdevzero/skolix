@@ -88,7 +88,8 @@ const fs=require('node:fs');
    }
    assert.match(await p.innerText('#exam'),/helyes válasz/);
  }
- assert.equal(await p.locator('#subject option').count(),101);
+ assert.deepEqual(await p.locator('#subject option').evaluateAll(options=>options.map(o=>o.value)),
+   await p.evaluate(()=>['',...AK.kurzusok.map(k=>k.id)]));
  await p.selectOption('#subject','dunatel');
  await p.waitForFunction(()=>document.querySelector('#exam h2').textContent.includes('/ 12'));
  for(let i=0;i<12;i++){

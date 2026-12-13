@@ -26,7 +26,7 @@ const {chromium}=require('playwright');
      for(const [hash,sel] of pages){
        await p.goto(u+'#/'+hash);
        await p.waitForSelector(sel);
-       if(version==="3.0"&&hash==="profile")await p.waitForSelector("#pickAll");
+       if(hash==="profile")await p.waitForSelector("#pickAll");
        if(errors.length)throw Error(errors.join(" "));
        await p.evaluate(()=>document.fonts.ready);
        if(version==='4.0.1'&&!hash){
