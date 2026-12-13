@@ -20,6 +20,8 @@ const fs=require('node:fs');
    await p.goto(url+'#/'+hash);
    await p.waitForSelector(sel);
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),hash);
+   const small=await p.evaluate(()=>[...document.querySelectorAll("button,a,summary,input,select")].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>0&&getComputedStyle(e).visibility==="visible"&&(e.offsetHeight<44||e.offsetWidth<44)).slice(0,5).map(e=>[e.textContent.trim().slice(0,20),e.offsetWidth,e.offsetHeight]));
+   assert.deepEqual(small,[],hash+" "+JSON.stringify(small));
  }
  await go('','[id=exp]');
  assert.equal(await p.locator('#dock a').count(),5);
