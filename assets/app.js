@@ -174,7 +174,7 @@ function mountPlayer(host,k,l){
     btn('next').disabled=st.i===S.length-1;
     btn('play').textContent=st.play?'⏸ Szünet':(st.i===S.length-1?'↻ Újra':'▶ Lejátszás');
   }
-  function finish(){if(!prog.done[key(k,l)]){prog.done[key(k,l)]=1;addDay();save(prog);updProg();renderSide();toast('Lecke kész ✓')}}
+  function finish(){if(Object.keys(st.seen).length!==S.length)return;if(!prog.done[key(k,l)]){prog.done[key(k,l)]=1;addDay();save(prog);updProg();renderSide();toast('Lecke kész ✓')}}
   function speakOrWait(){
     var generation=++st.generation;
     clearTimeout(st.t);stopSpeech();if(!st.play)return;
