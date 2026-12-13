@@ -5,6 +5,20 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
  const nav=()=>'<nav class="sx" aria-label="Saját műhely">'+Object.entries(views).map(([id,t])=>'<a href="#/studio/'+esc(id)+'">'+esc(t)+'</a>').join('')+'</nav>';
  function context(k,l){
    const i=k.leckek.indexOf(l);
+   const study=$('.helper');
+   const levels=[
+     ['Kezdő',l.o,l.r[0]],
+     ['Haladó',l.s.find(s=>s.go?.length)?.t||l.s[0].t,l.r.at(-1)],
+     ['Szakértő',l.q.k,l.q.m]
+   ];
+   const method={
+     'Minta':['Négy dobozba válogatunk. A jelzés és az ellenőrzés egyezhet vagy eltérhet.','Ha tíz jelzésből nyolc helyes, a precizitás 80%. Ha közben 16 valódi pozitív volt, a visszahívás 50%.','Vizsgáld külön a hibaköltséget és az osztályok arányát. Nulla jelzésnél a precizitás nevezője nulla, ilyenkor jelöld a mutatót nem értelmezhetőnek.'],
+     'Forrás':['Gondolj egy tízfős kisbuszra. A tizenegyedik utas miatt újabb út kell.','23 elemhez tízes csomagokkal három kérés kell. Két dolgozónál az egyik kettőt, a másik egyet kezel.','A modellben a csomagok azonos idejűek. Mérj újra, ha van indulási költség, változó hálózati késés vagy közös erőforrás.'],
+     'Kulcs':['Egy névjegyhez két telefonszám is tartozhat. A kapcsolás után a név kétszer jelenhet meg.','Három bal kulcsra rendre 0, 1, 2 találat érkezik. A belső illesztés 3, a bal külső 4 sort ad.','Ellenőrizd a kulcsok számosságát az illesztés előtt és után. A DISTINCT elfedhet duplikációt, és valódi, azonos értékű tételeket is összevonhat.'],
+     'Terv':['A végösszeg két okból változhat. Több egységet veszel vagy más lesz az egységdíj.','10 × 5 helyett 12 × 6 a tény. Az 50 és 72 közötti híd a 12 × 5 = 60. A két hatás 10 és 12.','A 2 × 1 kölcsönhatás már szerepel a ténymennyiségen számolt díjhatásban. Ha még egyszer hozzáadod, a bontás nem egyezik a teljes eltéréssel.']
+   };
+   const tip=k.id.startsWith('muhely-')?method[l.n[0][1]]:null;
+   study.insertAdjacentHTML('beforebegin','<details class="pane levels"><summary>Magyarázat három szinten</summary>'+levels.map(([t,a,b],i)=>'<details><summary>'+esc(t)+'</summary><p>'+esc(tip?.[i]||a)+'</p><p>'+esc(b)+'</p></details>').join('')+'</details>');
    const prev=i&&items.find(x=>x.l===k.leckek[i-1]);
    $('.helper').insertAdjacentHTML('afterend','<div class="sx">'+(prev?link(prev,'Előzmény · '+prev.l.cim):'')+'<a href="#/studio/plan">Saját terv</a></div>');
  }
@@ -68,7 +82,7 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
  function plan(){
    const sets=groups();
    const weak=items.filter(x=>prog.quiz[x.id]?.b===0);
-   const choices=[...weak,...sets.map(g=>g.find(x=>!prog.done[x.id])).filter(Boolean)].slice(0,5);
+   const choices=[...new Set([...weak,...sets.map(g=>g.find(x=>!prog.done[x.id])).filter(Boolean)])].slice(0,5);
    main.insertAdjacentHTML('beforeend',panel('Mai ötös','<p>Először a legutóbb elrontott kérdések, utána a következő befejezetlen leckék.</p><div id="queue">'+choices.map(x=>link(x)).join('')+'</div><button class="answer" id="assess">Gyors szintfelmérés · 5 kérdés</button><div id="probe"></div>')+
      panel('Tudástérkép','<p>Helyes válaszok aránya az eddigi próbákból. A szürke mező még mérésre vár.</p><div class="heat">'+sets.map(g=>{
        const qs=g.map(x=>prog.quiz[x.id]).filter(Boolean);

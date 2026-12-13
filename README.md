@@ -1,6 +1,6 @@
 # SKOLIX
 
-60 kurzus · 500 lecke · 15 útvonal · 15 helyi szimuláció. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
+100 kurzus · 1030 lecke · 24 útvonal · 15 szimuláció és 10 kétlépcsős labor. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
 
 Narrált, jelenetekre bontott interaktív leckék magyarul: LLM-ek, agentek, memória, MCP, RAG, rendszertervezés. Minden lecke egy animált diagram, amelyen a kérések és adatok vándorolnak az elemek között, közben magyar narráció és felirat vezeti végig a folyamatot.
 
@@ -53,3 +53,11 @@ A kezdőlap öt szakmai épülete és a mentor billentyűzettel is elérhető. A
 - `#/builder` a számlázási folyamat öt lépésének összeállítására szolgál. A három mintakód egy pozitív, egy nulla összegű és egy hiányzó rekordot modellez. Az átadás csak helyi szimuláció.
 
 A korábbi tartalom mellett az új kurzusokat is szakmai lektorálással érdemes tovább finomítani. Az automatizált próbák a működést és az adatszerkezetet ellenőrzik.
+
+## 2.5 · Tanulási terv és gyakorlótér
+
+A kezdőlapról elérhető a terv (`#/studio/plan`), a tíz számolólabor (`#/studio/work`) és a portfólió (`#/studio/shelf`). Az öt kérdéses gyorsfelmérés az aktuális tervet rendezi át, az ismétlési állapotot nem írja felül. A hőtérkép a tartós kvízelőzményeket használja. Az előzménylink a kurzus sorrendjét követi. A korábbi leckék három szintje a meglévő anyagból válogat, a számítási módszerek külön szerkesztett magyarázatot is kapnak.
+
+Az új 40 kurzusban 40 bevezető döntés és 490 kapcsolódó számítási feladat szerepel. A négy közös módszer a besorolás, a kötegelés, a táblák illesztése és a terv–tény bontás. A feladatok kitalált adatokkal működnek. A szakmai lektorálás még nyitott.
+
+A profil teljes mentése külön `skolix-full-1` fájlt készít. Importkor megerősítés után a helyi adatokat a fájl tartalmára cseréli. Előtte mentsd el az aktuális állást. A régi haladási fájl és a jegyzetexport változatlan. A játékban a laboronként legutóbb megoldott feladatok helyi kulcsa `skolix-projects`. A játszótér ideiglenes tanítópéldái nem kerülnek mentésbe.

@@ -254,6 +254,12 @@ function mountPlayer(host,k,l){
 /* ---------- oldalak ---------- */
 function find(kid,lid){for(var i=0;i<KS.length;i++){if(KS[i].id===kid){for(var j=0;j<KS[i].leckek.length;j++)if(KS[i].leckek[j].id===lid)return {k:KS[i],l:KS[i].leckek[j],i:j}}}return null}
 function kdone(k){var n=0;k.leckek.forEach(function(l){if(prog.done[key(k,l)])n++});return n}
+function sideLinks(k,ls,cur){
+  var h='';
+  ls.forEach(function(l){var d=prog.done[key(k,l)];
+      h+='<a href="#/l/'+esc(k.id)+'/'+esc(l.id)+'" class="'+(d?'done ':'')+(cur[2]===k.id&&cur[3]===l.id?'on':'')+'"><span class="ck">'+(d?'✓':'')+'</span><span>'+esc(l.cim)+'</span></a>'});
+  return h;
+}
 function renderSide(){
   var q=(side.dataset.q||'').toLowerCase(),cur=location.hash.split('/');
   var h='<a class="home-link'+(!cur[1]?' on':'')+'" href="#/">⌂ Kezdőlap</a><a class="home-link'+(cur[1]==='ismetles'?' on':'')+'" href="#/ismetles">↻ Ismétlés</a><input class="search" id="q" type="search" placeholder="Lecke keresése…" aria-label="Lecke keresése" value="'+esc(side.dataset.q||'')+'">';
@@ -262,14 +268,20 @@ function renderSide(){
     var ls=k.leckek.filter(function(l){return !q||l.cim.toLowerCase().indexOf(q)>=0});
     if(q&&!ls.length)return;
     h+='<div class="kur acc-'+esc(k.szin)+(open?' open':'')+'" data-k="'+esc(k.id)+'"><button type="button" aria-expanded="'+open+'"><span class="num">'+(ki+1)+'</span><span class="mt">'+esc(k.cim)+'<br><span class="mp">'+kdone(k)+' / '+k.leckek.length+' lecke</span></span><span class="chev">▶</span></button><div class="lv">';
-    ls.forEach(function(l){var d=prog.done[key(k,l)];
-      h+='<a href="#/l/'+esc(k.id)+'/'+esc(l.id)+'" class="'+(d?'done ':'')+(cur[2]===k.id&&cur[3]===l.id?'on':'')+'"><span class="ck">'+(d?'✓':'')+'</span><span>'+esc(l.cim)+'</span></a>'});
+    if(open)h+=sideLinks(k,ls,cur);
     h+='</div></div>'});
   side.innerHTML=h;
   var qi=$('#q');qi.addEventListener('input',function(){side.dataset.q=qi.value;var pos=qi.selectionStart;renderSide();var n=$('#q');n.focus();n.setSelectionRange(pos,pos)});
 }
 side.addEventListener('click',function(e){
-  var b=e.target.closest('.kur>button');if(b){b.setAttribute('aria-expanded',String(b.parentNode.classList.toggle('open')));return}
+  var b=e.target.closest('.kur>button');if(b){
+    const row=b.parentNode,list=row.querySelector('.lv');
+    if(!list.childElementCount){
+      const k=KS.find(c=>c.id===row.dataset.k);
+      list.innerHTML=sideLinks(k,k.leckek,location.hash.split('/'));
+    }
+    b.setAttribute('aria-expanded',String(row.classList.toggle('open')));return
+  }
   if(e.target.closest('a'))closeMenu()});
 function closeMenu(){side.classList.remove('open');$('#scrim').classList.remove('on');$('#menu-btn').setAttribute('aria-expanded','false')}
 $('#menu-btn').onclick=function(){var o=side.classList.toggle('open');$('#scrim').classList.toggle('on',o);this.setAttribute('aria-expanded',o)};

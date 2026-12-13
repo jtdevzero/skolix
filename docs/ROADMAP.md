@@ -6,7 +6,7 @@ Az első önálló ág a stabil motort, a tananyagot, az izometrikus rajzolást 
 
 ## Tartalmi cél
 
-A 100 kurzushoz és 1030 leckéhez még 40 kurzus és 530 lecke hiányzik. A következő szerkesztési körök javasolt témái a vállalati AI, az adatelemzés, a kontrollerek munkája, a távközlés, az ERP és a szoftvertervezés. Minden új blokkhoz önálló tanulási cél, ellenőrizhető példa, saját diagram, indokolt megoldás és szerkesztői ellenőrzés szükséges. A meglévő 500 leckénél is hátravan a teljes szakmai lektorálás.
+A 100 kurzus és 1030 lecke számszerű célját a 2.5 elérte. Az új anyag 40 döntést és 490 kapcsolódó számítási gyakorlatot tartalmaz. A következő szerkesztési körök javasolt témái a vállalati AI, az adatelemzés, a kontrollerek munkája, a távközlés, az ERP és a szoftvertervezés. Minden új blokkhoz önálló tanulási cél, ellenőrizhető példa, saját diagram, indokolt megoldás és szerkesztői ellenőrzés szükséges. A meglévő 1030 leckénél is hátravan a teljes szakmai lektorálás.
 
 ## Fejlesztési sorrend
 
