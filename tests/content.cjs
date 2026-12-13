@@ -61,3 +61,13 @@ for(const k of AK.kurzusok)for(const l of k.leckek){
   }
 }
 console.log('Egyedi kérdésszövegek',bank.size);
+require('../assets/guide.js');
+const sources=new Set();
+for(const k of AK.kurzusok)for(const l of k.leckek){
+ const row=Guide45.topic(k,l);
+ assert(row&&row.length===6,k.id);
+ const html=Guide45.extra(k,l,String);
+ assert(html.includes('<code>https://')&&!html.includes('href="https://'),k.id);
+ sources.add(row[1]);
+}
+console.log('Témaszintű hivatkozások',sources.size);
