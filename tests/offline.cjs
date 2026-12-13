@@ -1,6 +1,6 @@
 const http=require('node:http'),path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
 const server=http.createServer((req,res)=>{
- const file=req.url==='/skolix/'?'index.html':req.url.slice(8);
+ const file=req.url==='/skolix/'?'index.html':req.url.slice(8).split('?')[0];
  if(!req.url.startsWith('/skolix/')||!/^([\w-]+\/)?[\w-]+\.\w+$/.test(file)){res.writeHead(404).end();return}
  fs.readFile(path.join(__dirname,'..',file),(err,data)=>{
  if(err){res.writeHead(404).end();return}

@@ -14,7 +14,7 @@ const fs=require('node:fs');
  await p.route('**/*',r=>{
    const u=r.request().url();
    if(!u.startsWith(url)){errors.push(u);return r.abort()}
-   return r.fulfill({path:path.join(__dirname,'..',u.slice(url.length)||'index.html')});
+   return r.fulfill({path:path.join(__dirname,'..',u.slice(url.length).split('?')[0]||'index.html')});
  });
  async function go(hash,sel){
    await p.goto(url+'#/'+hash);
