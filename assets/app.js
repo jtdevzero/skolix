@@ -370,10 +370,10 @@ function home(){
     '<h1>'+(start||chosen?'Innen <em>folytasd</em>':'Indulj <em>felfedezni!</em>')+'</h1>'+
     '<div class="art">'+academy.universe.preview()+'</div>'+
     '<p><strong>'+esc(first.l.cim)+'</strong><br>'+esc(first.k.cim)+' · '+first.l.s.length+' jelenet</p>';
-  h+='<div class="launch"><a href="#/l/'+esc(first.k.id)+'/'+esc(first.l.id)+'">▶ '+(start||chosen?(D===T?'Újranézem':'Folytatás'):'Első lecke')+'</a><a href="#/studio/plan">Mai terv →</a></div>';
+  h+='<div class="launch"><a href="#/l/'+esc(first.k.id)+'/'+esc(first.l.id)+'">▶ '+(start||chosen?(D===T?'Újranézem':'Folytatás'):'Első lecke')+'</a><a href="#/orbit">Mai terv →</a></div>';
   h+='<div class="stats"><div><b>'+KS.length+'</b><span>kurzus</span></div><div><b>'+T+'</b><span>lecke</span></div><div><b>'+D+'</b><span>kész</span></div><div><b>'+sn+'</b><span>napos sorozat</span></div></div></div>';
   h+='<nav class="daily" aria-label="Napi gyakorlás"><a href="#/ismetles">'+(du.length?du.length+' ismétlés':'Ismétlés')+'</a><a href="#/world">Tudásváros</a><a href="#/forge">Műhely</a></nav>';
-  h+=academy.campus.menu()+academy.studio.nav();
+  h+=academy.orbit.menu()+academy.campus.menu()+academy.studio.nav();
   h+='<a class="feature" href="#/riport">'+PX.island('chart','t','target')+'<span><small>RIPORTMŰHELY</small><b>Mentsd meg a havi riportot!</b><span>3 hónap · 3 döntés havonta</span></span><strong aria-hidden="true">→</strong></a>';
   h+=academy.shortcuts();
   var act='';

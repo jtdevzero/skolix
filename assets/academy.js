@@ -258,10 +258,12 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    memo.oninput=()=>{try{const notes=readNotes();if(memo.value.trim())notes[id]=memo.value;else delete notes[id];localStorage.setItem(noteKey,JSON.stringify(notes));$('#saveNote').textContent='Helyben mentve, a haladásfájltól külön.'}catch{$('#saveNote').textContent='A jegyzet mentése sikertelen.'}};
  }
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cinema'))$('#focusmode').click()});
+ const orbit=window.Orbit({main,items,prog,esc,link});
  const universe=window.Universe({main,items,prog,esc,link,panel});
  const studio=window.Studio({main,items,prog,esc,link,panel,toast});
  const routes={riport:()=>window.SkolixReport(main,esc),learn,atlas,profile,library,quest:()=>challenge(false),exams:p=>challenge(true,p[1]),labs:p=>window.SkolixLabs(main,esc,p[1]),stories:()=>window.SkolixStories(main,esc,items,link)};
  function open(p){
+   if(orbit.has(p[0]))return orbit.open(p);
    if(universe.has(p[0]))return universe.open(p);
    if(p[0]==='studio')return studio.open(p[1]);
    if(Object.hasOwn(campus.names,p[0]))return campus.open(p);
@@ -272,7 +274,8 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    routes[p[0]](p);
    if(['labs','atlas','profile'].includes(p[0]))main.querySelector('h1').insertAdjacentHTML('afterend',universe.door());
    if(['learn','labs','profile'].includes(p[0]))main.querySelector('h1').insertAdjacentHTML('afterend',studio.nav());
+   if(["profile","learn","labs"].includes(p[0]))main.querySelector("h1").insertAdjacentHTML("afterend",orbit.menu());
    if(p[0]==='profile')studio.backup();
  }
- return {universe,studio,campus,nav,tools,shortcuts,open,has:id=>universe.has(id)||id==='studio'||Object.hasOwn(routes,id)||Object.hasOwn(campus.names,id)};
+ return {orbit,universe,studio,campus,nav,tools,shortcuts,open,has:id=>orbit.has(id)||universe.has(id)||id==='studio'||Object.hasOwn(routes,id)||Object.hasOwn(campus.names,id)};
 };
