@@ -45,3 +45,18 @@
 .rail i{display:block;height:100%;position:absolute}
 .positive{left:50%;background:#007553}
 .negative{right:50%;background:#97143e}
+.lens,.recall{overflow-wrap:anywhere}
+.lens button,.lens select{min-width:44px;min-height:44px;padding:8px;margin:4px 0;color:#0647b5;border:1px solid #94a3b8;border-radius:10px;font:inherit;background:#f8fafc;max-width:100%;overflow-wrap:anywhere}
+.lens select,.lens progress{display:block;width:100%;accent-color:#007553}
+.lens svg{display:block;max-width:300px;width:100%;margin:auto}
+.timeline3,.branch3{border-left:3px solid #0647b5;padding-left:14px;list-style:none}
+.branch3 button{display:block;margin-left:10px;max-width:calc(100% - 12px)}
+.matrix3{overflow:auto}
+.matrix3 table{width:100%;text-align:center}
+.matrix3 td,.matrix3 th{padding:7px}
+.matrix3 .hot{background:#e2e8f0;color:#0647b5;font-weight:bold}
+.legend3,.hist3,.sequence3{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.hist3 i{display:block;background:#007553;margin:5px;border-radius:4px 4px 0 0}
+.key3{border-left:7px solid;padding-left:8px}
+.sequence3{align-items:center;border-bottom:1px solid #94a3b8}
+.sequence3 span{color:#97143e;font-weight:700}
