@@ -38,3 +38,12 @@ for (const k of AK.kurzusok) {
 for(const u of AK.utak) for(const id of u.k) assert(courses.has(id),id);
 assert(ids.size>=1200&&courses.size>=120);
 console.log({courses:courses.size,lessons:ids.size,scenes,moves});
+const lessons=AK.kurzusok.flatMap(k=>k.leckek);
+assert.equal(new Set(lessons.map(l=>l.cim)).size,lessons.length);
+assert.equal(new Set(lessons.map(l=>l.mod)).size,15);
+for(const [mode,[,places]] of Object.entries(AK.dontesModok)){
+  assert(lessons.some(l=>l.mod===mode));
+  for(const [i,[row,col]] of places.entries()){
+    assert(!places.slice(i+1).some(([r,c])=>r===row&&(!col||!c||col===c)),mode);
+  }
+}

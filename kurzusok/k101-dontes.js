@@ -65,17 +65,17 @@ Kimaradt mérés|Szerdán leállt a mérő. Mit mutass az idősoron becslés né
 Közös lépték|Két régió kisméretű ábráin az értékeket közvetlenül hasonlítják össze. Mi legyen azonos?|Tengelyhatárok|A maximum helye|Közös léptéknél azonos magasság azonos mennyiséget jelent.
 #terv|Controlling eltéréshíd|bridge|Költség
 Árhatás|A tény 40 darab, az egységár 5-ről 7-re nőtt. Mennyi az árhatás ténymennyiségen?|80|2|Az egységenkénti 2 többlet mind a 40 darabon megjelenik.
-Volumenhatás|A terv 50, a tény 44 darab. A tervár 3. Mennyi a volumenhatás terváron?|−18|18|A tényből vond le a tervet. A hat darabos csökkenés hárommal szorozva mínusz tizennyolc.
+Volumenhatás terváron|A terv 50, a tény 44 darab. A tervár 3. Mennyi a volumenhatás terváron?|−18|18|A tényből vond le a tervet. A hat darabos csökkenés hárommal szorozva mínusz tizennyolc.
 Fix díj|A szerződés havonta 80 egység átalányt ír elő. Fele annyi használat mellett mekkora az átalány?|80|40|A fix rész a megadott időszakra jár. Csak a használatarányos elem változna.
-Fajlagos költség|120 egység költséghez 30 lezárt ügy tartozik. Mennyi jut egy ügyre?|4|90|Az azonos időszak teljes költségét oszd el a lezárt ügyek számával.
+Egy lezárt ügy költsége|120 egység költséghez 30 lezárt ügy tartozik. Mennyi jut egy ügyre?|4|90|Az azonos időszak teljes költségét oszd el a lezárt ügyek számával.
 Maradék a hídban|A teljes növekmény 50, az árhatás 18, a volumenhatás 25. Mennyi maradt magyarázat nélkül?|7|43|A két nevesített hatás együtt 43. A fennmaradó hét egységet külön egyeztesd.
 Százalékpont|A hibaarány 8 százalékról 6 százalékra esett. Hány százalékpont a csökkenés?|2|25|A két arány különbsége két százalékpont. A kiinduló értékhez viszonyított csökkenés 25 százalék.
 #becsles|Előrejelzés visszamérése|timeline|Idősor
 Gördülő átlag|Az utolsó három hónap 6, 9 és 15. Mi a háromhavi egyszerű átlag?|10|15|A három érték összege 30. Egyenlő súlyozásnál hárommal osztunk.
 Utolsó érték modell|Áprilisban 42, májusban 39 ügy volt. Mit jósol júniusra az utolsó érték szabálya?|39|42|A legfrissebb ismert állapotot viszi tovább. Ez egyszerű viszonyítási alap.
 Időrendi teszt|Decemberre készítesz október végi előrejelzést. Melyik adat maradjon ki a bemenetből?|Novemberi tény|Szeptemberi tény|A novemberi tény október végén még ismeretlen. Használata túl kedvező tesztet adna.
-Előjeles hiba|A tény 86, a becslés 90. Mennyi a tény mínusz becslés?|−4|4|A negatív különbség ebben a definícióban túlbecslést jelez.
-Abszolút hiba|Két előjeles hiba −6 és 2. Mennyi a MAE?|4|−2|Az abszolút értékek 6 és 2. Átlaguk négy, így az ellentétes irányok nem oltják ki egymást.
+A túlbecslés előjele|A tény 86, a becslés 90. Mennyi a tény mínusz becslés?|−4|4|A negatív különbség ebben a definícióban túlbecslést jelez.
+Két becslés átlagos abszolút hibája|Két előjeles hiba −6 és 2. Mennyi a MAE?|4|−2|Az abszolút értékek 6 és 2. Átlaguk négy, így az ellentétes irányok nem oltják ki egymást.
 Nulla tényleges érték|Egy hónapban egyetlen rendelés sem volt. Melyik hibamérték marad értelmezhető erre a hónapra?|Abszolút hiba|Szokásos MAPE|A százalékos hiba nevezője nulla lenne. Az abszolút eltéréshez nincs szükség osztásra.
 Éves szezon|Minden decemberben kiugró a forgalom. Melyik az éves szezonális naiv decemberi becslés?|Tavaly december|Idei november|Az éves ciklus azonos helyén álló megfigyelés adja az alapot.
 #rendeles|Belső rendelések gyakorlata|bridge|Elszámolás
@@ -87,10 +87,10 @@ Keret maradványa|A belső szabály a 300-as keretből a 180 tényt és a 40 nyi
 Lezárási lista|Egy rendelésen még függő tétel van. Mi legyen az első lépés a végleges lezárás előtt?|Tétel egyeztetése|Maradvány elrejtése|Keresd meg a tétel gazdáját és bizonylatát. A státuszváltás előtt dokumentáld a rendezést.
 #szamla|Számlaegyeztető iroda|join|Bizonylat
 Azonos számlaszám|Két szállító is kiállította az A12 számlát. Mivel kezdd az egyezés vizsgálatát?|Szállító és számlaszám|Csak számlaszám|A számozás szállítónként ismétlődhet. Ellenőrizd az évet és az összeget is.
-Részszállítás|100 egységből 70 érkezett, 90 szerepel a számlán. Mennyi a jelenleg nem igazolt mennyiség?|20|30|A számlázott és az átvett mennyiség különbségét keresed. A rendelésből még hiányzó 30 más kérdés.
+Részszállítás és számlázás|100 egységből 70 érkezett, 90 szerepel a számlán. Mennyi a jelenleg nem igazolt mennyiség?|20|30|A számlázott és az átvett mennyiség különbségét keresed. A rendelésből még hiányzó 30 más kérdés.
 Egységátváltás|Három karton érkezett, kartononként tizenkét darabbal. Hány darabbal egyeztesd a számlát?|36|15|A kartonszámot szorozd a csomagmérettel. Az összehasonlítás azonos mértékegységet igényel.
 Jóváírás|Egy 95 pontos számlához 15 pontos jóváírás érkezik. Mennyi a fennmaradó összeg?|80|110|A jóváírás csökkenti a követelést. Az eredeti bizonylathoz kapcsolva kezeld.
-Tűréshatár|A belső szabály legfeljebb 2 pont eltérést enged. A különbség pontosan 2. Belefér?|Igen|Nem|A legfeljebb szó az egyenlőséget is tartalmazza. A hárompontos eset már kivétel lenne.
+A tűréshatár széle|A belső szabály legfeljebb 2 pont eltérést enged. A különbség pontosan 2. Belefér?|Igen|Nem|A legfeljebb szó az egyenlőséget is tartalmazza. A hárompontos eset már kivétel lenne.
 Devizák keverése|A két összeg pénzneme különbözik. Mit rögzíts az összesítéshez?|Átváltási szabályt|Azonos tizedesszámot|A célpénznem, az árfolyam forrása és az árfolyamnap együtt teszi megismételhetővé az átváltást.
 Párosítatlan sor|A számla beérkezett, a rendelésazonosító hiányzik. Mi őrzi meg a nyomot?|Kivétellista|Belső illesztés önmagában|A kizárólag egyező sorokra épülő riportból a hiány eltűnne. A nyitott tételeket külön add át.
 #telco|Telekom forgalom és díjazás|pipeline|Forgalom
@@ -100,7 +100,7 @@ Napi záróhatár|Egy esemény éjfél előtt történt, másnap érkezett be. E
 Csomagváltás|A díj délben változik. Melyik mező kell a délelőtti hívás besorolásához?|Esemény időpontja|Riport neve|A díjszabás érvényességi intervallumát a hívás idejével vesd össze a példában.
 Ismételt rekord|Két azonos hosszú hívás eltérő eseményazonosítóval érkezik. Elég az időtartam a törléshez?|Nem|Igen|Külön hívásoknak lehet azonos a hosszuk. A forrás által garantált eseménykulcsot vizsgáld.
 Kedvezmények sorrendje|100 pontból előbb 20 pontot, majd a maradék 10 százalékát vonják le. Mi a végeredmény?|72|70|A második kedvezmény alapja 80. Ebből nyolcat kell levonni.
-#ugyfel|Ügyfélszolgálati sorok|queue|Ügyek
+#ugyfel|Ügyfélszolgálati sorok|brief|Ügyek
 Sor eleje|Érkezési sorrendben A, B és C vár, prioritás nincs. Ki következik FIFO esetén?|A|C|A legrégebben érkezett ügyet veszik elő. A legújabb a sor végére kerül.
 Műszakváltás|A nyitó sor 12 ügy. Érkezik 9 és lezárnak 14 ügyet. Mi marad?|7|5|A nyitóállományhoz add a beérkezést, majd vond le a lezárásokat.
 Első reakció|09:10-kor nyílik a jegy, 09:25-kor jön az első válasz, 10:00-kor a megoldás. Mennyi a reakcióidő?|15 perc|50 perc|Az első válaszig eltelt időt mérjük. A teljes megoldás ideje ettől eltér.
@@ -138,7 +138,7 @@ Számláló újraindul|A kumulált mérő 990 után 3-at mutat. Mit ellenőrizz 
 Egyenetlen időköz|Egy érték 1 órán át 10, majd 3 órán át 30. Mennyi az idővel súlyozott átlag?|25|20|Az érték és idő szorzatainak összege száz. Négy órával osztva huszonötöt kapsz.
 Dupla határpont|Az első ablak [9,10), a következő [10,11). Melyikbe tartozik pontosan 10 óra?|A másodikba|Mindkettőbe|A jobb szélt kizáró intervallumok közös határpontja csak egyszer számít.
 Késleltetett mérő|A szenzor ötpercenként mér, de óránként küld. Mennyi mérés várható egy teljes órában?|12|60|Hatvan percet ötperces szakaszokra osztva tizenkét mérés adódik. A küldések száma ettől független.
-#munka|Folyamatszervezés|queue|Feladat
+#munka|Folyamatszervezés|brief|Feladat
 Folyamatban lévő munka|A csapat egyszerre legfeljebb négy ügyön dolgozik. Három aktív. Hány újat vehet fel?|1|4|A négyes korlát az összes párhuzamos munkára vonatkozik. A már aktív ügyeket vond le.
 Várakozás költsége|Egy feladat hat órát vár és két órán át dolgoznak rajta. Mennyi az átfutási idő?|8 óra|2 óra|Az átfutás a várakozást is magában foglalja. A két óra csak az aktív munka.
 Sorban álló jóváhagyás|A munka elkészült, a jóváhagyó szabadságon van. Mit jelezzen a tábla?|Blokkolt állapotot|Befejezést|A kiadás feltétele még hiányzik. A blokkolás oka és felelőse segíti a megoldást.
@@ -157,7 +157,7 @@ Két ténytábla|Egy termékhez két eladás és három visszáru tartozik. Hán
 // A lejátszó ugyanebből a leírásból olvassa a csomópontok helyét és a mód nevét.
 // Sor, oszlop. A nulla teljes szélességű elemet jelent.
 AK.dontesModok={
- brief:['Utasításterv',[[1,0],[2,1],[2,2],[3,0],[4,0]],'Elvárás'],
+ brief:['Döntési terv',[[1,0],[2,1],[2,2],[3,0],[4,0]],'Elvárás'],
  evidence:['Forráspróba',[[1,0],[2,1],[2,2],[3,1],[3,2]],'Bizonyíték'],
  pipeline:['Adatút',[[1,1],[1,2],[2,2],[2,1],[3,0]],'Szűrő'],
  join:['Illesztés',[[2,0],[1,1],[1,2],[3,1],[3,2]],'Egyezés'],
@@ -167,7 +167,6 @@ AK.dontesModok={
  compare:['Összevetés',[[1,0],[2,1],[2,2],[3,2],[3,1]],'Mérce'],
  bridge:['Eltéréshíd',[[2,1],[1,1],[1,2],[2,2],[3,0]],'Egyeztetés'],
  timeline:['Időrend',[[1,0],[2,0],[3,0],[4,0],[5,0]],'Időablak'],
- queue:['Várósor',[[1,0],[2,1],[2,2],[3,0],[4,0]],'Kiszolgálás']
 };
 const ids=[];
 for(const group of cases){
