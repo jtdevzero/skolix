@@ -44,8 +44,7 @@ var motion=matchMedia('(prefers-reduced-motion: reduce)'),reduce=motion.matches;
 motion.addEventListener('change',function(e){
   reduce=e.matches;
   if(P)P.paint();
-  var art=$('.hero .art');
-  if(art)art.outerHTML=heroArt();
+
 });
 
 // Két oszlop, a folyamat kígyózik, a ciklus a bal ágon indul lefelé.
@@ -267,41 +266,7 @@ function ring(d,t,c){var r=15,L=2*Math.PI*r,f=t?d/t:0;
   return '<svg class="ring" viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><circle cx="20" cy="20" r="'+r+'" fill="none" stroke="#e2e8f0" stroke-width="4"/><circle cx="20" cy="20" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(f*L).toFixed(1)+' '+L.toFixed(1)+'" transform="rotate(-90 20 20)"/></svg>'}
 function card(k,i){var d=kdone(k),n=k.leckek.length,first=k.leckek.filter(function(l){return !prog.done[key(k,l)]})[0]||k.leckek[0],kd=PX.kindOfCourse(k);
   return '<a class="card acc-' +esc(k.szin)+'" href="#/l/'+esc(k.id)+'/'+esc(first.id)+'"><div class="ch"><span class="cic">'+PX.svg(PX.courseIcon(k),kd,4,'pxi')+'</span><h3>'+esc(k.cim)+'</h3></div><p>'+esc(k.leiras)+'</p>'+PX.bar(d,n,(PX.KC[kd]||PX.KC.x).a)+'<div class="meta">'+n+' lecke · '+d+' kész'+(d===n?' ★':'')+'</div></a>'}
-function heroArt(){
-  var h='<svg class="art" viewBox="0 0 400 258" role="img" aria-label="Az üzenet a felhasználótól az agenten át az eszközökig jut.">';
-  // Rombusz alakú térkép, külön szinteken a hálózat és a szolgáltatások.
-  h+='<path d="M8 134L200 38 392 134V146L200 242 8 146Z" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>';
-  h+='<path d="M8 134L200 38 392 134 200 230Z" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>';
-  for(var i=1;i<12;i++){
-    var t=i*16;
-    h+='<path d="M'+(8+t)+' '+(134-t/2)+'l192 96M'+(8+t)+' '+(134+t/2)+'l192 -96" stroke="#cbd5e1" fill="none"/>';
-  }
-  var route='M70 135L130 105 205 143 270 110 327 139';
-  h+='<path d="'+route+'" stroke="#1746a2" stroke-width="4" fill="none" stroke-dasharray="6 4"/>';
-  h+='<path d="M202 143L150 170 204 196 264 166" stroke="#006b4f" stroke-width="4" fill="none" stroke-dasharray="6 4"/>';
-  function tower(x,y,r,z,color,icon,kind){
-    h+='<g transform="translate('+x+' '+y+')" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round">';
-    h+='<path d="M0 5l'+r+' '+r/2+' 0 '+(-z)+' '+(-r)+' '+(-r/2)+'Z" fill="'+color+'"/>';
-    h+='<path d="M0 5l-'+r+' '+r/2+' 0 '+(-z)+' '+r+' '+(-r/2)+'Z" fill="#e2e8f0"/>';
-    h+='<path d="M-'+r+' '+(5+r/2-z)+'l'+r+' '+(-r/2)+' '+r+' '+r/2+' -'+r+' '+r/2+'Z" fill="#f8fafc"/>';
-    h+='<path d="M-'+r+' '+(5+r/2-z)+'v'+z+'l'+r+' '+r/2+' '+r+' -'+r/2+'v-'+z+'l-'+r+' '+r/2+'Z" fill="'+color+'"/>';
-    h+='<path d="M0 '+(5+r-z)+'v'+z+'l'+r+' -'+r/2+'v-'+z+'Z" fill="#f8fafc" fill-opacity=".4"/>';
-    for(var j=7;j<z-2;j+=9)h+='<path d="M-'+(r-5)+' '+(5+r/2-z+j+2)+'l'+(r-10)+' '+(r/2-5)+'" stroke="#f8fafc" stroke-width="3" stroke-dasharray="4 3"/>';
-    var size=r>=38?4:2;
-    h+='<g stroke="none" shape-rendering="crispEdges">'+PX.rects(icon,kind,size,-6*size,5+r/2-z-10*size)+'</g></g>';
-  }
-  tower(132,81,27,34,'#881337','db','s');
-  tower(269,82,30,44,'#1746a2','server','u');
-  tower(70,128,24,16,'#1746a2','person','u');
-  tower(201,105,42,42,'#006b4f','robot','a');
-  tower(328,127,24,19,'#881337','plug','s');
-  tower(201,183,25,16,'#1746a2','doc','u');
-  [[103,118],[293,149],[163,72],[243,183]].forEach(function(p){
-    h+='<g transform="translate('+p[0]+' '+p[1]+')"><path d="M0 0V-13" stroke="#334155" stroke-width="4"/><path d="M-7 -8V-20H-4V-25H4V-20H7V-8Z" fill="#006b4f"/><path d="M-4 -18V-10" stroke="#d4a017" stroke-width="3"/></g>';
-  });
-  var motionPath=reduce?'<g transform="translate(103 88)">':'<g><animateMotion dur="5s" repeatCount="2" fill="freeze" path="M70 96L130 66 205 104 270 71 327 100"/>';
-  return h+motionPath+PX.rects('mail','t',2,-12,-12)+'</g></svg>';
-}
+function heroArt(){return academy.campus.city()}
 function byId(id){for(var i=0;i<KS.length;i++)if(KS[i].id===id)return KS[i];return null}
 function nextUndone(k){return k.leckek.filter(function(l){return !prog.done[key(k,l)]})[0]}
 function home(){
@@ -315,10 +280,18 @@ function home(){
       if(pending){first={k:candidate,l:pending};break}
     }
   }
-  var h='<div class="hero"><div class="eyebrow">SKOLIX / '+(start?'TANULÁSI NAPLÓ':'INTERAKTÍV LECKÉK')+'</div><h1>'+(start?'Innen <em>folytasd</em>':'Hogyan működik <em>az AI?</em>')+'</h1>'+heroArt()+'<p>'+(start?esc(first.l.cim):'Kövesd az üzenetet az első kérdéstől a válaszig. Aztán próbáld ki egy saját feladaton.')+'</p>';
-  h+='<div class="launch"><a href="#/l/'+esc(first.k.id)+'/'+esc(first.l.id)+'">▶ '+(start?(D===T?'Újranézem':'Folytatás'):'Első lecke')+'</a><a href="#paths">Útvonalak ↓</a></div>';
+  var path=academy.campus.selected();
+  var chosen=false;
+  try{chosen=JSON.parse(localStorage.getItem('skolix-career'))===path.id}catch{}
+  if(chosen){
+    var candidateLesson=academy.campus.routeItems(path).find(x=>!prog.done[x.id]);
+    if(candidateLesson)first=candidateLesson;
+  }
+  var h='<div class="hero campus"><div class="eyebrow">SKOLIX 2.0 / '+(chosen?esc(path.cim):'TUDÁSVÁROS')+'</div><h1>'+(start||chosen?'Innen <em>folytasd</em>':'Építsd fel a <em>tudásod!</em>')+'</h1>'+heroArt()+'<p>'+(start||chosen?esc(first.l.cim):'Öt karrierút, 500 lecke. Válassz szakmát, vagy építsd meg az első saját agentedet.')+'</p>';
+  h+='<div class="launch"><a href="#/l/'+esc(first.k.id)+'/'+esc(first.l.id)+'">▶ '+(start||chosen?(D===T?'Újranézem':'Folytatás'):'Első lecke')+'</a><a href="#/atlas">Térkép →</a></div>';
   h+='<div class="stats"><div><b>'+KS.length+'</b><span>kurzus</span></div><div><b>'+T+'</b><span>lecke</span></div><div><b>'+D+'</b><span>kész</span></div><div><b>'+sn+'</b><span>napos sorozat</span></div></div></div>';
-  h+='<a class="feature" href="#/riport">'+PX.island('chart','t','target')+'<span><small>ÚJ · RIPORTMŰHELY</small><b>Mentsd meg a havi riportot!</b><span>3 hónap · 3 döntés havonta</span></span><strong aria-hidden="true">→</strong></a>';
+  h+=academy.campus.menu();
+  h+='<a class="feature" href="#/riport">'+PX.island('chart','t','target')+'<span><small>RIPORTMŰHELY</small><b>Mentsd meg a havi riportot!</b><span>3 hónap · 3 döntés havonta</span></span><strong aria-hidden="true">→</strong></a>';
   h+=academy.shortcuts();
   var act='';
   act+='<a class="act acc-gold" href="#/ismetles"><span class="al">Ismétlés</span><b>'+(du.length?du.length+' kérdés esedékes':'Nincs esedékes kérdés')+'</b><span>Amit megválaszoltál, a megfelelő időközönként újra elétted lesz.</span></a>';

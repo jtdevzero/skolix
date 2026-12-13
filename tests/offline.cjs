@@ -16,11 +16,13 @@ server.listen(0,'127.0.0.1',async()=>{
  await p.click('#offline');await p.waitForFunction(()=>document.querySelector('#network').textContent.includes('elérhető'));
  await p.context().setOffline(true);await p.reload();
  await p.waitForSelector('#offline');await p.evaluate(()=>location.hash='/l/dunatel/hivas');
- await p.waitForSelector('#player');assert.equal(await p.evaluate(()=>AK.kurzusok.length),47);
+ await p.waitForSelector('#player');assert.equal(await p.evaluate(()=>AK.kurzusok.length),60);
  await p.evaluate(()=>location.hash='/riport');await p.click('[data-row="1"]');await p.waitForSelector('#percent');
+ await p.evaluate(()=>location.hash='/play');await p.waitForSelector('#result progress');
+ await p.evaluate(()=>location.hash='/mentor');await p.fill('#topic','RAG');await p.click('#ask button');await p.waitForSelector('#found a');
  await p.evaluate(()=>location.hash='/profile');await p.click('#offline');
  await p.waitForFunction(()=>document.querySelector('#network').textContent.includes('törölve'));
  assert.equal(await p.evaluate(()=>JSON.parse(localStorage['ai-kurzus-v1']).last),'dunatel/hivas');
- console.log('Offline reload, lesson and cache removal OK');
+ console.log('Offline reload, lesson, classifier, mentor and cache removal OK');
  }catch(e){console.error(e);process.exitCode=1}finally{await browser?.close();server.close()}
 });

@@ -35,5 +35,5 @@ for (const k of AK.kurzusok) {
   }
 }
 for(const u of AK.utak) for(const id of u.k) assert(courses.has(id),id);
-assert(ids.size>=346&&courses.size>=43);
+assert(ids.size>=500&&courses.size>=60);
 console.log({courses:courses.size,lessons:ids.size,scenes,moves});

@@ -11,3 +11,11 @@ window.AK.utak=[
 {id:'vezeto',cim:'Vezető és tanácsadó',leiras:'ERP, adat, folyamatok és AI üzleti szemmel.',k:['erp','adatmernok','eletciklus','tervezes','ai-gyakorlat','felho']},
 {id:'alapok',cim:'Programozói alapok',leiras:'Operációs rendszer, nyelvek, algoritmusok, Git és web.',k:['oprendszer','nyelvek','algo','git','web','tervezes']}
 ];
+AK.karrier=[
+ {id:'mernok',cim:'AI Engineer',leiras:'Válassz forrást, tervezz agentet és teszteld a válaszait.',k:['llm','tudasbazis','agent-terv','ai-teszt','mlops']},
+ {id:'kontroller',cim:'Kontroller',leiras:'Építs ellenőrizhető tervet és magyarázd el az eltérést.',k:['riport-adat','koltseg','riport-terv','forecast','riport-ai']},
+ {id:'elemzo',cim:'Adatelemző',leiras:'Kösd össze a táblákat, ellenőrizd az adatot és mérj termékhasználatot.',k:['adat-minoseg','sql-elemzes','termek','statisztika','vizualizacio']},
+ {id:'tanacsado',cim:'SAP-tanácsadó',leiras:'Kövesd a bizonylatokat a beszerzéstől a zárásig.',k:['sap-alapok','sap-beszerzes','sap-kontroll','sap-bevezetes','ai-iroda']},
+ {id:'tervezo',cim:'Rendszertervező',leiras:'Méretezz szolgáltatást és azonosítsd a késések okát.',k:['arch-dontes','api','elosztott','uzem','megbizhatosag']}
+];
+AK.utak.push(...AK.karrier);

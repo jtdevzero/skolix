@@ -37,9 +37,10 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
      return '<details class="pane" '+(q?'open':'')+'><summary>'+icon(PX.courseIcon(k))+' '+esc(k.cim)+' <small>'+kdone(k)+' / '+k.leckek.length+'</small></summary><p>'+esc(k.leiras)+'</p>'+(found.length?found:k.leckek).map(l=>link({id:key(k,l),l},(prog.done[key(k,l)]?'✓ ':'')+l.cim)).join('')+'<a class="jump" href="#/exams/'+esc(k.id)+'">Kurzusvizsga →</a></details>';
    },'Keresés a kurzusok és leckék között');
  }
- function atlas(){
+ const campus=window.SkolixCampus({main,items,prog,esc,link,toast,dueList});
+ function atlas(p){
    const paths=AK.utak;
-   main.insertAdjacentHTML('beforeend','<p>Válassz városrészt. Az arany talapzat a bejárt kurzusokat jelöli.</p><div class="districts">'+paths.map((u,i)=>'<button data-path="'+i+'">'+esc(u.cim)+'</button>').join('')+'</div><div id="city"></div>');
+   main.insertAdjacentHTML('beforeend',campus.menu()+'<section class="campus citymap">'+campus.city()+'</section><p>Válassz városrészt. Az arany talapzat a bejárt kurzusokat jelöli.</p><div class="districts">'+paths.map((u,i)=>'<button data-path="'+i+'">'+esc(u.cim)+'</button>').join('')+'</div><div id="city"></div>');
    function render(i){
      const u=paths[i],ks=u.k.map(id=>KS.find(k=>k.id===id)).filter(Boolean);
      main.querySelectorAll('[data-path]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.path===i)));
@@ -69,7 +70,7 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
      const observer=new ResizeObserver(roads);observer.observe(town);
      roads();
    }
-   main.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>render(+b.dataset.path));render(0);
+   main.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>render(+b.dataset.path));render(Math.max(0,paths.findIndex(r=>r.id===(p[1]||campus.selected().id))));
  }
  function profile(){
    const notes=readNotes(),completed=KS.filter(k=>kdone(k)===k.leckek.length);
@@ -233,10 +234,12 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cinema'))$('#focusmode').click()});
  const routes={riport:()=>window.SkolixReport(main,esc),learn,atlas,profile,library,quest:()=>challenge(false),exams:p=>challenge(true,p[1]),labs:p=>window.SkolixLabs(main,esc,p[1]),stories:()=>window.SkolixStories(main,esc,items,link)};
  function open(p){
+   if(Object.hasOwn(campus.names,p[0]))return campus.open(p);
    const title=p[0]==='riport'?'Riportműhely':pages.concat(more).find(x=>x[0]===p[0])[1];
    document.title=title+' — SKOLIX';
    main.innerHTML='<div class="eyebrow">SKOLIX / AKADÉMIA</div><h1>'+esc(title)+'</h1>'+(p[0]==='riport'?'':shortcuts());
+   if(['labs','learn','profile'].includes(p[0]))main.insertAdjacentHTML('beforeend',campus.menu());
    routes[p[0]](p);
  }
- return {nav,tools,shortcuts,open,has:id=>Object.hasOwn(routes,id)};
+ return {campus,nav,tools,shortcuts,open,has:id=>Object.hasOwn(routes,id)||Object.hasOwn(campus.names,id)};
 };
