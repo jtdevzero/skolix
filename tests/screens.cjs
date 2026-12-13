@@ -33,6 +33,13 @@ const {chromium}=require('playwright');
        }
        if(hash==='atlas')await p.locator('.citymap').evaluate(el=>el.scrollIntoView({block:'center'}));
        if(hash==='forge/dashboard')await p.locator('#bars').evaluate(el=>el.scrollIntoView({block:'center'}));
+       if(version==='3.4'&&hash.startsWith('l/')){
+         await p.click('.trace34 summary');
+         await p.waitForSelector('[data-pick]');
+         await p.locator('.trace34').evaluate(el=>el.scrollIntoView({block:'center'}));
+         await p.screenshot({path:path.join(folder,'trace-'+width+'.png')});
+         await p.locator('#player').evaluate(el=>el.scrollIntoView({block:'center'}));
+       }
        await p.screenshot({path:path.join(folder,(hash.split('/').pop()||'home')+'-'+width+'-'+version+'.png')});
      }
      await p.close();
