@@ -26,3 +26,22 @@
 .tram{offset-path:path("M55 113L255 213");offset-distance:30%}
 @media(prefers-reduced-motion:no-preference){.tram{animation:ride 6s ease-in-out infinite alternate}@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}}
 @media(max-width:760px){.metropolis{grid-template-columns:1fr;gap:12px}}
+.forgeTabs{grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}
+.forgeTabs a,.forge button{display:flex;align-items:center;justify-content:center;min-height:46px;min-width:44px;background:#f8fafc;border:1px solid #94a3b8;box-shadow:0 3px #0647b5;color:#0647b5;text-decoration:none;font-weight:700;border-radius:12px;padding:8px;overflow-wrap:anywhere}
+.forgeTabs a[aria-current],.forge button:hover{border:2px solid #007553;color:#007553;box-shadow:0 3px #d4a017}
+.forge label,.forge input,.forge select,.forge textarea{display:block;width:100%;margin:8px 0}
+.forge input,.forge textarea,.forge select{padding:9px;font-size:16px}
+.forge textarea{font-family:monospace}
+.forge button{display:inline-flex;margin:5px 5px 9px 0}
+.forge button:disabled{opacity:.55}
+.forge output{margin-top:16px;overflow-wrap:anywhere}
+.ledger,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:8px}
+.ledger>*{border-bottom:1px solid #cbd5e1}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px}
+.signal,#chain3 li{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cbd5e1;padding:10px 0}
+#chain3{padding:0}
+#chain3 b{flex:1}
+.rail{height:14px;background:#e2e8f0;position:relative}
+.rail i{display:block;height:100%;position:absolute}
+.positive{left:50%;background:#007553}
+.negative{right:50%;background:#97143e}
