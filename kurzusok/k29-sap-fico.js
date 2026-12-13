@@ -68,7 +68,7 @@ leckek:[
  n:[['k','Költséghely','részleg költségei','a'],['t','Tevékenység','pl. gépóra','t'],['b','Belső rendelés','projekt','t'],['r','Eredményhely','piaci szegmens','s'],['v','Vezető','riport','u']],
  s:[
  {c:'Két nézet',on:['k'],t:'A pénzügy a jogszabályi könyvelést vezeti, a kontrolling a belső menedzsment nézetet. Utóbbi azt kérdezi, melyik egység mennyibe kerül.'},
- {c:'Költséghely',on:['k'],t:'A költséghely egy szervezeti egység, például egy részleg. Az oda könyvelt költséget a vezető látja és felel érte.'},
+ {c:'Költséghely',on:['k','t'],t:'Ha egy műhely 5 gépórát ad át óránként 8 pontért, a teljesítmény értéke 40 pont. A költséghely egy szervezeti egység, például egy részleg. Az oda könyvelt költséget a vezető látja és felel érte.'},
  {c:'Belső rendelés',on:['b'],t:'A belső rendelés egy projekt vagy akció költségeit gyűjti, ideiglenesen. Lezárás után elszámolják valahova.'},
  {c:'Elszámolás',go:[['b','k','elszámol'],['k','r','szétosztás']],t:'Az elszámolás a költséget továbbadja az okozónak: a projektből költséghelyre, onnan az eredményhelyre vagy termékre.'},
  {c:'Riport',go:[['k','v','terv-tény']],t:'A vezető a terv-tény összevetést nézi: mennyit terveztünk, mennyi lett. Az eltérés kérdéseket vet fel, nem ítélet.'}],

@@ -25,6 +25,7 @@ for (const k of AK.kurzusok) {
     assert(['hub','flow','split','cycle','layers'].includes(l.mod),id);
     const nodes=new Set(l.n.map(n=>n[0]));
     assert.equal(nodes.size,l.n.length,id);
+    for(const node of nodes)assert(l.s.some(s=>s.on?.includes(node)||s.go?.some(([a,b])=>a===node||b===node)),id+" / "+node);
     for(const [a,b] of l.e||[])assert(nodes.has(a)&&nodes.has(b),id);
     for(const s of l.s){
       scenes++;
