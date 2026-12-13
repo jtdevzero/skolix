@@ -62,3 +62,13 @@
 .sequence3 span{color:#97143e;font-weight:700}
 .forge .judge{display:flex;align-items:center;gap:12px;min-height:48px}
 .forge .judge input{width:24px;height:24px;min-height:24px;flex:none;accent-color:#007553}
+.today.hero{border-top:4px solid #1546b8}
+.today .art{grid-row:1/5;max-width:440px;justify-self:center}
+.today .city3{background:transparent}
+.today p{padding:10px 12px;border-left:4px solid #006b50;overflow-wrap:anywhere}
+.today p strong{color:#0f172a;font-size:18px}
+.daily{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.daily a{display:grid;place-items:center;min-height:48px;text-align:center;border-radius:12px;border:1px solid currentColor;box-shadow:0 3px currentColor;color:#921c43;font-size:14px;font-weight:700;text-decoration:none;background:#f8fafc;overflow-wrap:anywhere}
+.daily a:nth-child(2){color:#1546b8}
+.daily a:last-child{color:#006b50}
+@media(max-width:860px){.hero.today .art{grid-row:3;max-width:285px;margin:auto}.today.hero{padding:16px;gap:8px}}

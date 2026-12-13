@@ -50,9 +50,13 @@ window.Universe=function({main,items,prog,esc,link,panel}){
    });
    return h+'<g class="tram"><rect x="-7" y="-5" width="14" height="10" rx="2" fill="#ffcd45" stroke="#0f172a" stroke-width="2"/><path d="M-5 -2h10" stroke="#334155" stroke-width="3"/></g></svg>'+points.map(([x,y],i)=>'<button data-ward="'+i+'" style="left:'+x/4.04+'%;top:'+(y-18)/2.5+'%" aria-label="'+esc(districts[i][0])+'" aria-pressed="'+(i===selected)+'"></button>').join('')+'</div>';
  }
- function world(){
+ function initial(){
+   const role=paths.findIndex(r=>r.id===read('career',''));
+   return Math.max(0,districts.findIndex(d=>d[3].includes(role)));
+ }
+ function world(p){
    main.innerHTML='<div class="eyebrow">SKOLIX / 3.0</div><h1>Tudásváros</h1><div class="metropolis"><div id="map3"></div><div id="ward"></div></div><div class="sx"><a href="#/forge">Építőműhely →</a><a href="#/medals">Jelvényeim →</a><a href="#/studio/plan">Mai terv →</a></div>';
-   const active=paths.findIndex(r=>r.id===read('career',''));
+
    function show(i,focus){
      const [title,,color,rs,lab,desc]=districts[i];
      $('#map3').innerHTML=city(i)+'<div class="wardNav">'+districts.map(([name],j)=>'<button data-area="'+j+'" aria-pressed="'+(j===i)+'">'+esc(name)+'</button>').join('')+'</div>';
@@ -63,7 +67,7 @@ window.Universe=function({main,items,prog,esc,link,panel}){
      main.querySelectorAll('[data-ward],[data-area]').forEach(b=>b.onclick=()=>show(Number(b.dataset.ward??b.dataset.area),b.hasAttribute('data-area')?'area':'ward'));
      if(focus)$('[data-'+focus+'="'+i+'"]').focus({preventScroll:true});
    }
-   show(Math.max(0,districts.findIndex(d=>d[3].includes(active))));
+   show(/^[0-3]$/.test(p[1])?Number(p[1]):initial());
  }
  function medals(){
    const groups=AK.kurzusok.map(k=>items.filter(x=>x.k===k));
@@ -125,5 +129,5 @@ window.Universe=function({main,items,prog,esc,link,panel}){
    };
  }
  const pages={project,world,medals,forge:p=>window.Forge({main,esc,panel,tab:p[1]})};
- return {door,has:k=>Object.hasOwn(pages,k),open:p=>{pages[p[0]](p);document.title=$('h1').textContent+' — SKOLIX'}};
+ return {door,preview:()=>city(initial()),has:k=>Object.hasOwn(pages,k),open:p=>{pages[p[0]](p);document.title=$('h1').textContent+' — SKOLIX'}};
 };
