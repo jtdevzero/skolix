@@ -1,6 +1,6 @@
 # SKOLIX
 
-44 kurzus · 358 lecke · 9 útvonal · 15 helyi szimuláció. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
+47 kurzus · 376 lecke · 10 útvonal · 15 helyi szimuláció. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
 
 Narrált, jelenetekre bontott interaktív leckék magyarul: LLM-ek, agentek, memória, MCP, RAG, rendszertervezés. Minden lecke egy animált diagram, amelyen a kérések és adatok vándorolnak az elemek között, közben magyar narráció és felirat vezeti végig a folyamatot.
 
@@ -37,3 +37,7 @@ Egy lecke kompakt adat, a motor rajzolja ki. Séma a `kurzusok/k01-memoria.js` f
 A térképen az útvonal következő befejezetlen leckéjére lehet ugrani. A Tanulás oldalon a kurzus végén vizsga indítható. Hibás válaszok esetén csak azokból kérhető új kör, erre a rövidebb körre nem jár vizsgaemléklap. A DunaTel-esetekben a döntést következmény és háromlépéses sorrendfeladat követi. A Profil külön JSON-fájlba exportálja a jegyzeteket. Importáláskor a meglévő szöveg élvez elsőbbséget.
 
 A GitHub Pages forrása a Settings / Pages részben legyen GitHub Actions. A főág ellenőrzése után a publish feladat csak a statikus oldalhoz szükséges fájlokat teszi közzé.
+
+## 1.2 · Riportműhely
+
+A kezdőlapról és a Labor menüből elérhető `#/riport` három fiktív havi kivonatot kínál. A tanuló kiszűri az ismétlődést, kiszámolja a tervhez viszonyított eltérést, majd ellenőrzi a mintaszöveg bizonyítható állításait. A jóváhagyott jelentés helyi szövegfájlba tölthető. A feladatok állása a `skolix-report-v1` kulcson marad az eszközön, a régi haladásexport tartalma változatlan. A műhely előre megírt példákat használ. Nincs adatfeltöltés vagy modellhívás.
