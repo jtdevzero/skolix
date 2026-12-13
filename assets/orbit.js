@@ -143,6 +143,7 @@ window.Orbit=({main,items,prog,esc,link})=>{
  const pct=i=>{const [,budget,values]=periods[i];return Math.round((values.reduce((a,b)=>a+b,0)-budget)*100/budget)};
  const verdict=n=>n>0?'Túllépés':n<0?'Megtakarítás':'Terv szerint';
  function company(id){
+   $("#work4").insertAdjacentHTML("beforebegin",'<nav class="tools5"><a href="#/vallalat">Heti projekt · A beszerzéstől a vezetői döntésig →</a></nav>');
    const i=['1','2'].includes(id)?Number(id):0;
    const [month,budget,values,dup,note]=periods[i];
    const rows=values.map((v,j)=>['DT-'+(100*i+31+j),labels[j],v]);

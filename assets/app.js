@@ -422,6 +422,8 @@ function home(){
   h+=academy.orbit.menu()+'<details class="more4"><summary>További eszközök és karrierutak</summary>'+academy.campus.menu()+academy.studio.nav()+'</details>';
   h+='<a class="feature" href="#/riport">'+PX.island('chart','t','target')+'<span><small>RIPORTMŰHELY</small><b>Mentsd meg a havi riportot!</b><span>3 hónap · 3 döntés havonta</span></span><strong aria-hidden="true">→</strong></a>';
   h+='<nav class="tools5"><a href="#/muhely">Felfedező · Keresés és szakmai utak →</a></nav>';
+  const goal5=[1,10,50,100,250,500].find(n=>n>D);
+  h+='<p class="goal5">'+esc(goal5?"Új városi torony · még "+(goal5-D)+" lecke":"Mind a hat városi tornyod felépült.")+'</p>';
   h+=academy.shortcuts();
   var act='';
   act+='<a class="act acc-gold" href="#/ismetles"><span class="al">Ismétlés</span><b>'+(du.length?du.length+' kérdés esedékes':'Nincs esedékes kérdés')+'</b><span>Amit megválaszoltál, a megfelelő időközönként újra elétted lesz.</span></a>';
@@ -528,6 +530,7 @@ function route(){
   closeMenu();
   if(document.body.classList.contains('cinema'))$('#focusmode').click();
   academy.nav(p[0]);
+  if(p[0]==="vallalat"){stopPlayer();renderSide();Project5(main,esc);window.scrollTo(0,0);return}
   if(p[0]==="muhely"){stopPlayer();renderSide();Explore.open({main,esc,prog,lessonIndex,find,ymd},p);window.scrollTo(0,0);return}
   if(academy.has(p[0])){
     stopPlayer();renderSide();academy.open(p);window.scrollTo(0,0);return;

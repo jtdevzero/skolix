@@ -57,3 +57,10 @@ html:not([data-type=classic]) #main .course45 summary>span{font:700 19px/1.35 va
 .panel5 [hidden]{display:none}
 .panel5 :is(details[open],#results5,#related5) a{margin-top:7px}
 .panel5 details[open] summary{color:#006b50}
+#main .panel5 :is(th,td){padding:8px 4px;text-align:right;border-bottom:1px solid #cbd5e1}
+#main .panel5 :is(th,td):first-child{text-align:left}
+#job5 label:has(input[type=checkbox]){min-height:44px;cursor:pointer}
+.walker5{transform:translate(65px,118px)}
+@media(prefers-reduced-motion:no-preference){html:not(.still5) .walker5{animation:walk5 6s ease-in-out alternate 2}}
+@keyframes walk5{to{transform:translate(144px,157px)}}
+.goal5{font:650 15px/1.5 var(--plain5);color:#006b50}
