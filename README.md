@@ -1,6 +1,6 @@
 # SKOLIX
 
-47 kurzus · 376 lecke · 10 útvonal · 15 helyi szimuláció. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
+60 kurzus · 500 lecke · 15 útvonal · 15 helyi szimuláció. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
 
 Narrált, jelenetekre bontott interaktív leckék magyarul: LLM-ek, agentek, memória, MCP, RAG, rendszertervezés. Minden lecke egy animált diagram, amelyen a kérések és adatok vándorolnak az elemek között, közben magyar narráció és felirat vezeti végig a folyamatot.
 
@@ -41,3 +41,15 @@ A GitHub Pages forrása a Settings / Pages részben legyen GitHub Actions. A fő
 ## 1.2 · Riportműhely
 
 A kezdőlapról és a Labor menüből elérhető `#/riport` három fiktív havi kivonatot kínál. A tanuló kiszűri az ismétlődést, kiszámolja a tervhez viszonyított eltérést, majd ellenőrzi a mintaszöveg bizonyítható állításait. A jóváhagyott jelentés helyi szövegfájlba tölthető. A feladatok állása a `skolix-report-v1` kulcson marad az eszközön, a régi haladásexport tartalma változatlan. A műhely előre megírt példákat használ. Nincs adatfeltöltés vagy modellhívás.
+
+## 2.0 · Tudásváros
+
+A kezdőlap öt szakmai épülete és a mentor billentyűzettel is elérhető. A Karrierutak nézetben kiválasztott útvonalat és a sikeres záróküldetéseket a böngésző a régi haladási fájltól külön tárolja. Az új 13 kurzus 124 négyjelenetes döntési gyakorlatot tartalmaz.
+
+- `#/career` alatt öt pálya közül választhatsz. A pályák szabadon átjárhatók. A választás a kezdőlap ajánlását módosítja.
+- `#/boss` alatt három döntésből álló gyakorló küldetés indul. A hibás választ magyarázat és újabb próbálkozás követi.
+- `#/mentor` alatt Perzival a címek és a leckék szavainak előfordulása alapján rangsorol. A ritka szavak és a címek nagyobb súlyt kapnak. A találat a lecke egyik tanulságát mutatja. A keresés nem generál szöveget.
+- `#/play` alatt a helyi naiv Bayes-osztályozó rövid szövegeket sorol két kategóriába. A minták a nézet elhagyásakor törlődnek. A többi nézet szemléltető szimuláció, külső modell vagy MCP-kiszolgáló nélkül.
+- `#/builder` a számlázási folyamat öt lépésének összeállítására szolgál. A három mintakód egy pozitív, egy nulla összegű és egy hiányzó rekordot modellez. Az átadás csak helyi szimuláció.
+
+A korábbi tartalom mellett az új kurzusokat is szakmai lektorálással érdemes tovább finomítani. Az automatizált próbák a működést és az adatszerkezetet ellenőrzik.
