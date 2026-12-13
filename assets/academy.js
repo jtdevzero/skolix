@@ -241,9 +241,11 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    memo.oninput=()=>{try{const notes=readNotes();if(memo.value.trim())notes[id]=memo.value;else delete notes[id];localStorage.setItem(noteKey,JSON.stringify(notes));$('#saveNote').textContent='Helyben mentve, a haladásfájltól külön.'}catch{$('#saveNote').textContent='A jegyzet mentése sikertelen.'}};
  }
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cinema'))$('#focusmode').click()});
+ const universe=window.Universe({main,items,prog,esc,link,panel});
  const studio=window.Studio({main,items,prog,esc,link,panel,toast});
  const routes={riport:()=>window.SkolixReport(main,esc),learn,atlas,profile,library,quest:()=>challenge(false),exams:p=>challenge(true,p[1]),labs:p=>window.SkolixLabs(main,esc,p[1]),stories:()=>window.SkolixStories(main,esc,items,link)};
  function open(p){
+   if(universe.has(p[0]))return universe.open(p);
    if(p[0]==='studio')return studio.open(p[1]);
    if(Object.hasOwn(campus.names,p[0]))return campus.open(p);
    const title=p[0]==='riport'?'Riportműhely':pages.concat(more).find(x=>x[0]===p[0])[1];
@@ -251,8 +253,9 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    main.innerHTML='<div class="eyebrow">SKOLIX / AKADÉMIA</div><h1>'+esc(title)+'</h1>'+(p[0]==='riport'?'':shortcuts());
    if(['labs','learn','profile'].includes(p[0]))main.insertAdjacentHTML('beforeend',campus.menu());
    routes[p[0]](p);
+   if(['labs','atlas','profile'].includes(p[0]))main.querySelector('h1').insertAdjacentHTML('afterend',universe.door());
    if(['learn','labs','profile'].includes(p[0]))main.querySelector('h1').insertAdjacentHTML('afterend',studio.nav());
    if(p[0]==='profile')studio.backup();
  }
- return {studio,campus,nav,tools,shortcuts,open,has:id=>id==='studio'||Object.hasOwn(routes,id)||Object.hasOwn(campus.names,id)};
+ return {universe,studio,campus,nav,tools,shortcuts,open,has:id=>universe.has(id)||id==='studio'||Object.hasOwn(routes,id)||Object.hasOwn(campus.names,id)};
 };

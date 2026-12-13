@@ -1,0 +1,28 @@
+.portal,.route3,.medals a,.metropolis,.wardNav button,.forge button,.forge input,.forge select,.forge textarea{background:#f8fafc;color:#0f172a;border:1px solid #94a3b8;border-radius:14px;font:inherit;min-width:0;min-height:44px}
+.portal,.route3,.medals a,.metropolis{box-shadow:0 4px #cbd5e1;padding:14px;margin:16px 0;overflow-wrap:anywhere}
+.portal,.route3{display:flex;align-items:center;gap:12px;text-decoration:none}
+.portal{border-bottom:3px solid #0647b5;background:radial-gradient(#cbd5e1 1px,transparent 1px) 0 0/18px 18px,#f8fafc;font-size:14px}
+.portal span,.route3 span{flex:1;background:#f8fafc;min-width:0}
+.portal strong,.portal small{display:block;color:#0647b5}
+.portal strong{font:700 clamp(19px,4vw,25px)/1.2 var(--pix);color:#0f172a;margin:5px 0}
+.portal small{font-weight:800;letter-spacing:1px}
+.portal .island{width:clamp(62px,18vw,100px)}
+.metropolis{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;border-top:4px solid #007553}
+.metropolis>div{min-width:0}
+.city3{position:relative;background:radial-gradient(#cbd5e1 1px,transparent 1px) 0 0/15px 15px}
+.city3 svg{display:block;width:100%}
+.city3 button{position:absolute;transform:translate(-50%,-50%);width:22%;height:28%;min-width:44px;min-height:44px;border:0;border-radius:16px;background:transparent}
+.city3 button:is(:hover,:focus-visible){outline:3px dashed #0647b5}
+.wardNav,.medals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.wardNav button{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.wardNav button[aria-pressed=true],.forge [aria-pressed=true]{border:2px solid #0647b5;color:#0647b5;box-shadow:0 3px #d4a017}
+.route3{margin:10px 0;padding:10px;font-weight:700}
+.route3 progress{display:block;width:100%;height:10px;accent-color:#007553}
+.medals{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
+.medals a{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0;font-weight:700;font-size:15px;text-decoration:none}
+.medals .island{width:84px;filter:grayscale(1)}
+.medals .earned{border:2px solid #b7791f}
+.earned .island{filter:none}
+.tram{offset-path:path("M55 113L255 213");offset-distance:30%}
+@media(prefers-reduced-motion:no-preference){.tram{animation:ride 6s ease-in-out infinite alternate}@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}}
+@media(max-width:760px){.metropolis{grid-template-columns:1fr;gap:12px}}
