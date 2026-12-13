@@ -175,7 +175,12 @@ function mountPlayer(host,k,l){
     btn('next').disabled=st.i===S.length-1;
     btn('play').textContent=st.play?'⏸ Szünet':(st.i===S.length-1?'↻ Újra':'▶ Lejátszás');
   }
-  function finish(){if(Object.keys(st.seen).length!==S.length)return;if(!prog.done[key(k,l)]){prog.done[key(k,l)]=1;addDay();save(prog);updProg();renderSide();toast('Lecke kész ✓')}}
+  function finish(){
+    if(Object.keys(st.seen).length===S.length&&!prog.done[key(k,l)]){
+      const jump=document.querySelector('#jump45');
+      if(jump)jump.textContent='Jelenetek kész · Tudáspróba →';
+    }
+  }
   function speakOrWait(){
     var generation=++st.generation;
     clearTimeout(st.t);stopSpeech();if(!st.play)return;
@@ -377,6 +382,7 @@ function home(){
   h+='<div class="stats"><div><b>'+KS.length+'</b><span>kurzus</span></div><div><b>'+T+'</b><span>lecke</span></div><div><b>'+D+'</b><span>kész</span></div><div><b>'+sn+'</b><span>napos sorozat</span></div></div></div>';
   h+='<nav class="daily" aria-label="Napi gyakorlás"><a href="#/ismetles">'+(du.length?du.length+' ismétlés':'Ismétlés')+'</a><a href="#/world">Tudásváros</a><a href="#/forge">Műhely</a></nav>';
   h+='<a class="case4" href="#/company">'+PX.island('chart','s','target')+'<span><small>DUNATEL · 3 HÓNAP</small><strong>Zárd le a negyedévet!</strong>Szűrd ki a dupla számlát, és készíts vezetői riportot.</span><b>→</b></a>';
+  h+='<a class="repairs45" href="#/javitas">Javítóműhely · '+Object.keys(Mastery.pending()).length+' lecke →</a>';
   h+=academy.orbit.menu()+'<details class="more4"><summary>További eszközök és karrierutak</summary>'+academy.campus.menu()+academy.studio.nav()+'</details>';
   h+='<a class="feature" href="#/riport">'+PX.island('chart','t','target')+'<span><small>RIPORTMŰHELY</small><b>Mentsd meg a havi riportot!</b><span>3 hónap · 3 döntés havonta</span></span><strong aria-hidden="true">→</strong></a>';
   h+=academy.shortcuts();
@@ -434,7 +440,7 @@ function review(){
   shuffleOptions();
   var qz=$('#quiz');qz.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b||qz.dataset.d)return;qz.dataset.d=1;var j=+b.dataset.j;
     [].forEach.call(qz.querySelectorAll('.opt'),function(o){var x=Number(o.dataset.j);o.disabled=true;if(x===l.q.h)o.classList.add('ok');else if(x===j)o.classList.add('bad')});
-    var w=qz.querySelector('.why');w.hidden=false;w.tabIndex=-1;w.textContent=(j===l.q.h?'Jó válasz. ':'Nem egészen. ')+l.q.m;w.focus();recQuiz(k,l,j===l.q.h);$('#rn').hidden=false;
+    var w=qz.querySelector('.why');w.hidden=false;w.tabIndex=-1;w.textContent=(j===l.q.h?'Jó válasz. ':'Nem egészen. ')+l.q.m;w.focus();recQuiz(k,l,j===l.q.h);Mastery.record(key(k,l),0,j===l.q.h);$('#rn').hidden=false;
     $('#rn a[data-r]').addEventListener('click',function(ev){ev.preventDefault();review()})})}
 
 function lesson(kid,lid){
@@ -445,7 +451,7 @@ function lesson(kid,lid){
   var h='<article class="lesson acc-' +esc(k.szin)+'"><div class="crumb"><a href="#/">SKOLIX</a> › '+esc(k.cim)+' › '+(i+1)+'. lecke</div><div class="lh"><h1>'+esc(l.cim)+'</h1><button type="button" class="star" id="bm" aria-pressed="'+bm+'" aria-label="Könyvjelző">'+(bm?'★':'☆')+'</button></div><p class="sum">'+esc(l.o)+'</p><div class="player" id="player"></div>';
   h+='<div class="blk script"><h2>A lecke szövege</h2><ol>'+l.s.map(function(s){return '<li>'+(s.c?'<b>'+esc(s.c)+'.</b> ':'')+esc(s.t)+'</li>'}).join('')+'</ol></div>';
   if(l.r&&l.r.length)h+='<div class="blk"><h2>Amit érdemes megjegyezni</h2><ul>'+l.r.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
-  if(l.q)h+='<div class="blk"><h2>Ellenőrző kérdés</h2><div class="quiz" id="quiz"><div class="q">'+esc(l.q.k)+'</div>'+l.q.v.map(function(v,j){return '<button type="button" class="opt" data-j="'+j+'">'+esc(v)+'</button>'}).join('')+'<div class="why" hidden></div></div></div>';
+  h+='<div class="blk"><h2>Tudáspróba</h2><p>Három helyes válasszal teljesíted a leckét. Az első kérdés az ismétlőbe is bekerül.</p><div class="quiz" id="quiz"></div></div>';
   var sug=next||nextUndone(k),nk=null;
   if(!sug){for(var q=1;q<KS.length&&!nk;q++){var kk=KS[(KS.indexOf(k)+q)%KS.length],u=nextUndone(kk);if(u)nk={k:kk,l:u}}}
   h+='<div class="nav2">'+(prev?'<a href="#/l/'+esc(k.id)+'/'+esc(prev.id)+'">← '+esc(prev.cim)+'</a>':'<span></span>')+(next?'<a href="#/l/'+esc(k.id)+'/'+esc(next.id)+'">'+esc(next.cim)+' →</a>':'<a href="#/">Vissza a kezdőlapra</a>')+'</div>';
@@ -455,10 +461,21 @@ function lesson(kid,lid){
   mountPlayer($('#player'),k,l);
   academy.tools(k,l);
   $('#bm').onclick=function(){var on=!prog.bm[key(k,l)];if(on)prog.bm[key(k,l)]=1;else delete prog.bm[key(k,l)];save(prog);this.setAttribute('aria-pressed',on);this.textContent=on?'★':'☆';toast(on?'Könyvjelző felvéve':'Könyvjelző törölve')};
-  shuffleOptions();
-  var qz=$('#quiz');if(qz)qz.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b||qz.dataset.d)return;qz.dataset.d=1;
-    var j=+b.dataset.j;[].forEach.call(qz.querySelectorAll('.opt'),function(o){var x=Number(o.dataset.j);o.disabled=true;if(x===l.q.h)o.classList.add('ok');else if(x===j)o.classList.add('bad')});
-    var w=qz.querySelector('.why');w.hidden=false;w.tabIndex=-1;w.textContent=(j===l.q.h?'Jó válasz. ':'Nem egészen. ')+l.q.m;w.focus();recQuiz(k,l,j===l.q.h)});
+  const host=$('#quiz');
+  $('#player').insertAdjacentHTML('beforebegin','<div class="study45"><button id="jump45">'+(prog.done[key(k,l)]?'✓ Teljesítve · Gyakorlás':'Ezt már tudom · Tudáspróba →')+'</button></div>');
+  $('#jump45').onclick=()=>{
+    if(P?.st.play)$('#player [data-a=play]').click();
+    host.querySelector('.opt:not(:disabled), .next45:not([hidden])')?.focus({preventScroll:true});
+    host.scrollIntoView({block:'start'});
+  };
+  Mastery.mount({host,k,l,esc,recQuiz,toast,complete(){
+    if(prog.done[key(k,l)])return;
+    prog.done[key(k,l)]=1;addDay();save(prog);updProg();renderSide();
+    $('#jump45').textContent='✓ Teljesítve · Gyakorlás';
+    const box=main.querySelector('.done-box');
+    if(box&&sug===l)box.textContent='Ezt a kurzust végigjártad ✓';
+    toast('Lecke teljesítve ✓');
+  }});
   renderSide();window.scrollTo(0,0);
 }
 

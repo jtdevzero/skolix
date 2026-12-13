@@ -221,29 +221,35 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
  }
  function challenge(exam,courseId){
    const course=KS.find(k=>k.id===courseId);
-   if(exam){
+   if(exam&&courseId!=='javitas'){
      main.insertAdjacentHTML('beforeend','<label class="filter">Vizsga témája<select id="subject"><option value="">Vegyes · 10 kérdés</option>'+KS.map(k=>'<option value="'+esc(k.id)+'">'+esc(k.cim)+' · '+k.leckek.length+' kérdés</option>').join('')+'</select></label>');
      $('#subject').value=course?.id||'';
      $('#subject').onchange=e=>location.hash='/exams/'+e.target.value;
    }
+   const repairs=courseId==='javitas';
    const pool=exam?items.filter(x=>!course||x.k===course):[daily()];
+   const pending=Mastery.pending();
    if(exam)for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
-   let run=pool.filter(x=>x.l.q).slice(0,course?pool.length:10),wrong=[],retry=false;
+   let run=repairs?pool.filter(x=>pending[x.id]).flatMap(x=>[0,1,2].filter(j=>pending[x.id]&(1<<j)).map(j=>({...x,j}))).slice(0,10):pool.slice(0,course?pool.length:10);
+   let wrong=[],retry=false;
+   if(!run.length){main.insertAdjacentHTML('beforeend',panel('Nincs javítandó válasz','<a class="jump" href="#/learn">Leckék megnyitása →</a>'));return}
    let i=0;
    main.insertAdjacentHTML('beforeend','<div id="exam"></div>');
    const host=$('#exam');
    function paint(){
      if(i===run.length){
-       host.innerHTML=panel('Eredmény','<p>'+ (i-wrong.length)+' / '+i+' helyes válasz</p>'+wrong.map(x=>link(x)).join('')+(wrong.length?'<button class="answer" id="retry">Csak a hibás kérdések újra ('+wrong.length+')</button>':'')+(exam&&!retry&&!wrong.length?'<p>SKOLIX · '+esc(course?.cim||'Vegyes')+' · Sikeres gyakorlóvizsga · '+ymd(new Date())+'</p><button id="print">Emléklap nyomtatása</button>':'')+'<a class="jump" href="#/learn">Tovább a leckékhez</a>');
+       host.innerHTML=panel('Eredmény','<p>'+ (i-wrong.length)+' / '+i+' helyes válasz</p>'+wrong.map(x=>link(x)).join('')+(wrong.length?'<button class="answer" id="retry">Csak a hibás kérdések újra ('+wrong.length+')</button>':'')+(exam&&!repairs&&!retry&&!wrong.length?'<p>SKOLIX · '+esc(course?.cim||'Vegyes')+' · Sikeres gyakorlóvizsga · '+ymd(new Date())+'</p><button id="print">Emléklap nyomtatása</button>':'')+'<a class="jump" href="#/learn">Tovább a leckékhez</a>');
        if($('#retry'))$('#retry').onclick=()=>{run=wrong;wrong=[];i=0;retry=true;paint()};
+       if(repairs)host.insertAdjacentHTML('beforeend','<button class="answer" id="again45">Frissített javítólista</button>');
+       if($('#again45'))$('#again45').onclick=()=>open(['javitas']);
        if($('#print'))$('#print').onclick=()=>window.print();return;
      }
-     const x=run[i],q=x.l.q;
-     const order=q.v.map((_,j)=>j);
-     for(let j=order.length-1;j>0;j--){let t=Math.floor(Math.random()*(j+1));[order[j],order[t]]=[order[t],order[j]]}
+     const x=run[i],q=repairs?Mastery.questions(x.k,x.l)[x.j]:x.l.q;
+     const order=Mastery.shuffled(q);
      host.innerHTML=panel((i+1)+' / '+run.length+' · '+x.k.cim,'<p>'+esc(q.k)+'</p>'+order.map(j=>'<button class="answer" data-j="'+j+'">'+esc(q.v[j])+'</button>').join('')+'<div role="status"></div>');
      host.querySelectorAll('button').forEach(b=>b.onclick=()=>{
        const ok=+b.dataset.j===q.h;
+       if(!Mastery.record(x.id,x.j||0,ok))toast('A javítási lista nem menthető.');
        if(!ok)wrong.push(x);
        host.querySelectorAll('button').forEach(btn=>{btn.disabled=true;if(+btn.dataset.j===q.h)btn.classList.add('right')});
        host.querySelector('[role=status]').innerHTML='<p>'+(ok?'Helyes. ':'Gondold át újra. ')+esc(q.m)+'</p><button id="advance">'+(++i===run.length?'Eredmény':'Következő')+'</button>';
@@ -284,13 +290,18 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
  const orbit=window.Orbit({main,items,prog,esc,link});
  const universe=window.Universe({main,items,prog,esc,link,panel});
  const studio=window.Studio({main,items,prog,esc,link,panel,toast});
- const routes={riport:()=>window.SkolixReport(main,esc),learn,atlas,profile,library,quest:()=>challenge(false),exams:p=>challenge(true,p[1]),labs:p=>window.SkolixLabs(main,esc,p[1]),stories:()=>window.SkolixStories(main,esc,items,link)};
+ function repair(){
+   const data=Mastery.pending(),weak=KS.map(k=>[k,k.leckek.filter(l=>data[key(k,l)])]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length);
+   main.insertAdjacentHTML('beforeend',panel('Amit érdemes újra átnézned','<p>A legutóbb hibásan megoldott feladatokból legfeljebb tízet kapsz egyszerre. A javítás önmagában nem zárja le a leckét.</p>'+weak.map(([k,ls])=>'<details class="weak45"><summary>'+esc(k.cim)+' · '+ls.length+' lecke</summary>'+ls.map(l=>link({id:key(k,l),l})).join('')+'</details>').join('')));
+   challenge(true,'javitas');
+ }
+ const routes={javitas:repair,riport:()=>window.SkolixReport(main,esc),learn,atlas,profile,library,quest:()=>challenge(false),exams:p=>challenge(true,p[1]),labs:p=>window.SkolixLabs(main,esc,p[1]),stories:()=>window.SkolixStories(main,esc,items,link)};
  function open(p){
    if(orbit.has(p[0]))return orbit.open(p);
    if(universe.has(p[0]))return universe.open(p);
    if(p[0]==='studio')return studio.open(p[1]);
    if(Object.hasOwn(campus.names,p[0]))return campus.open(p);
-   const title=p[0]==='riport'?'Riportműhely':pages.concat(more,[['atlas','Térkép']]).find(x=>x[0]===p[0])[1];
+   const title=p[0]==='javitas'?'Javítóműhely':p[0]==='riport'?'Riportműhely':pages.concat(more,[['atlas','Térkép']]).find(x=>x[0]===p[0])[1];
    document.title=title+' — SKOLIX';
    main.innerHTML='<div class="eyebrow">SKOLIX / AKADÉMIA</div><h1>'+esc(title)+'</h1>'+(p[0]==='riport'?'':shortcuts());
    if(['labs','learn','profile'].includes(p[0]))main.insertAdjacentHTML('beforeend',campus.menu());
@@ -299,6 +310,7 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    if(['learn','labs','profile'].includes(p[0]))main.querySelector('h1').insertAdjacentHTML('afterend',studio.nav());
    if(["profile","learn","labs"].includes(p[0]))main.querySelector("h1").insertAdjacentHTML("afterend",orbit.menu());
    if(p[0]==='profile')studio.backup();
+   if(['learn','profile','exams'].includes(p[0]))main.querySelector('h1').insertAdjacentHTML('afterend','<a class="repairs45" href="#/javitas">Javítóműhely →</a>');
  }
  return {orbit,universe,studio,campus,nav,tools,shortcuts,open,has:id=>orbit.has(id)||universe.has(id)||id==='studio'||Object.hasOwn(routes,id)||Object.hasOwn(campus.names,id)};
 };

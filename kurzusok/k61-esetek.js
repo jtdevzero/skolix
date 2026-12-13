@@ -131,6 +131,8 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
    }
    return {brief,names,rows,challenge};
  }
+ // Az alternatív minták csak a tudáspróba megnyitásakor készülnek el.
+ AK.practice=new Map();
  let serial=0;
  for(const [area,size,source] of catalog){
    const lines=source.trim().split('\n'),path=[];
@@ -155,6 +157,13 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
          {c:'Levezetés',t:(index?formula+' ':'')+'Megoldás: '+value+'.',on:['d',...e.slice(2).map(pair=>pair[0])],go:e.slice(2).map(pair=>[...pair,n.find(node=>node[0]===pair[0])[1]])},
          {c:'Értelmezés',t:why,on:['d']}];
        return {id:'eset-'+(index+1),cim:cim+' · '+title,o,mod,n,e,s,r:[formula,why],q:{k,v,h:0,m:formula+' '+why}};
+     });
+     AK.practice.set(id,(index,variant)=>{
+       const sample=exercises(kind,i+40*(variant+1)+index*80,unit);
+       const [,prompt,answer,method,hint]=sample.rows[(index+variant*3)%sample.rows.length];
+       const delta=1+(i+variant)%5;
+       return {k:cim+' · '+sample.brief+' '+prompt,
+         v:[answer,answer+delta,answer-delta,answer+delta+1].map(String),h:0,m:method+' '+hint};
      });
      AK.add({id,cim,szin:'sapphire',leiras:story,leckek});
    });

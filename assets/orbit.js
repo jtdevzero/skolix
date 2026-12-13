@@ -4,7 +4,7 @@ window.Orbit=({main,items,prog,esc,link})=>{
  const href=(path,name)=>'<a href="#/'+esc(path)+'">'+esc(name)+' →</a>';
  const menu=()=>'<nav class="orbitNav" aria-label="Akadémia">'+[['orbit','Tudásprofil'],['models','Kísérletek'],['company','DunaTel zárás'],['evidence','Munkanapló']].map(([p,n])=>href(p,n)).join('')+'</nav>';
  const level=x=>!prog.done[x.id]?0:1+Math.min(4,prog.quiz[x.id]?.b||0);
- const levels=['Kezdés előtt','Megnézve','Helyes válasz','Két siker','Három siker','Négy vagy több siker'];
+ const levels=['Kezdés előtt','Teljesítve','Helyes válasz','Két siker','Három siker','Négy vagy több siker'];
  const rank=x=>{
    const q=prog.quiz[x.id];
    if(q?.n&&q.b===0)return 0;
@@ -17,7 +17,7 @@ window.Orbit=({main,items,prog,esc,link})=>{
  function plan(){
    const role=AK.karrier.find(r=>JSON.stringify(r.id)===read('skolix-career'));
    const ordered=items.slice().sort((a,b)=>rank(a)-rank(b)||Number(!!role?.k.includes(b.k.id))-Number(!!role?.k.includes(a.k.id)));
-   $('#work4').innerHTML='<section><h2>Mai útvonal</h2><p>A hibák és az esedékes ismétlések kerülnek előre. Azonos helyzetben a választott pálya élvez elsőbbséget.</p><div class="tabs4">'+[5,15,30].map(n=>'<button data-time="'+n+'">'+n+' perc</button>').join('')+'</div><div id="queue4"></div></section><section><h2>Tudásszintek</h2><p>A megtekintés után az egymást követő helyes kvízválaszokat számoljuk. Hibánál a sorozat újraindul.</p>'+levels.slice(1).map((name,i)=>{
+   $('#work4').innerHTML='<section><h2>Mai útvonal</h2><p>A hibák és az esedékes ismétlések kerülnek előre. Azonos helyzetben a választott pálya élvez elsőbbséget.</p><div class="tabs4">'+[5,15,30].map(n=>'<button data-time="'+n+'">'+n+' perc</button>').join('')+'</div><div id="queue4"></div></section><section><h2>Tudásszintek</h2><p>A teljesítés után az egymást követő helyes kvízválaszokat számoljuk. Hibánál a sorozat újraindul.</p>'+levels.slice(1).map((name,i)=>{
      const n=items.filter(x=>level(x)===i+1).length;
      return '<label>'+esc(name)+' · '+n+'<progress max="'+items.length+'" value="'+n+'"></progress></label>';
    }).join('')+href('ismetles','Ismétlő')+'</section><section><h2>Akadémiák</h2>'+href('library','Fogalmak és leckék')+'<div id="schools4"></div></section>';
@@ -130,7 +130,7 @@ window.Orbit=({main,items,prog,esc,link})=>{
    $('#schools4').innerHTML=concepts.map(([name,term,def],i)=>{
      const group=items.filter(x=>courses(i).includes(x.k.id));
      const next=group.slice().sort((a,b)=>rank(a)-rank(b))[0];
-     return '<article><small>'+esc(name)+' · '+group.filter(x=>level(x)>1).length+' / '+group.length+' megtekintett lecke helyes kvízválasszal</small><h3>'+esc(term)+'</h3><p>'+esc(def)+'</p>'+link(next)+href('models/'+i,'Kísérlet · '+labs[i][0])+href('exams/'+next.k.id,'Vizsga · '+next.k.cim)+'</article>';
+     return '<article><small>'+esc(name)+' · '+group.filter(x=>level(x)>1).length+' / '+group.length+' teljesített lecke helyes kvízválasszal</small><h3>'+esc(term)+'</h3><p>'+esc(def)+'</p>'+link(next)+href('models/'+i,'Kísérlet · '+labs[i][0])+href('exams/'+next.k.id,'Vizsga · '+next.k.cim)+'</article>';
    }).join('');
  }
  const periods=[

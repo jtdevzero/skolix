@@ -54,10 +54,16 @@ async function audit(browser,width,height){
         check();
         scenes++;
       }
-      if(l.q){document.querySelector('.opt').click();if(!document.activeElement.matches('.why'))throw Error('focus');check()}
+      for(const [j,q] of Mastery.questions(k,l).entries()){
+        if(j)document.querySelector('#quiz .next45').click();
+        document.querySelector('#quiz [data-j="'+q.h+'"]').click();
+        if(!document.activeElement.matches('.why'))throw Error('focus');
+        check();
+      }
+      if(!document.querySelector('#quiz .why').textContent.includes('3 / 3'))throw Error(location.hash);
       lessons++;
     }
-    return {lessons,scenes,moves,count:issues.length,issues:issues.slice(0,10)};
+    return {lessons,scenes,moves,questions:lessons*3,count:issues.length,issues:issues.slice(0,10)};
   });
   console.log(width,height,result,'errors',errors.length,errors.slice(0,3));
   await page.close();

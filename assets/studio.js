@@ -28,6 +28,7 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
  const all=(v,test)=>map(v)&&Object.entries(v).every(([k,x])=>/^[a-z0-9-]+\/[a-z0-9-]+$/.test(k)&&test(x));
  const num=x=>Number.isSafeInteger(x)&&x>=0;
  const checks={
+   'skolix-javitas-v1':v=>Mastery.valid(v)&&Object.keys(v).every(id=>items.some(x=>x.id===id)),
    'skolix-evidence-v1':v=>window.validEvidence(v),
    'skolix-capstone':v=>map(v)&&Object.entries(v).every(([id,x])=>AK.karrier.some(r=>r.id===id)&&map(x)&&typeof x.text==='string'&&x.text.length<=4000&&Array.isArray(x.mark)&&x.mark.length===3&&x.mark.every(n=>typeof n==='boolean')),
    'ai-kurzus-v1':v=>map(v)&&all(v.done,x=>[0,1,true,false].includes(x))&&all(v.bm,x=>[0,1,true,false].includes(x))&&
