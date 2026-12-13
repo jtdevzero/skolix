@@ -69,3 +69,6 @@
 .heat .mid{border-left-color:#0647b5}
 .heat .low{border-left-color:#97143e}
 .heat b{flex:none}
+.calc input{display:block;width:100%;margin:12px 0;min-height:48px;font:inherit;color:#0f172a;background:#f8fafc;border:2px solid #0647b5;border-radius:10px;padding:8px}
+#bench:empty{display:none}
+#bench{scroll-margin:100px}

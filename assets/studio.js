@@ -99,6 +99,50 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
      ask();
    };
  }
+ // A szimulátorok kizárólag helyi mintákból dolgoznak.
+ const labs=[
+ ['SQL · városi forgalom','Budapest 120, Győr 80, Budapest 50. Csak a fővárost összesítsd.','WHERE város = Budapest','LIMIT 2','A LIMIT a sorrendtől függ. A WHERE a város alapján szűr.',n=>['Mennyi a SUM egy újabb '+n+' egységnyi budapesti tétellel?',170+n,'120 + 50 + '+n]],
+ ['Python · lista','adat = [0, 3, None, 7]. A nulla érvényes mérés.','x is not None','bool(x)','A bool(0) hamis lenne, így elveszne egy mérés.',n=>['Hozzáfűzzük a(z) '+n+' értéket. Mennyi a megtartott mérések átlaga?',(10+n)/4,'(0 + 3 + 7 + '+n+') / 4']],
+ ['Excel · terv és tény','A2 a terv, B2 a tény. Pozitív tervhez keresel relatív eltérést.','=(B2-A2)/A2','=(B2-A2)/B2','A terv a viszonyítási alap.',n=>['A2 = 200, B2 = '+(200+n)+'. Hány százalék az eltérés?',n/2,n+' / 200 × 100']],
+ ['Agent · jóváhagyás','Az agent tervezetet készít. A küldést ember hagyja jóvá.','Tervezet → jóváhagyás → küldés','Tervezet → küldés → ellenőrzés','Az ellenőrzésnek a külső művelet előtt kell megtörténnie.',n=>[n+' tervezetből 3 vár és 2 elutasított. Hány küldhető?',n-5,n+' − 3 − 2']],
+ ['Prompt · összehasonlítás','A két utasítás pontosságát azonos feltételek mellett vizsgálod.','Azonos tesztminta és értékelési szabály','Eltérő feladatok és modell','Ha egyszerre több feltétel változik, a különbséget nehéz az utasításnak tulajdonítani.',n=>['100 esetből A 60, B '+(60+n)+' helyes választ ad. Hány százalékpont a javulás?',n,(60+n)+' − 60']],
+ ['Neuron · ReLU','A neuron súlyozott összegéhez hozzáadjuk az eltolást.','max(0, összeg + eltolás)','max(0, összeg) + eltolás','Az aktiválás a teljes bemenetet kapja.',n=>['x = '+n+', súly = 2, eltolás = −30. Mennyi a kimenet?',Math.max(0,2*n-30),'max(0, '+n+' × 2 − 30)']],
+ ['RAG · találatok','A top 5 eredmény közül 3 releváns. A visszaadott lista pontossága érdekel.','3 / 5','5 / 3','A nevező a visszaadott elemek száma.',n=>['Egy új listán '+n+' találatból '+(n/2)+' releváns. Hány százalék a pontosság?',50,(n/2)+' / '+n+' × 100']],
+ ['Automatizálás · köteg','Minden rekord pontosan egyszer kerül egy kötegbe. A töredéket is elküldöd.','Felfelé kerekítés','Egész rész levágása','Az utolsó, részben üres köteg is egy kérés.',n=>['Kérésenként 5 rekord fér el. Hány kérés kell '+(n+1)+' rekordhoz?',Math.ceil((n+1)/5),'Kerekítsd felfelé: '+(n+1)+' / 5']],
+ ['Pénzügy · fedezet','A termék ára 90, az egységnyi változó költség 50.','Ár − változó költség','Ár + változó költség','Az egységfedezetből lehet fedezni a fix költséget.',n=>['Mennyi marad '+n+' egység és 300 fix költség után?',40*n-300,'(90 − 50) × '+n+' − 300']],
+ ['Adatminőség · ismétlés','Két azonos összegű, eltérő azonosítójú rendelés érkezett.','Az egyedi rendelésazonosítót vizsgálom','Azonos összegből egyet tartok meg','Külön rendelések összege egyezhet.',n=>[n+' sorból négy pár kétszer szereplő azonosító, a többi egyedi. Hány rendelés marad?',n-4,n+' − 4']]
+ ];
+ function projects(){try{return JSON.parse(localStorage.getItem('skolix-projects'))||{}}catch{return {}}}
+ function work(){
+   main.insertAdjacentHTML('beforeend','<p>Helyi szimulációk · Válassz eljárást, majd számold ki az eredményt. Kódot nem futtatunk.</p><div class="sx">'+labs.map(([name],i)=>'<button data-lab="'+i+'">'+esc(name)+'</button>').join('')+'</div><section class="pane" id="bench" tabindex="-1"></section>');
+   const box=$('#bench');
+   function start(i){
+     const [title,brief,yes,no,why,task]=labs[i];
+     const n=10+2*Math.floor(Math.random()*11),[q,a,hint]=task(n);
+     const options=Math.random()<.5?[yes,no]:[no,yes];
+     box.innerHTML='<h2>'+esc(title)+'</h2><p>'+esc(brief)+'</p>'+options.map(t=>'<button class="answer">'+esc(t)+'</button>').join('')+'<p role="status"></p>';
+     box.focus();
+     for(const b of box.querySelectorAll('button'))b.onclick=()=>{
+       box.querySelector('p[role]').textContent=why;
+       if(b.textContent!==yes)return;
+       box.querySelectorAll('button').forEach(t=>t.disabled=true);
+       box.insertAdjacentHTML('beforeend','<form class="calc"><label>'+esc(q)+'<input inputmode="decimal" required></label><button class="answer">Ellenőrzés</button><output></output></form>');
+       const form=$('.calc');form.querySelector('input').focus();
+       form.onsubmit=e=>{
+         e.preventDefault();
+         const t=form.querySelector('input').value.trim().replace(',','.');
+         if(!/^-?\d+(\.\d+)?$/.test(t)||Number(t)!==a){form.querySelector('output').textContent='Próbáld újra · '+hint;return}
+         const result=[title,brief,yes,q,hint+' = '+a].join('\n');
+         const data=projects();data['lab-'+i]=result;
+         let msg='A portfólióba került.';
+         try{localStorage.setItem('skolix-projects',JSON.stringify(data))}catch{msg='Csak most látható, a mentés sikertelen.'}
+         form.innerHTML='<p role="status">'+esc(hint+' = '+a+'. '+msg)+'</p><button class="answer" type="button">Új minta</button>';
+         form.querySelector('button').onclick=()=>start(i);
+       };
+     };
+   }
+   main.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>start(+b.dataset.lab));
+ }
  function open(id){
    if(!Object.hasOwn(views,id))id='plan';
    document.title=views[id]+' — SKOLIX';
