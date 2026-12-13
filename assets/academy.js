@@ -268,7 +268,7 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
      for(let el=host;el!==document.body;el=el.parentElement){
        for(const sibling of el.parentElement.children)if(sibling!==el)sibling.inert=on;
      }
-     if(on&&document.fullscreenEnabled&&host.requestFullscreen)host.requestFullscreen().catch(()=>{});
+     if(on&&document.fullscreenEnabled&&host.requestFullscreen)host.requestFullscreen().then(()=>{if(!document.body.classList.contains('cinema')&&document.fullscreenElement===host)return document.exitFullscreen()}).catch(()=>{});
      if(!on&&document.fullscreenElement===host)document.exitFullscreen().catch(()=>{});
      $('#focusmode').focus({preventScroll:true})};
    host.insertAdjacentHTML('afterend','<details class="pane helper"><summary>'+icon('robot')+' Perzival · Magyarázat és jegyzet</summary><div class="districts">'+['Röviden','Működés','Kapcsolatok','Gyakorlat'].map((t,i)=>'<button data-view="'+i+'">'+t+'</button>').join('')+'</div><div id="explain"></div><label>Saját jegyzet<textarea maxlength="3000" id="memo" rows="3"></textarea></label><small id="saveNote" role="status">Csak ezen a böngészőn belül, a haladásfájltól külön.</small></details>');
