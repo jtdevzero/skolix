@@ -65,6 +65,12 @@ async function run(engine,width){
      assert(html.includes('6 / 6')&&!html.includes('<script'));
    }
    const metrics=await p.evaluate(()=>({navigationMs:Math.round(performance.getEntriesByType('navigation')[0]?.duration||0),nodes:document.querySelectorAll('*').length}));
+   if(engine===chromium){
+     const session=await p.context().newCDPSession(p);
+     const {usedSize}=await session.send('Runtime.getHeapUsage');
+     metrics.heapMiB=Math.round(usedSize/1048576);
+     await session.detach();
+   }
    assert.deepEqual(errors,[]);
    console.log(engine.name(),width,'OK · keresés, hibajavítás, 3/3, vizsga, igazolás',metrics);
  }finally{await browser.close()}

@@ -71,3 +71,4 @@ for(const k of AK.kurzusok)for(const l of k.leckek){
  sources.add(row[1]);
 }
 console.log('Témaszintű hivatkozások',sources.size);
+require('./numeric.cjs');

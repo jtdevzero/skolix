@@ -75,7 +75,7 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
      add('Ellenőrzési keret','Az összes jelzést és további 10 jelöletlen esetet vizsgálsz. Hány ellenőrzés kell?',a+b+10,'Jelzések + 10.','A kiegészítő minta segíthet feltárni kihagyásokat.');
      add('Szükséges javítás','Hány kihagyást kell kijavítani, hogy legfeljebb kettő maradjon?',c-2,'Jelenlegi kihagyások − 2.','Ez a minimális javítás új hibák nélkül.');
    }else if(kind==='F'){
-     const n=103+i*10,b=10,q=Math.ceil(n/b),r=2+i%5;
+     const n=i<=40?103+i*10:100+i*10+1+(i*7)%9,b=10,q=Math.ceil(n/b),r=2+i%5;
      brief='A bemenet '+n+' '+unit+'. Egy köteg legfeljebb 10 elemet tartalmaz, egy futás 3 másodperc. Az első körben '+r+' elem hibás.';
      challenge=['Határidő','Az első körre 9 másodperc van. Hány egyforma feldolgozó kell legalább, ha egyszerre indulnak és nincs többletidő?',Math.ceil(q/3),'Egy feldolgozó három köteget végez el. A kötegszám harmadát kerekítsd felfelé.','A negyedik köteg már csak új feldolgozón fér bele a határidőbe.'];
      names=['Forrás','Köteg','Ellenőrzés','Kimenet'];
@@ -111,7 +111,7 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
      add('Jobb oldali tisztítás','Minden kettős kulcsból egy pár marad. Hány sort vontál össze a másikba?',c,'A kettős kulcsok mindegyikénél egy többletsor van.','Az összevonási szabályt az adatok jelentése határozza meg.');
      add('Mintavétel','Minden kivételes bal kulcsot és öt szabályosat átnézel. Hány kulcs a minta?',b+c+5,'Hiányos + kettős + 5.','A szabályosnak látszó kulcsok is ellenőrizhetők.');
    }else{
-     const n=50+i*2,p=10+i%6,m=n+5,t=p+2;
+     const n=50+i*2,p=10+i%6,m=n+(i<=40?5:1+i%11),t=p+(i<=40?2:1+i%7);
      brief='Terv: '+n+' '+unit+', egységenként '+p+' pont. Tény: '+m+' '+unit+', egységenként '+t+' pont. Fix költség nincs.';
      challenge=['Ajánlatváltás','Az új ajánlat a tényleges egységdíjnál 2 ponttal olcsóbb, egyszeri díja 70 pont. A tényleges mennyiségnél hány pontot spórolsz?',2*m-70,'A tényleges mennyiség kétszereséből vond le a belépési díjat.','35 egységnél a két ajánlat éppen egyenértékű.'];
      names=['Terv','Mennyiség','Díj','Tény'];
@@ -119,11 +119,11 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
      add('Tényérték','Mekkora a tényleges összeg?',m*t,'Ténymennyiség × ténydíj.','Mindkét tényezőt a megvalósult értéken vesszük.');
      add('Eltérés','Mennyivel haladja meg a tény a tervet?',m*t-n*p,'Tényösszeg − tervösszeg.','Pozitív érték itt költségtöbbletet mutat.');
      add('Rugalmas terv','Mennyi a tényleges mennyiség tervdíjon?',m*p,'Ténymennyiség × tervdíj.','A köztes érték szétválasztja a két hatást.');
-     add('Volumenhatás','Mekkora a volumenhatás tervdíjon?',5*p,'Mennyiségváltozás × tervdíj.','A díjat változatlanul hagytuk.');
-     add('Díjhatás','Mekkora a díjhatás ténymennyiségen?',2*m,'Díjváltozás × ténymennyiség.','Ezzel a bontással a kölcsönhatás a díjhatásba kerül.');
-     add('Kölcsönhatás','Mekkora a két változás szorzata?',10,'Mennyiségváltozás × díjváltozás.','Mindkét hatást tervértéken mérve ez még hiányozna.');
-     add('Alternatív bontás','Mekkora a díjhatás tervmennyiségen?',2*n,'Díjváltozás × tervmennyiség.','A fennmaradó volumenhatást ekkor ténydíjon mérd.');
-     add('Fordított sorrend','Mekkora a volumenhatás ténydíjon?',5*t,'Mennyiségváltozás × ténydíj.','A sorrend a részeket módosítja, a teljes eltérést nem.');
+     add('Volumenhatás','Mekkora a volumenhatás tervdíjon?',(m-n)*p,'Mennyiségváltozás × tervdíj.','A díjat változatlanul hagytuk.');
+     add('Díjhatás','Mekkora a díjhatás ténymennyiségen?',(t-p)*m,'Díjváltozás × ténymennyiség.','Ezzel a bontással a kölcsönhatás a díjhatásba kerül.');
+     add('Kölcsönhatás','Mekkora a két változás szorzata?',(m-n)*(t-p),'Mennyiségváltozás × díjváltozás.','Mindkét hatást tervértéken mérve ez még hiányozna.');
+     add('Alternatív bontás','Mekkora a díjhatás tervmennyiségen?',(t-p)*n,'Díjváltozás × tervmennyiség.','A fennmaradó volumenhatást ekkor ténydíjon mérd.');
+     add('Fordított sorrend','Mekkora a volumenhatás ténydíjon?',(m-n)*t,'Mennyiségváltozás × ténydíj.','A sorrend a részeket módosítja, a teljes eltérést nem.');
      add('Keret','Hány egész egység fér a tervösszegbe ténydíjon?',Math.floor(n*p/t),'Tervösszeg / ténydíj, lefelé kerekítve.','A felfelé kerekítés túlléphetné a keretet.');
      add('Érzékenység','Mennyi lenne a tényleges költség eggyel alacsonyabb egységdíj mellett?',m*(t-1),'Ténymennyiség × (ténydíj − 1).','Minden egyes egységen egy pontot takarítasz meg.');
      add('Stresszteszt','Három további egység ténydíjon mennyi többletet jelent?',3*t,'3 × ténydíj.','A számítás állandó egységdíjat feltételez.');
@@ -162,8 +162,13 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
        const sample=exercises(kind,i+40*(variant+1)+index*80,unit);
        const [,prompt,answer,method,hint]=sample.rows[(index+variant*3)%sample.rows.length];
        const delta=1+(i+variant)%5;
+       const options=[answer];
+       for(const gap of [1,delta,2,3,4,5])for(const direction of [1,-1]){
+         const candidate=answer+gap*direction;
+         if(candidate>=0&&(!prompt.includes('százalék')||candidate<=100)&&!options.includes(candidate))options.push(candidate);
+       }
        return {k:cim+' · '+sample.brief+' '+prompt,
-         v:[answer,answer+delta,answer-delta,answer+delta+1].map(String),h:0,m:method+' '+hint};
+         v:options.slice(0,4).map(String),h:0,m:method+' '+hint};
      });
      AK.add({id,cim,szin:'sapphire',leiras:story,leckek});
    });
