@@ -73,3 +73,12 @@
 #bench:empty{display:none}
 #bench{scroll-margin:100px}
 .caseText{white-space:pre-line;overflow-wrap:anywhere}.pane summary{min-height:44px;padding-block:10px}
+.sxNav{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.sxNav a,.sxLabs button{--tone:#0647b5;justify-content:center;text-align:center;flex-direction:column;gap:6px;border:1px solid #94a3b8;box-shadow:0 3px var(--tone);padding:10px 4px;color:var(--tone)}
+.sxNav a:nth-child(3n+2),.sxLabs button:nth-child(3n+2){--tone:#007553}
+.sxNav a:nth-child(3n),.sxLabs button:nth-child(3n){--tone:#97143e}
+.sxNav [aria-current],.sxLabs [aria-pressed=true]{border-color:var(--tone);background:#f1f5f9;outline:2px solid #b7791f;outline-offset:-4px}
+.sxLabs button{min-height:90px;padding:10px;justify-content:flex-start}
+.sxLabs svg,.sxNav svg{flex:none}
+.sx input[hidden]{display:none}
+@media(max-width:450px){.sxNav a{font-size:14px}}

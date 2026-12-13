@@ -2,7 +2,9 @@
 window.Studio=function({main,items,prog,esc,link,panel,toast}){
  const $=s=>main.querySelector(s);
  const views={plan:'Tanulási terv',work:'Gyakorlótér',shelf:'Portfólió'};
- const nav=()=>'<nav class="sx" aria-label="Saját műhely">'+Object.entries(views).map(([id,t])=>'<a href="#/studio/'+esc(id)+'">'+esc(t)+'</a>').join('')+'</nav>';
+ const nav=()=>'<nav class="sx sxNav" aria-label="Saját műhely">'+Object.entries(views).map(([id,t],i)=>
+   '<a href="#/studio/'+esc(id)+'" '+(location.hash==='#/studio/'+id?'aria-current="page"':'')+'>'+
+   PX.svg(['branch','gear','book'][i],['u','t','s'][i],2)+esc(t)+'</a>').join('')+'</nav>';
  function context(k,l){
    const i=k.leckek.indexOf(l);
    const study=$('.helper');
@@ -42,7 +44,7 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
    a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
  }
  function backup(){
-   main.insertAdjacentHTML('afterbegin',panel('Teljes mentés','<p>A haladás, jegyzetek, heti cél, pálya, küldetések, riportok és projektek együtt. A fájl személyes jegyzeteket tartalmazhat.</p><div class="sx"><button id="exportAll">Teljes mentés</button><label>Visszaállítás<input type="file" id="importAll" accept=".json"></label></div><p role="status" id="restoreMsg"></p>'));
+   main.querySelector('.sxNav').insertAdjacentHTML('afterend',panel('Teljes mentés','<p>A haladás, jegyzetek, heti cél, pálya, küldetések, riportok és projektek együtt. A fájl személyes jegyzeteket tartalmazhat.</p><div class="sx"><button id="exportAll">Teljes mentés</button><button id="pickAll">Visszaállítás</button><input hidden type="file" id="importAll" accept=".json"></div><p role="status" id="restoreMsg"></p>'));
    const keys=Object.keys(checks);
    const format='skolix-full-1';
    function validate(data){
@@ -57,6 +59,7 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
        validate(data);download('skolix-teljes.json',JSON.stringify({format,data}));
      }catch{$('#restoreMsg').textContent='Ellenőrizd a helyi adatokat, a mentés sikertelen.'}
    };
+   $('#pickAll').onclick=()=>$('#importAll').click();
    $('#importAll').onchange=async e=>{
      const f=e.target.files[0];if(!f)return;e.target.value='';
      try{
@@ -128,14 +131,16 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
  ];
  function projects(){try{return JSON.parse(localStorage.getItem('skolix-projects'))||{}}catch{return {}}}
  function work(){
-   main.insertAdjacentHTML('beforeend','<p>Helyi szimulációk · Válassz eljárást, majd számold ki az eredményt. Kódot nem futtatunk.</p><div class="sx">'+labs.map(([name],i)=>'<button data-lab="'+i+'">'+esc(name)+'</button>').join('')+'</div><section class="pane" id="bench" tabindex="-1"></section>');
+   const icons=['db','code','chart','robot','chat','chip','search','gear','coin','check'];
+   main.insertAdjacentHTML('beforeend','<p>Helyi szimulációk · Válassz eljárást, majd számold ki az eredményt. Kódot nem futtatunk.</p><div class="sx sxLabs">'+labs.map(([name],i)=>'<button data-lab="'+i+'">'+PX.svg(icons[i],['u','t','s'][i%3],2)+esc(name)+'</button>').join('')+'</div><section class="pane" id="bench" tabindex="-1"></section>');
    const box=$('#bench');
    function start(i){
      const [title,brief,yes,no,why,task]=labs[i];
      const n=10+2*Math.floor(Math.random()*11),[q,a,hint]=task(n);
      const options=Math.random()<.5?[yes,no]:[no,yes];
      box.innerHTML='<h2>'+esc(title)+'</h2><p>'+esc(brief)+'</p>'+options.map(t=>'<button class="answer">'+esc(t)+'</button>').join('')+'<p role="status"></p>';
-     box.focus();
+     main.querySelectorAll('[data-lab]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.lab===i)));
+     box.focus();box.scrollIntoView({block:'nearest'});
      for(const b of box.querySelectorAll('button'))b.onclick=()=>{
        box.querySelector('p[role]').textContent=why;
        if(b.textContent!==yes)return;
