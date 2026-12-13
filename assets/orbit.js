@@ -128,6 +128,43 @@ window.Orbit=({main,items,prog,esc,link})=>{
      return '<article><small>'+esc(name)+' · '+group.filter(x=>level(x)>1).length+' / '+group.length+' sikeres kvíz megtekintés után</small><h3>'+esc(term)+'</h3><p>'+esc(def)+'</p>'+link(next)+href('models/'+i,'Kísérlet · '+labs[i][0])+href('exams/'+next.k.id,'Vizsga · '+next.k.cim)+'</article>';
    }).join('');
  }
+ const periods=[
+   ['Január',500,[120,180,90,150],0,'A rádiós hálózat bővítése miatt két új helyszín indult.'],
+   ['Február',600,[150,200,120,100],2,'A karbantartás egy részét a következő hónapra ütemezték át.'],
+   ['Március',800,[200,300,120,180],1,'Az új díjszabás hatását ellensúlyozta a kedvezmény.']
+ ];
+ const labels=['Hálózat','Informatika','Karbantartás','Energia'];
+ const pct=i=>{const [,budget,values]=periods[i];return Math.round((values.reduce((a,b)=>a+b,0)-budget)*100/budget)};
+ const verdict=n=>n>0?'Túllépés':n<0?'Megtakarítás':'Terv szerint';
+ function company(id){
+   const i=['1','2'].includes(id)?Number(id):0;
+   const [month,budget,values,dup,note]=periods[i];
+   const rows=values.map((v,j)=>['DT-'+(100*i+31+j),labels[j],v]);
+   rows.splice((dup+2)%5,0,rows[dup]);
+   const total=values.reduce((a,b)=>a+b,0);
+   const fields=['Melyik bizonylat ismétlődik?','Tisztított összeg (millió Ft)','Eltérés a tervhez képest (%)','Vezetői minősítés'];
+   const choices=(name,list)=>'<label>'+esc(name)+'<select required><option value="">Válassz…</option>'+list.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label>';
+   $('#work4').innerHTML='<section><h2>01 · Számlaellenőrzés</h2><p>Fiktív adatok · millió Ft</p><nav class="tabs4">'+periods.map(([m],j)=>'<button data-period="'+j+'" aria-pressed="'+(i===j)+'">'+esc(m)+'</button>').join('')+'</nav><p>A terv <b>'+budget+' millió Ft</b>. Egy bizonylat kétszer érkezett be. Az azonos azonosítójú tételt csak egyszer számold el.</p><div class="rows4">'+rows.map(([key,area,n])=>'<div><b>'+esc(key)+'</b><span>'+esc(area)+'</span><b>'+n+'</b></div>').join('')+'</div><p>'+esc(note)+'</p>'+href('l/riport-adat/dupla','Segítség a tisztításhoz')+'</section><section><h2>02 · Zárás</h2><form id="close4">'+choices(fields[0],[...new Set(rows.map(r=>r[0]))].sort())+fields.slice(1,3).map(t=>'<label>'+esc(t)+'<input type="number" step="any" required></label>').join('')+choices(fields[3],['Terv szerint','Túllépés','Megtakarítás'])+'<button>Riport ellenőrzése</button></form><output id="message4"></output><div id="report4"></div></section>';
+   main.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>location.hash='/company/'+b.dataset.period);
+   const form=$('#close4');
+   form.oninput=()=>{$('#message4').textContent=$('#report4').textContent=''};
+   form.onsubmit=e=>{
+     e.preventDefault();
+     const answers=[rows.find(r=>r[1]===labels[dup])[0],total,pct(i),verdict(pct(i))];
+     const bad=answers.findIndex((a,j)=>a!==(typeof a==='number'?form.elements[j].valueAsNumber:form.elements[j].value));
+     if(bad!==-1){
+       $('#message4').textContent=['Hasonlítsd össze a DT-számokat.','A nyers összegből egyszer vond le a duplikált sort.','A tény és a terv különbségét oszd el a tervvel, majd szorozd százzal.','A pozitív költségeltérés túllépést jelent.'][bad];
+       form.elements[bad].focus();return;
+     }
+     $('#message4').textContent='Mind a négy ellenőrzés sikerült.'+save('case'+i,1);
+     $('#report4').innerHTML='<h2>03 · Vezetői összefoglaló</h2>'+report(i)+href('company/'+((i+1)%3),'Következő hónap')+href('evidence','Munkanapló');
+   };
+ }
+ function report(i){
+   const [month,budget,values,,note]=periods[i],total=values.reduce((a,b)=>a+b,0);
+   const bar=(title,n)=>'<label>'+esc(title)+' · '+n+' millió Ft<progress value="'+n+'" max="'+Math.max(total,budget)+'"></progress></label>';
+   return '<article><h3>'+esc(month)+' · '+esc(verdict(pct(i)))+'</h3>'+bar('Terv',budget)+bar('Tény',total)+'<p>Eltérés '+(pct(i)>0?'+':'')+pct(i)+'% ('+(total-budget)+' millió Ft).</p><p>'+esc(note)+'</p></article>';
+ }
  function open(p){
    const name={orbit:'Tudásprofil',models:'Kísérletek',company:'DunaTel zárás',evidence:'Munkanapló'}[p[0]];
    document.title=name+' — SKOLIX';

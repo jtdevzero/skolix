@@ -20,3 +20,6 @@
 #work4 input[type=range]{padding:0;cursor:pointer}
 #work4 select{display:block;font-size:16px}
 @media(prefers-reduced-motion:no-preference){.plot4>*{animation:appear4 .24s ease-out}@keyframes appear4{from{transform:translateY(-3px);opacity:.4}}}
+.rows4>div{display:grid;grid-template-columns:26% 1fr auto;gap:6px;padding:12px 4px;border-bottom:1px solid #cbd5e1;font-size:15px}
+.rows4>div:nth-child(odd){background:#f1f5f9}
+#work4 output:not(:empty){padding:12px;background:#f1f5f9;border-left:4px solid #c68a12}
