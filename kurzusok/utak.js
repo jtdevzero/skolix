@@ -19,3 +19,16 @@ AK.karrier=[
  {id:'tervezo',cim:'Rendszertervező',leiras:'Méretezz szolgáltatást és azonosítsd a késések okát.',k:['arch-dontes','api','elosztott','uzem','megbizhatosag']}
 ];
 AK.utak.push(...AK.karrier);
+
+// A vállalati műhelyek számozása a k61-esetek.js katalógusát követi.
+const szakmak=[
+ ['python','Python-fejlesztő','Automatizáld a napi fájlimportot.',['nyelvek','algo','git','muhely-9','muhely-11','muhely-13']],
+ ['bi','BI-fejlesztő','Készíts egyeztethető vezetői nézetet.',['vizualizacio','muhely-19','muhely-20','muhely-21','muhely-22']],
+ ['adatmernok-pro','Adatmérnök','Építs ellenőrizhető betöltési folyamatot.',['adatbazis','adatmernok','muhely-14','muhely-16','muhely-18']],
+ ['telco-pro','Távközlési elemző','Kövesd a hívás útját a számláig.',['halozat','dunatel','muhely-32','muhely-33','muhely-34','muhely-35']],
+ ['mobile','Mobilfejlesztő','Tervezz gyors, offline is elérhető felületet.',['mobil-alapok','offline-first','push','app-teljesitmeny','hozzaferhetoseg']],
+ ['product','Termékmenedzser','Válassz mérőszámot és értékeld a kísérletet.',['termek','statisztika','ab-teszt','vizualizacio']],
+ ['quality','AI-minőségbiztosító','Ellenőrizd az állításokat és mérd a hibákat.',['ai-teszt','muhely-1','muhely-6','muhely-39','muhely-40']]
+].map(([id,cim,leiras,k])=>({id,cim,leiras,k}));
+AK.karrier.push(...szakmak);
+AK.utak.push(...szakmak);

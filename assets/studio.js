@@ -28,6 +28,7 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
  const all=(v,test)=>map(v)&&Object.entries(v).every(([k,x])=>/^[a-z0-9-]+\/[a-z0-9-]+$/.test(k)&&test(x));
  const num=x=>Number.isSafeInteger(x)&&x>=0;
  const checks={
+   'skolix-capstone':v=>map(v)&&Object.entries(v).every(([id,x])=>AK.karrier.some(r=>r.id===id)&&map(x)&&typeof x.text==='string'&&x.text.length<=4000&&Array.isArray(x.mark)&&x.mark.length===3&&x.mark.every(n=>typeof n==='boolean')),
    'ai-kurzus-v1':v=>map(v)&&all(v.done,x=>[0,1,true,false].includes(x))&&all(v.bm,x=>[0,1,true,false].includes(x))&&
      all(v.quiz,q=>map(q)&&[q.b,q.d,q.n,q.ok].every(num)&&q.b<=4&&q.ok<=q.n&&q.d<8640000000000000)&&
      Array.isArray(v.days)&&v.days.every(d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d)))&&typeof v.last==='string'&&(!v.last||/^[a-z0-9-]+\/[a-z0-9-]+$/.test(v.last)),
@@ -163,6 +164,8 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
    main.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>start(+b.dataset.lab));
  }
  function shelf(){
+   let drafts={};
+   try{drafts=JSON.parse(localStorage.getItem('skolix-capstone'))||{}}catch{}
    const data=projects();
    const completed=items.filter(x=>prog.done[x.id]).length;
    const points=completed*10+items.filter(x=>prog.quiz[x.id]?.ok>0).length*5;
@@ -185,7 +188,7 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
        const g=list.filter(x=>x.k.id===id);
        const next=g.find(x=>!prog.done[x.id]);
        return '<li>'+link(next||g[0],(next?'':'✓ ')+g[0].k.cim)+'</li>';
-     }).join('')+'</ol><a class="jump" href="#/boss/'+esc(r.id)+'">Záróküldetés →</a></details>';
+     }).join('')+'</ol><a class="jump" href="#/project/'+esc(r.id)+'">'+(drafts[r.id]?.text?'Mentett projekt':'Projekt indítása')+' →</a><a class="jump" href="#/boss/'+esc(r.id)+'">Záróküldetés →</a></details>';
    }).join(''))+
    panel('Műhelynapló · '+done+' / 10','<p>Laboronként a legutóbbi sikeres megoldás marad meg ezen az eszközön.</p><div class="sx"><a href="#/studio/work">Új feladat</a>'+(done?'<button id="portfolio">Napló letöltése</button><button id="certificate">Emléklap</button>':'')+'</div>'+
    labs.map(([name],i)=>data['lab-'+i]?'<details><summary>'+PX.svg('check','t',2)+esc(name)+'</summary><p class="caseText">'+esc(data['lab-'+i])+'</p></details>':'').join('')));
@@ -198,7 +201,7 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
  function open(id){
    if(!Object.hasOwn(views,id))id='plan';
    document.title=views[id]+' — SKOLIX';
-   main.innerHTML='<div class="eyebrow">SKOLIX / 2.5</div><h1>'+esc(views[id])+'</h1>'+nav();
+   main.innerHTML='<div class="eyebrow">SKOLIX / 3.0</div><h1>'+esc(views[id])+'</h1>'+nav();
    ({plan,work,shelf})[id]();
  }
  return {nav,open,context,backup};
