@@ -143,6 +143,39 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
    }
    main.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>start(+b.dataset.lab));
  }
+ function shelf(){
+   const data=projects();
+   const completed=items.filter(x=>prog.done[x.id]).length;
+   const points=completed*10+items.filter(x=>prog.quiz[x.id]?.ok>0).length*5;
+   const level=1+Math.floor(points/100);
+   const titles=['Felfedező','Építő','Kutató','Tervező','Mester'];
+   const rank=Math.min(4,Math.floor(Math.sqrt(level-1)));
+   const avatar=['person','gear','search','robot','chip'][rank];
+   const today=new Date();
+   const monday=new Date(today);monday.setDate(today.getDate()-(today.getDay()+6)%7);
+   const date=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+   const days=prog.days.filter(d=>d>=date(monday)&&d<=date(today)).length;
+   let goal=3;
+   try{const t=localStorage.getItem('skolix-week-v1');if(/^[1-7]$/.test(t))goal=+t}catch{}
+   const done=labs.filter((_,i)=>data['lab-'+i]).length;
+   main.insertAdjacentHTML('beforeend',panel('Karakterlap','<div class="guide">'+PX.island(avatar,'u','target')+'<div><b>'+esc(titles[rank])+' · '+level+'. szint</b><p>'+points+' XP · '+(100-points%100)+' XP a következő szintig</p><progress aria-label="Szint" value="'+points%100+'" max="100"></progress></div></div><div class="sx"><a href="#/quest">'+(prog.days.includes(date(today))?'✓ Mai aktivitás':'Mai kihívás')+'</a><a href="#/profile">Heti cél · '+days+' / '+goal+' nap</a></div>')+
+   panel('Szakmai fejlődés',AK.karrier.map(r=>{
+     const list=items.filter(x=>r.k.includes(x.k.id));
+     const n=list.filter(x=>prog.done[x.id]).length;
+     return '<details><summary>'+esc(r.cim)+' · '+n+' / '+list.length+'</summary><ol>'+r.k.map(id=>{
+       const g=list.filter(x=>x.k.id===id);
+       const next=g.find(x=>!prog.done[x.id]);
+       return '<li>'+link(next||g[0],(next?'':'✓ ')+g[0].k.cim)+'</li>';
+     }).join('')+'</ol><a class="jump" href="#/boss/'+esc(r.id)+'">Záróküldetés →</a></details>';
+   }).join(''))+
+   panel('Műhelynapló · '+done+' / 10','<p>Laboronként a legutóbbi sikeres megoldás marad meg ezen az eszközön.</p><div class="sx"><a href="#/studio/work">Új feladat</a>'+(done?'<button id="portfolio">Napló letöltése</button><button id="certificate">Emléklap</button>':'')+'</div>'+
+   labs.map(([name],i)=>data['lab-'+i]?'<details><summary>'+PX.svg('check','t',2)+esc(name)+'</summary><p class="caseText">'+esc(data['lab-'+i])+'</p></details>':'').join('')));
+   if(done){
+     const rows=labs.map((_,i)=>data['lab-'+i]).filter(Boolean);
+     $('#portfolio').onclick=()=>download('skolix-portfolio.txt',rows.join('\n\n'));
+     $('#certificate').onclick=()=>download('skolix-emleklap.txt',['SKOLIX · Gyakorlási emléklap',date(today),done+' teljesített labor',...rows.map(t=>t.split('\n')[0]),'Önálló gyakorlás, képesítést nem igazol.'].join('\n'));
+   }
+ }
  function open(id){
    if(!Object.hasOwn(views,id))id='plan';
    document.title=views[id]+' — SKOLIX';
