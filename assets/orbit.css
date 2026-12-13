@@ -30,3 +30,4 @@
 .case4>b{font-size:24px;color:#921c43}
 .more4 summary{min-height:48px;display:list-item;padding:12px;color:#1546b8;cursor:pointer;font-weight:700}
 @media(prefers-reduced-motion:no-preference){.courier4{animation:deliver4 3s ease-in-out 2}@keyframes deliver4{75%,100%{transform:translate(var(--dx),var(--dy))}95%,100%{opacity:0}}}
+.case4 .island{width:clamp(54px,16vw,96px);height:auto;flex:none}

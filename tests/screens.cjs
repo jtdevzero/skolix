@@ -28,6 +28,13 @@ const {chromium}=require('playwright');
        if(version==="3.0"&&hash==="profile")await p.waitForSelector("#pickAll");
        if(errors.length)throw Error(errors.join(" "));
        await p.evaluate(()=>document.fonts.ready);
+       if(version==='4.0'&&!hash){
+         const card=p.locator('.case4');
+         if(await card.evaluate(el=>el.querySelector('span').clientWidth<160))throw Error('Keskeny küldetéskártya');
+         await card.evaluate(el=>el.scrollIntoView({block:'center'}));
+         await p.screenshot({path:path.join(folder,'mission-'+width+'.png')});
+         await p.evaluate(()=>window.scrollTo(0,0));
+       }
        if(hash.startsWith('l/')){
          await p.click('[data-a="all"]');
          await p.locator('#player').evaluate(el=>el.scrollIntoView({block:'center'}));

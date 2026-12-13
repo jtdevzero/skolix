@@ -24,7 +24,7 @@ window.Orbit=({main,items,prog,esc,link})=>{
    const buttons=main.querySelectorAll('[data-time]');
    buttons.forEach(b=>b.onclick=()=>{
      buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-     $('#queue4').innerHTML=ordered.slice(0,Number(b.dataset.time)/5).map(x=>'<article><small>'+esc(reasons[rank(x)])+'</small>'+link(x)+'<span>'+esc(levels[level(x)])+'</span></article>').join('');
+     $('#queue4').innerHTML=ordered.slice(0,Number(b.dataset.time)/5).map(x=>'<article><small>'+esc(reasons[rank(x)])+'</small>'+link(x)+'<span>'+esc(rank(x)===3?'Folyamatban':levels[level(x)])+'</span></article>').join('');
    });
    buttons[1].click();
    schools();
@@ -58,7 +58,11 @@ window.Orbit=({main,items,prog,esc,link})=>{
    switch(i){
      case 0: many(100,j=>block(12+j%20*13,12+Math.floor(j/20)*20,10,12,j<x?red:green));break;
      case 1: [22,60,98].forEach(y=>{line(36,y,136,60);dot(36,y)});line(136,60,235,60);dot(136,60,gold);block(230,85-labs[i][5](x)*3,24,5+labs[i][5](x)*3);break;
-     case 2: many(x,r=>many(x,c=>block(85+c*11,5+r*11,9,7,c<=r?blue:'#cbd5e1')));break;
+     case 2: {
+       const step=Math.min(32,110/x);
+       many(x,r=>many(x,c=>block(140+(c-x/2)*step,60+(r-x/2)*step,step-2,step-4,c<=r?blue:'#cbd5e1')));
+       break;
+     }
      case 3: [68,212].forEach((a,j)=>{const c=(x>=7)===!!j?green:'#94a3b8';line(140,22,a,88,c);dot(a,88,c)});dot(140,22);block(48,98,15,9,red);block(71,98,15,9,red);break;
      case 4: many(x,j=>{let a=18+j*34;line(a,29,a,88);if(j<x-1)line(a,88,a+34,29,gold);dot(a,29);dot(a,88,green)});break;
      case 5: many(x,j=>block(14+Math.floor(j/8)*53,9+j%8*13,42,8,Math.floor(j/8)%2?green:blue));break;
@@ -77,7 +81,7 @@ window.Orbit=({main,items,prog,esc,link})=>{
  function models(id){
    const i=labs[Number(id)]&&Number.isInteger(Number(id))?Number(id):0;
    const [,,label,max,q,calc,unit,why]=labs[i];
-   $('#work4').innerHTML='<section><label>Kísérlet<select id="sim4">'+labs.map(([n],j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label><div id="plot4"></div><label>'+esc(label)+' · <b id="val4"></b><input id="range4" type="range" min="1" max="'+max+'" value="'+Math.ceil(max/2)+'"></label><p>'+esc(q)+'</p><form id="guess4"><label>Válasz '+esc(unit)+'<input type="number" required id="ans4"></label><button>Ellenőrzés</button></form><output id="result4"></output></section><section><h2>Mit figyelj?</h2><p>'+esc(why)+'</p><button id="compare4">Két beállítás összevetése</button><output id="diff4"></output>'+href('orbit','Vissza az akadémiákhoz')+href('evidence','Eredményeim')+'</section>';
+   $('#work4').innerHTML='<section><label>Kísérlet<select id="sim4">'+labs.map(([n],j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label><div id="plot4"></div><label>'+esc(label)+' · <b id="val4"></b><input id="range4" type="range" min="1" max="'+max+'" value="'+Math.ceil(max/2)+'"></label><p>'+esc(q)+'</p><form id="guess4"><label>Válasz '+(unit?'('+esc(unit)+')':'')+'<input type="number" required id="ans4"></label><button>Ellenőrzés</button></form><output id="result4"></output></section><section><h2>Mit figyelj?</h2><p>'+esc(why)+'</p><button id="compare4">Két beállítás összevetése</button><output id="diff4"></output>'+href('orbit','Vissza az akadémiákhoz')+href('evidence','Eredményeim')+'</section>';
    $('#sim4').onchange=e=>location.hash='/models/'+e.target.value;
    $('#plot4').dataset.model=String(i);
    const value=()=>Number($('#range4').value);
