@@ -15,8 +15,9 @@ window.Orbit=({main,items,prog,esc,link})=>{
  };
  const reasons=['Javítsd a legutóbbi hibát','Eljött az ismétlés ideje','Próbáld ki a lecke kvízét','Folytasd a félbehagyott leckét','Új anyag','Frissítsd fel a tudásod'];
  function plan(){
+   const pending=Mastery.pending();
    const role=AK.karrier.find(r=>JSON.stringify(r.id)===read('skolix-career'));
-   const ordered=items.slice().sort((a,b)=>rank(a)-rank(b)||Number(!!role?.k.includes(b.k.id))-Number(!!role?.k.includes(a.k.id)));
+   const ordered=items.slice().sort((a,b)=>Number(!!pending[b.id])-Number(!!pending[a.id])||rank(a)-rank(b)||Number(!!role?.k.includes(b.k.id))-Number(!!role?.k.includes(a.k.id)));
    $('#work4').innerHTML='<section><h2>Mai útvonal</h2><p>A hibák és az esedékes ismétlések kerülnek előre. Azonos helyzetben a választott pálya élvez elsőbbséget.</p><div class="tabs4">'+[5,15,30].map(n=>'<button data-time="'+n+'">'+n+' perc</button>').join('')+'</div><div id="queue4"></div></section><section><h2>Tudásszintek</h2><p>A teljesítés után az egymást követő helyes kvízválaszokat számoljuk. Hibánál a sorozat újraindul.</p>'+levels.slice(1).map((name,i)=>{
      const n=items.filter(x=>level(x)===i+1).length;
      return '<label>'+esc(name)+' · '+n+'<progress max="'+items.length+'" value="'+n+'"></progress></label>';
@@ -24,7 +25,7 @@ window.Orbit=({main,items,prog,esc,link})=>{
    const buttons=main.querySelectorAll('[data-time]');
    buttons.forEach(b=>b.onclick=()=>{
      buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-     $('#queue4').innerHTML=ordered.slice(0,Number(b.dataset.time)/5).map(x=>'<article><small>'+esc(reasons[rank(x)])+'</small>'+link(x)+'<span>'+esc(rank(x)===3?'Folyamatban':levels[level(x)])+'</span></article>').join('');
+     $('#queue4').innerHTML=ordered.slice(0,Number(b.dataset.time)/5).map(x=>'<article><small>'+esc(pending[x.id]?"Hibafüzet · javításra vár":reasons[rank(x)])+'</small>'+link(x)+'<span>'+esc(rank(x)===3?'Folyamatban':levels[level(x)])+'</span></article>').join('');
    });
    buttons[1].click();
    schools();
@@ -129,7 +130,7 @@ window.Orbit=({main,items,prog,esc,link})=>{
  function schools(){
    $('#schools4').innerHTML=concepts.map(([name,term,def],i)=>{
      const group=items.filter(x=>courses(i).includes(x.k.id));
-     const next=group.slice().sort((a,b)=>rank(a)-rank(b))[0];
+     const next=group.slice().sort((a,b)=>Number(!!pending[b.id])-Number(!!pending[a.id])||rank(a)-rank(b))[0];
      return '<article><small>'+esc(name)+' · '+group.filter(x=>level(x)>1).length+' / '+group.length+' teljesített lecke helyes kvízválasszal</small><h3>'+esc(term)+'</h3><p>'+esc(def)+'</p>'+link(next)+href('models/'+i,'Kísérlet · '+labs[i][0])+href('exams/'+next.k.id,'Vizsga · '+next.k.cim)+'</article>';
    }).join('');
  }

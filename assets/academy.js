@@ -58,6 +58,7 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
      const found=k.leckek.filter(l=>normalize(l.cim).includes(q));
      return '<details class="pane course45" '+(q?'open':'')+'><summary>'+Finish.cover(k)+'<span>'+esc(k.cim)+'<small>'+kdone(k)+' / '+k.leckek.length+' lecke</small></span></summary><p>'+esc(k.leiras)+'</p>'+(found.length?found:k.leckek).map(l=>link({id:key(k,l),l},(prog.done[key(k,l)]?'✓ ':'')+l.cim)).join('')+'<a class="jump" href="#/exams/'+esc(k.id)+'">Kurzusvizsga →</a></details>';
    },'Keresés a kurzusok és leckék között');
+   main.querySelector('#results').insertAdjacentHTML('beforebegin','<nav class="tools5"><a href="#/muhely">Keresés a magyarázatokban és jegyzetekben →</a></nav>');
  }
  const campus=window.SkolixCampus({main,items,prog,esc,link,toast,dueList});
  function atlas(p){
