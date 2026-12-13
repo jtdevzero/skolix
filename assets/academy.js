@@ -1,7 +1,7 @@
 'use strict';
 window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,dueList,toast,ymd}){
  const $=s=>document.querySelector(s);
- const pages=[['','Kezdőlap','building'],['learn','Tanulás','book'],['labs','Labor','gear'],['atlas','Térkép','net'],['profile','Profil','person']];
+ const pages=[['','Kezdőlap','building'],['learn','Tanulás','book'],['labs','Labor','gear'],['world','Világ','net'],['profile','Profil','person']];
  const more=[['stories','DunaTel','phone'],['quest','Kihívás','target'],['exams','Vizsga','check'],['library','Szótár','search']];
  const items=KS.flatMap(k=>k.leckek.map(l=>({k,l,id:key(k,l)})));
  const link=(x,title=x.l.cim)=>'<a class="jump" href="#/l/'+esc(x.id)+'">'+esc(title)+' →</a>';
@@ -194,7 +194,7 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
  ['Embedding','Szöveg vagy más objektum számszerű vektora, amelyben hasonlóságot mérhetünk.','llm']
  ];
  function library(){
-   const rows=terms.map(([name,def,k])=>({name,def,text:name+' '+def,x:items.find(x=>x.k.id===k)}));
+   const rows=orbit.glossary().concat(terms).map(([name,def,k])=>({name,def,text:name+' '+def,x:items.find(x=>x.k.id===k)}));
    search(rows.concat(items.map(x=>({name:x.l.cim,def:x.l.o,text:x.l.cim+' '+x.l.o,x}))),v=>panel(v.name,'<p>'+esc(v.def)+'</p>'+(v.x?link(v.x,'Kapcsolódó lecke'):'')),'Fogalmak és lecke-összefoglalók');
  }
  function challenge(exam,courseId){
@@ -243,6 +243,7 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    host.insertAdjacentHTML('afterend','<details class="pane helper"><summary>'+icon('robot')+' Perzival · Magyarázat és jegyzet</summary><div class="districts">'+['Röviden','Működés','Kapcsolatok','Gyakorlat'].map((t,i)=>'<button data-view="'+i+'">'+t+'</button>').join('')+'</div><div id="explain"></div><label>Saját jegyzet<textarea maxlength="3000" id="memo" rows="3"></textarea></label><small id="saveNote" role="status">Csak ezen a böngészőn belül, a haladásfájltól külön.</small></details>');
    studio.context(k,l);
    window.Lens(k,l,esc,host);
+   host.insertAdjacentHTML('afterend',orbit.related(k));
    function explain(i){
      const exp=$('#explain');
      const names=new Map(l.n.map(n=>[n[0],n[1]]));
@@ -258,21 +259,24 @@ window.Skolix=function({KS,main,esc,card,prog,key,kdone,streak,total,doneCount,d
    memo.oninput=()=>{try{const notes=readNotes();if(memo.value.trim())notes[id]=memo.value;else delete notes[id];localStorage.setItem(noteKey,JSON.stringify(notes));$('#saveNote').textContent='Helyben mentve, a haladásfájltól külön.'}catch{$('#saveNote').textContent='A jegyzet mentése sikertelen.'}};
  }
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cinema'))$('#focusmode').click()});
+ const orbit=window.Orbit({main,items,prog,esc,link});
  const universe=window.Universe({main,items,prog,esc,link,panel});
  const studio=window.Studio({main,items,prog,esc,link,panel,toast});
  const routes={riport:()=>window.SkolixReport(main,esc),learn,atlas,profile,library,quest:()=>challenge(false),exams:p=>challenge(true,p[1]),labs:p=>window.SkolixLabs(main,esc,p[1]),stories:()=>window.SkolixStories(main,esc,items,link)};
  function open(p){
+   if(orbit.has(p[0]))return orbit.open(p);
    if(universe.has(p[0]))return universe.open(p);
    if(p[0]==='studio')return studio.open(p[1]);
    if(Object.hasOwn(campus.names,p[0]))return campus.open(p);
-   const title=p[0]==='riport'?'Riportműhely':pages.concat(more).find(x=>x[0]===p[0])[1];
+   const title=p[0]==='riport'?'Riportműhely':pages.concat(more,[['atlas','Térkép']]).find(x=>x[0]===p[0])[1];
    document.title=title+' — SKOLIX';
    main.innerHTML='<div class="eyebrow">SKOLIX / AKADÉMIA</div><h1>'+esc(title)+'</h1>'+(p[0]==='riport'?'':shortcuts());
    if(['labs','learn','profile'].includes(p[0]))main.insertAdjacentHTML('beforeend',campus.menu());
    routes[p[0]](p);
    if(['labs','atlas','profile'].includes(p[0]))main.querySelector('h1').insertAdjacentHTML('afterend',universe.door());
    if(['learn','labs','profile'].includes(p[0]))main.querySelector('h1').insertAdjacentHTML('afterend',studio.nav());
+   if(["profile","learn","labs"].includes(p[0]))main.querySelector("h1").insertAdjacentHTML("afterend",orbit.menu());
    if(p[0]==='profile')studio.backup();
  }
- return {universe,studio,campus,nav,tools,shortcuts,open,has:id=>universe.has(id)||id==='studio'||Object.hasOwn(routes,id)||Object.hasOwn(campus.names,id)};
+ return {orbit,universe,studio,campus,nav,tools,shortcuts,open,has:id=>orbit.has(id)||universe.has(id)||id==='studio'||Object.hasOwn(routes,id)||Object.hasOwn(campus.names,id)};
 };

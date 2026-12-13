@@ -1,6 +1,6 @@
 # SKOLIX
 
-100 kurzus · 1030 lecke · 31 útvonal, köztük 12 szakmai pálya · 15 szimuláció, 10 kétlépcsős labor és 8 építőműhely. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
+100 kurzus · 1070 lecke · 31 útvonal, köztük 12 szakmai pálya · 15 szimuláció, 10 kétlépcsős labor és 8 építőműhely. Az önálló alkalmazás a régi AI-kurzus stabil kiadásából indult. A migráció részletei a [vizsgálati jegyzőkönyvben](docs/AUDIT.md) olvashatók.
 
 Narrált, jelenetekre bontott interaktív leckék magyarul: LLM-ek, agentek, memória, MCP, RAG, rendszertervezés. Minden lecke egy animált diagram, amelyen a kérések és adatok vándorolnak az elemek között, közben magyar narráció és felirat vezeti végig a folyamatot.
 
@@ -71,3 +71,17 @@ A leckékben a tíz kiegészítő ábra az eredeti öt jelenetmód mellett érhe
 A `#/forge` műhelyekben minden művelet a böngészőben történik. Az SQL és a Python szerkesztő a kiírt nyelvi részhalmazt értelmezi, teljes programokat nem futtat. A munkalap két cella műveletét vagy egy oszlop egybefüggő tartományának összegét számolja. A neuron egy perceptron. A folyamat és az agent előre meghatározott helyi lépésekből rendezhető össze. A beszerzési eset szemléltető modell.
 
 A `#/project/kontroller` mintájára minden szakmai pályához tartozik egy önálló feladat. A megoldást és a három önértékelési jelet a `skolix-capstone` kulcs és a teljes mentés őrzi. A szöveges letöltés fájlonként egy megoldást tartalmaz. A korábbi tanulási fájl változatlan maradt.
+
+## 3.4 · Csomagnyomozó
+
+A kezdőlap négy épülete a Tudásváros megfelelő negyedét nyitja meg. A kurzusok korábbi térképe a Világ nézetből érhető el. A 40 számolóműhely egy-egy új alkalmazási feladatot kapott négy feladattípusból. A korábbi leckeazonosítók megmaradtak.
+
+A Csomagnyomozó a jelenetben szereplő küldő és csomag alapján kérdez rá a címzettre. A Jelenet mutatása gomb visszavisz a megfelelő ábrához. A lecke megtekintéséhez egy megnyitáson belül minden jelenetet érinteni kell, az utolsó jelenetnél zárul a lecke. A korábban megszerzett teljesítések megmaradnak.
+
+## 4.0 · Akadémiák és DunaTel
+
+- A `#/orbit` a hibás és esedékes leckéket rangsorolja. Az 5, 15 és 30 perc becslés, leckénként öt perccel. Az öt szint a megtekintés és a kvízsorozat állapotát jelzi.
+- A `#/models` tizenöt állítható demonstrációt kínál saját kis ábrával. A lejátszó továbbra is az öt eredeti jelenetsémát olvassa. A kapcsolódó leckék alól közvetlenül elérhetők a modellek.
+- A `#/company` három fiktív havi zárás. Mindegyiknél a bizonylatszámot, a tisztított költséget, az eltérést és a minősítést kell megadni.
+- A `#/evidence` az utolsó sikeres modellbeállítást és a lezárt hónapokat tárolja. A meglévő mentés változatlan. A teljes profilmentésben az opcionális `skolix-evidence-v1` kulcs is szerepelhet.
+- Az új felületeket a `node tests/orbit.cjs` teszteli a két szokásos képernyőméreten. A teszt az akadémiai tesztsor része.

@@ -28,6 +28,7 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
  const all=(v,test)=>map(v)&&Object.entries(v).every(([k,x])=>/^[a-z0-9-]+\/[a-z0-9-]+$/.test(k)&&test(x));
  const num=x=>Number.isSafeInteger(x)&&x>=0;
  const checks={
+   'skolix-evidence-v1':v=>window.validEvidence(v),
    'skolix-capstone':v=>map(v)&&Object.entries(v).every(([id,x])=>AK.karrier.some(r=>r.id===id)&&map(x)&&typeof x.text==='string'&&x.text.length<=4000&&Array.isArray(x.mark)&&x.mark.length===3&&x.mark.every(n=>typeof n==='boolean')),
    'ai-kurzus-v1':v=>map(v)&&all(v.done,x=>[0,1,true,false].includes(x))&&all(v.bm,x=>[0,1,true,false].includes(x))&&
      all(v.quiz,q=>map(q)&&[q.b,q.d,q.n,q.ok].every(num)&&q.b<=4&&q.ok<=q.n&&q.d<8640000000000000)&&
@@ -45,7 +46,7 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
    a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
  }
  function backup(){
-   main.querySelector('.sxNav').insertAdjacentHTML('afterend',panel('Teljes mentés','<p>A haladás, jegyzetek, heti cél, pálya, küldetések, riportok és projektek együtt. A fájl személyes jegyzeteket tartalmazhat.</p><div class="sx"><button id="exportAll">Teljes mentés</button><button id="pickAll">Visszaállítás</button><input hidden type="file" id="importAll" accept=".json"></div><p role="status" id="restoreMsg"></p>'));
+   main.querySelector('.sxNav').insertAdjacentHTML('afterend',panel('Teljes mentés','<p>A haladás, jegyzetek, heti cél, pálya, küldetések, riportok, munkanapló és projektek együtt. A fájl személyes jegyzeteket tartalmazhat.</p><div class="sx"><button id="exportAll">Teljes mentés</button><button id="pickAll">Visszaállítás</button><input hidden type="file" id="importAll" accept=".json"></div><p role="status" id="restoreMsg"></p>'));
    const keys=Object.keys(checks);
    const format='skolix-full-1';
    function validate(data){
@@ -201,7 +202,7 @@ window.Studio=function({main,items,prog,esc,link,panel,toast}){
  function open(id){
    if(!Object.hasOwn(views,id))id='plan';
    document.title=views[id]+' — SKOLIX';
-   main.innerHTML='<div class="eyebrow">SKOLIX / 3.0</div><h1>'+esc(views[id])+'</h1>'+nav();
+   main.innerHTML='<div class="eyebrow">SKOLIX / 4.0</div><h1>'+esc(views[id])+'</h1>'+nav();
    ({plan,work,shelf})[id]();
  }
  return {nav,open,context,backup};

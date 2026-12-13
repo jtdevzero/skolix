@@ -220,7 +220,7 @@ window.SkolixCampus=function({main,items,prog,esc,link,toast,dueList}){
  const pages={mentor,play,career,boss,builder};
  return {menu,city,selected,routeItems,names,open(p){
    document.title=names[p[0]]+' — SKOLIX';
-   main.innerHTML='<div class="eyebrow">SKOLIX / 3.0</div><h1>'+esc(names[p[0]])+'</h1>';
+   main.innerHTML='<div class="eyebrow">SKOLIX / 4.0</div><h1>'+esc(names[p[0]])+'</h1>';
    pages[p[0]](p[1]);main.insertAdjacentHTML('beforeend',menu());
  }};
 };

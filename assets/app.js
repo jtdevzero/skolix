@@ -174,7 +174,7 @@ function mountPlayer(host,k,l){
     btn('next').disabled=st.i===S.length-1;
     btn('play').textContent=st.play?'⏸ Szünet':(st.i===S.length-1?'↻ Újra':'▶ Lejátszás');
   }
-  function finish(){if(!prog.done[key(k,l)]){prog.done[key(k,l)]=1;addDay();save(prog);updProg();renderSide();toast('Lecke kész ✓')}}
+  function finish(){if(Object.keys(st.seen).length!==S.length)return;if(!prog.done[key(k,l)]){prog.done[key(k,l)]=1;addDay();save(prog);updProg();renderSide();toast('Lecke kész ✓')}}
   function speakOrWait(){
     var generation=++st.generation;
     clearTimeout(st.t);stopSpeech();if(!st.play)return;
@@ -238,6 +238,50 @@ function mountPlayer(host,k,l){
     if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*2){st.play=false;go(st.i+(dx<0?1:-1))}
     startX=null;
   },{passive:true});
+  // Gyakorlás a tényleges jelenetadatokból. Azonos küldő és csomag
+  // esetén az adott jelenet minden érvényes címzettjét elfogadjuk.
+  const rounds=S.flatMap((scene,i)=>{
+    const groups=new Map();
+    for(const [from,to,label] of scene.go||[]){
+      const key=JSON.stringify([from,label]);
+      if(!groups.has(key))groups.set(key,{i,from,label,targets:new Set()});
+      groups.get(key).targets.add(to);
+    }
+    return [...groups.values()].filter(r=>r.targets.size<l.n.length);
+  });
+  if(rounds.length){
+    const trace=document.createElement('details');
+    trace.className='trace34';
+    trace.innerHTML='<summary>Csomagnyomozó · '+rounds.length+' feladat</summary><div></div>';
+    host.after(trace);
+    const panel=trace.querySelector('div');
+    let round=0;
+    function ask(){
+      const r=rounds[round],source=l.n.find(n=>n[0]===r.from);
+      panel.innerHTML='<strong tabindex="-1">'+(round+1)+' / '+rounds.length+' · '+(r.i+1)+'. jelenet</strong>'+
+        '<p>'+PX.svg(PX.pktIcon(r.label,k.id),'u',2)+' '+esc(source[1])+' → <b>'+esc(r.label)+'</b> → ?</p>'+
+        '<p>Melyik állomás kapja meg a csomagot?'+(r.targets.size>1?' Több jó válasz is van.':'')+'</p>'+
+        l.n.map((n,j)=>'<button data-pick="'+j+'">'+esc(n[1])+'</button>').join('')+
+        '<p role="status"></p><button class="replay">Jelenet mutatása</button><button class="advance" hidden>'+(round+1===rounds.length?'Új kör':'Következő csomag')+'</button>';
+      const output=panel.querySelector('[role=status]'),advance=panel.querySelector('.advance');
+      panel.querySelectorAll('[data-pick]').forEach((b,j)=>b.onclick=()=>{
+        if(!r.targets.has(l.n[j][0])){
+          output.textContent='Próbáld újra! '+(l.n[j][0]===r.from?'Ez a küldő.':'Figyeld meg a nyíl irányát a jelenetben.');
+          return;
+        }
+        output.textContent='Helyes! '+S[r.i].t;
+        advance.hidden=false;
+        panel.querySelectorAll('[data-pick]').forEach(x=>x.disabled=true);
+        advance.focus({preventScroll:true});
+      });
+      panel.querySelector('.replay').onclick=()=>{
+        st.play=false;go(r.i);stepsEl.children[r.i].focus({preventScroll:true});
+        host.scrollIntoView({block:'center'});
+      };
+      advance.onclick=()=>{round=(round+1)%rounds.length;ask();panel.querySelector('strong').focus()};
+    }
+    trace.addEventListener('toggle',()=>{if(trace.open&&!panel.firstChild)ask()});
+  }
   var keyH=function(e){
     if(e.altKey||e.ctrlKey||e.metaKey||side.classList.contains('open'))return;
     if(/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;
@@ -301,7 +345,7 @@ function ring(d,t,c){var r=15,L=2*Math.PI*r,f=t?d/t:0;
   return '<svg class="ring" viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><circle cx="20" cy="20" r="'+r+'" fill="none" stroke="#e2e8f0" stroke-width="4"/><circle cx="20" cy="20" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(f*L).toFixed(1)+' '+L.toFixed(1)+'" transform="rotate(-90 20 20)"/></svg>'}
 function card(k,i){var d=kdone(k),n=k.leckek.length,first=k.leckek.filter(function(l){return !prog.done[key(k,l)]})[0]||k.leckek[0],kd=PX.kindOfCourse(k);
   return '<a class="card acc-' +esc(k.szin)+'" href="#/l/'+esc(k.id)+'/'+esc(first.id)+'"><div class="ch"><span class="cic">'+PX.svg(PX.courseIcon(k),kd,4,'pxi')+'</span><h3>'+esc(k.cim)+'</h3></div><p>'+esc(k.leiras)+'</p>'+PX.bar(d,n,(PX.KC[kd]||PX.KC.x).a)+'<div class="meta">'+n+' lecke · '+d+' kész'+(d===n?' ★':'')+'</div></a>'}
-function heroArt(){return academy.campus.city()}
+
 function byId(id){for(var i=0;i<KS.length;i++)if(KS[i].id===id)return KS[i];return null}
 function nextUndone(k){return k.leckek.filter(function(l){return !prog.done[key(k,l)]})[0]}
 function home(){
@@ -322,10 +366,15 @@ function home(){
     var candidateLesson=academy.campus.routeItems(path).find(x=>!prog.done[x.id]);
     if(candidateLesson)first=candidateLesson;
   }
-  var h='<div class="hero campus"><div class="eyebrow">SKOLIX 3.0 / '+(chosen?esc(path.cim):'UNIVERZUM')+'</div><h1>'+(start||chosen?'Innen <em>folytasd</em>':'Építsd fel a <em>tudásod!</em>')+'</h1>'+heroArt()+'<p>'+(start||chosen?esc(first.l.cim):'Tizenkét karrierút, '+T+' lecke. Válassz szakmát, vagy építsd meg az első saját agentedet.')+'</p>';
-  h+='<div class="launch"><a href="#/l/'+esc(first.k.id)+'/'+esc(first.l.id)+'">▶ '+(start||chosen?(D===T?'Újranézem':'Folytatás'):'Első lecke')+'</a><a href="#/atlas">Térkép →</a></div>';
+  var h='<div class="hero campus today"><div class="eyebrow">SKOLIX 4.0 / '+(chosen?esc(path.cim):'MAI KÜLDETÉS')+'</div>'+
+    '<h1>'+(start||chosen?'Innen <em>folytasd</em>':'Indulj <em>felfedezni!</em>')+'</h1>'+
+    '<div class="art">'+academy.universe.preview()+'</div>'+
+    '<p><strong>'+esc(first.l.cim)+'</strong><br>'+esc(first.k.cim)+' · '+first.l.s.length+' jelenet</p>';
+  h+='<div class="launch"><a href="#/l/'+esc(first.k.id)+'/'+esc(first.l.id)+'">▶ '+(start||chosen?(D===T?'Újranézem':'Folytatás'):'Első lecke')+'</a><a href="#/orbit">Mai terv →</a></div>';
   h+='<div class="stats"><div><b>'+KS.length+'</b><span>kurzus</span></div><div><b>'+T+'</b><span>lecke</span></div><div><b>'+D+'</b><span>kész</span></div><div><b>'+sn+'</b><span>napos sorozat</span></div></div></div>';
-  h+=academy.universe.door()+academy.campus.menu()+academy.studio.nav();
+  h+='<nav class="daily" aria-label="Napi gyakorlás"><a href="#/ismetles">'+(du.length?du.length+' ismétlés':'Ismétlés')+'</a><a href="#/world">Tudásváros</a><a href="#/forge">Műhely</a></nav>';
+  h+='<a class="case4" href="#/company">'+PX.island('chart','s','target')+'<span><small>DUNATEL · 3 HÓNAP</small><strong>Zárd le a negyedévet!</strong>Szűrd ki a dupla számlát, és készíts vezetői riportot.</span><b>→</b></a>';
+  h+=academy.orbit.menu()+'<details class="more4"><summary>További eszközök és karrierutak</summary>'+academy.campus.menu()+academy.studio.nav()+'</details>';
   h+='<a class="feature" href="#/riport">'+PX.island('chart','t','target')+'<span><small>RIPORTMŰHELY</small><b>Mentsd meg a havi riportot!</b><span>3 hónap · 3 döntés havonta</span></span><strong aria-hidden="true">→</strong></a>';
   h+=academy.shortcuts();
   var act='';
@@ -344,7 +393,7 @@ function home(){
   KS.forEach(function(k,i){h+=card(k,i)});
   h+='</div><div class="tools"><b>Haladás mentése</b><span>A haladás csak ebben a böngészőben él. Mentsd el fájlba, hogy másik eszközön vagy törlés után is megvan.</span><div><button type="button" id="exp">Mentés fájlba</button><button type="button" id="imp">Betöltés fájlból</button><input type="file" id="impf" accept="application/json,.json" hidden></div></div>';
   h+='<div class="note">Saját magyar tananyag: a szövegeket, a jeleneteket és a diagramokat külön írtuk. Oktatási célú összefoglalók, a szolgáltatások működése idővel változhat.</div>';
-  main.innerHTML=h;document.title='SKOLIX — narrált, interaktív leckék magyarul';renderSide();window.scrollTo(0,0);
+  main.innerHTML=h;main.querySelectorAll('[data-ward]').forEach(b=>b.onclick=()=>location.hash='/world/'+b.dataset.ward);document.title='SKOLIX — narrált, interaktív leckék magyarul';renderSide();window.scrollTo(0,0);
   $('#exp').onclick=function(){try{var b=new Blob([JSON.stringify(prog)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ai-kurzus-haladas-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('Mentve')}catch(e){toast('A mentés nem sikerült')}};
   $('#imp').onclick=function(){$('#impf').click()};
   $('#impf').onchange=function(){var f=this.files[0];if(!f)return;if(f.size>2e6){toast('A fájl túl nagy');return}

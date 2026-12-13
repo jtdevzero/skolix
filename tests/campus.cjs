@@ -25,7 +25,7 @@ const {chromium}=require('playwright');
    async function go(hash,sel){
      await p.goto(url+'#/'+hash);await p.waitForSelector(sel);await layout();
    }
-   await go('','.districtMap');
+   await go('atlas','.districtMap');
    assert.equal(await p.locator('.districtLink').count(),6);
    assert.equal(await p.locator('.courier').evaluate(e=>getComputedStyle(e).animationName),'none');
    for(const role of ['mernok','kontroller','elemzo','tanacsado','tervezo','python','bi','adatmernok-pro','telco-pro','mobile','product','quality']){
@@ -44,8 +44,9 @@ const {chromium}=require('playwright');
        await click('[data-option="1"]');await click('#continueMission');
      }
      assert.match(await p.innerText('#mission'),/3 javítás/);
-     await go('','.districtMap');
+     await go('atlas','.districtMap');
    }
+   await go('','.hero .city3');
    assert.match(await p.innerText('.hero'),/AI-minőségbiztosító/i);
    await go('mentor','#topic');await p.fill('#topic','RAG');await click('#ask button');
    assert(await p.locator('#found a').count());

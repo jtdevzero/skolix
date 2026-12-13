@@ -55,10 +55,11 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
  function exercises(kind,i,unit){
    const rows=[];
    const add=(name,question,value,formula,why)=>rows.push([name,question,value,formula,why]);
-   let brief,names;
+   let brief,names,challenge;
    if(kind==='K'){
      const a=40+i,b=5+i%6,c=7+i%4,d=60+i;
      brief='A mintában a helyes pozitív jelzés '+a+', a téves jelzés '+b+', a kihagyott pozitív '+c+', a helyes negatív '+d+'.';
+     challenge=['Küszöbváltás','Egy új küszöbbel hárommal több a téves jelzés, kettővel kevesebb a kihagyás. Egy téves jelzés 2, egy kihagyás 8 pont veszteség. Hány pontot takarítasz meg?',2*8-3*2,'A két elkerült kihagyás értékéből vond le a három új téves jelzés költségét.','A döntést a két hibatípus eltérő súlya befolyásolja.'];
      names=['Minta','Jelzés','Referencia','Mérés'];
      add('Mintanagyság','Hány elem volt a tesztben?',a+b+c+d,'Mind a négy cellát add össze.','A négy egymást kizáró kimenet lefedi a mintát.');
      add('Jelzési terhelés','Hány elemre jelzett a rendszer?',a+b,'Helyes és téves jelzések összege.','Az ellenőr munkáját a téves jelzések is növelik.');
@@ -76,6 +77,7 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
    }else if(kind==='F'){
      const n=103+i*10,b=10,q=Math.ceil(n/b),r=2+i%5;
      brief='A bemenet '+n+' '+unit+'. Egy köteg legfeljebb 10 elemet tartalmaz, egy futás 3 másodperc. Az első körben '+r+' elem hibás.';
+     challenge=['Határidő','Az első körre 9 másodperc van. Hány egyforma feldolgozó kell legalább, ha egyszerre indulnak és nincs többletidő?',Math.ceil(q/3),'Egy feldolgozó három köteget végez el. A kötegszám harmadát kerekítsd felfelé.','A negyedik köteg már csak új feldolgozón fér bele a határidőbe.'];
      names=['Forrás','Köteg','Ellenőrzés','Kimenet'];
      add('Teljes kötegek','Hány teljes köteg tölthető meg?',Math.floor(n/b),'Az elemszám tizedének egész része.','A töredék külön kérésbe kerül.');
      add('Maradék','Hány elemet kap az utolsó köteg?',n%b,'Tízzel osztás maradéka.','A maradék nem veszhet el.');
@@ -93,6 +95,7 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
    }else if(kind==='T'){
      const n=75+i*3,b=3+i%7,c=9+i%5,a=n-b-c;
      brief='A bal táblában '+n+' egyedi kulcs van. Közülük '+b+' pár nélkül marad, '+c+' kulcshoz két jobb oldali sor tartozik, a többihez egy. Más jobb oldali sor nincs.';
+     challenge=['Dupla elszámolás','A bal tábla minden sora 25 pontot ér. LEFT JOIN után összeadod a bal oldali értékeket. Hány ponttal lesz túl magas az összeg?',25*c,'Minden kettős találat egy további 25 pontos sort ad.','Az összesítés előtt vond össze a jobb oldalt kulcsonként.'];
      names=['Kulcs','Bal tábla','Jobb tábla','Illesztés'];
      add('Egyedi párok','Hány bal kulcshoz van pontosan egy találat?',a,'Összes − páratlanul maradt − kettős.','Az egyszeres kapcsolatok külön csoportot alkotnak.');
      add('Lefedettség','Hány bal kulcsnak van legalább egy párja?',n-b,'Összes − hiányzó.','A két találat is csak egy kulcsot fed le.');
@@ -110,6 +113,7 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
    }else{
      const n=50+i*2,p=10+i%6,m=n+5,t=p+2;
      brief='Terv: '+n+' '+unit+', egységenként '+p+' pont. Tény: '+m+' '+unit+', egységenként '+t+' pont. Fix költség nincs.';
+     challenge=['Ajánlatváltás','Az új ajánlat a tényleges egységdíjnál 2 ponttal olcsóbb, egyszeri díja 70 pont. A tényleges mennyiségnél hány pontot spórolsz?',2*m-70,'A tényleges mennyiség kétszereséből vond le a belépési díjat.','35 egységnél a két ajánlat éppen egyenértékű.'];
      names=['Terv','Mennyiség','Díj','Tény'];
      add('Tervérték','Mekkora a tervezett összeg?',n*p,'Tervmennyiség × tervdíj.','Az eredeti terv az összehasonlítás alapja.');
      add('Tényérték','Mekkora a tényleges összeg?',m*t,'Ténymennyiség × ténydíj.','Mindkét tényezőt a megvalósult értéken vesszük.');
@@ -125,7 +129,7 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
      add('Stresszteszt','Három további egység ténydíjon mennyi többletet jelent?',3*t,'3 × ténydíj.','A számítás állandó egységdíjat feltételez.');
      add('Előrejelzés','Két azonos tényidőszak és egy tervidőszak együtt hány pont?',2*m*t+n*p,'2 × tényösszeg + tervösszeg.','Az előrejelzés feltételes, a harmadik időszak még változhat.');
    }
-   return {brief,names,rows};
+   return {brief,names,rows,challenge};
  }
  let serial=0;
  for(const [area,size,source] of catalog){
@@ -134,10 +138,10 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
      const [kind,cim,unit,story,right,wrong,reason]=line.split('|');
      const i=++serial,id='muhely-'+i;
      path.push(id);
-     const {brief,names,rows}=exercises(kind,i,unit);
+     const {brief,names,rows,challenge}=exercises(kind,i,unit);
      const count=Math.floor(size/lines.length)+(j<size%lines.length?1:0);
      const base=[['Alapdöntés','Melyik megoldást választanád?',right,'Gondold végig, mit kell igazolni az eredményhez.',reason],...rows];
-     const leckek=base.slice(0,count).map(([title,question,value,formula,why],index)=>{
+     const leckek=base.slice(0,count).concat([challenge]).map(([title,question,value,formula,why],index)=>{
        const o=index?story+' '+brief:story;
        const k=cim+' · '+(index?brief+' ':'')+question;
        const step=1+(i+index)%4;
@@ -150,10 +154,10 @@ F|Adatleltár felülvizsgálata|adatmező|Egy mintaadatbázis mezőit csapatonk�
          {c:n[2][1],t:index?question:formula,on:[e[1][0],'c'],go:[[...e[1],title]]},
          {c:'Levezetés',t:(index?formula+' ':'')+'Megoldás: '+value+'.',on:['d',...e.slice(2).map(pair=>pair[0])],go:e.slice(2).map(pair=>[...pair,n.find(node=>node[0]===pair[0])[1]])},
          {c:'Értelmezés',t:why,on:['d']}];
-       return {id:'eset-'+(index+1),cim:title,o,mod,n,e,s,r:[formula,why],q:{k,v,h:0,m:formula+' '+why}};
+       return {id:'eset-'+(index+1),cim:cim+' · '+title,o,mod,n,e,s,r:[formula,why],q:{k,v,h:0,m:formula+' '+why}};
      });
      AK.add({id,cim,szin:'sapphire',leiras:story,leckek});
    });
-   AK.utak.push({id:'sor-'+serial,cim:area,leiras:'Vállalati számolóműhely · '+size+' döntési és számítási gyakorlat fiktív adatokkal.',k:path});
+   AK.utak.push({id:'sor-'+serial,cim:area,leiras:'Vállalati számolóműhely · '+(size+lines.length)+' döntési és számítási gyakorlat fiktív adatokkal.',k:path});
  }
 })();
